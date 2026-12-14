@@ -8,6 +8,9 @@
  *   - unclaimed live start (Now or I'm leaving now): start + 3 minutes
  *   - after a claim / live start: handoff_started_at + INITIAL_HANDOFF_WINDOW_MINUTES
  *     (or + MAX after the single +2 extension)
+ *
+ * The initial timestamps are computed in SQL by publish_spot(); these constants
+ * mirror its limits for the UI.
  */
 
 /** Initial live handoff window after the real start. */
@@ -39,57 +42,6 @@ export const AVAILABLE_IN_MINUTES_MAX = LEAVE_DELAY_MAX_MINUTES;
 export const GEOLOCATION_TIMEOUT_MS = 10_000;
 
 export type LeaveDelayMinutes = number;
-
-export function isValidLeaveDelayMinutes(
-  value: unknown,
-): value is number {
-  return (
-    typeof value === "number" &&
-    Number.isInteger(value) &&
-    value >= LEAVE_DELAY_MIN_MINUTES &&
-    value <= LEAVE_DELAY_MAX_MINUTES
-  );
-}
-
-export type SpotAvailabilityWindow = {
-  available_at: string;
-  expires_at: string;
-  handoff_started_at: string | null;
-};
-
-/**
- * Authoritative spot window from a trusted clock (server action / tests).
- * Do not call with untrusted client-supplied absolute timestamps.
- *
- * Delay 0 ("Now"): starts the live handoff immediately; seekers may claim
- * until start + 3 minutes while the publisher is waiting.
- * Future delay: listing ends at available_at unless the publisher presses
- * I'm leaving now, which converts it into the same live 3-minute window.
- * A claim before start reserves the 3-minute matched handoff window.
- */
-export function computeSpotAvailabilityWindow(
-  delayMinutes: number,
-  now: Date = new Date(),
-): SpotAvailabilityWindow {
-  if (!isValidLeaveDelayMinutes(delayMinutes)) {
-    throw new Error("INVALID_LEAVE_DELAY");
-  }
-  const availableAt = new Date(now.getTime() + delayMinutes * 60_000);
-  if (delayMinutes === 0) {
-    return {
-      available_at: availableAt.toISOString(),
-      expires_at: new Date(
-        availableAt.getTime() + INITIAL_HANDOFF_WINDOW_MINUTES * 60_000,
-      ).toISOString(),
-      handoff_started_at: availableAt.toISOString(),
-    };
-  }
-  return {
-    available_at: availableAt.toISOString(),
-    expires_at: availableAt.toISOString(),
-    handoff_started_at: null,
-  };
-}
 
 export function handoffHardCapMs(handoffStartedAtIso: string): number {
   const startedAt = new Date(handoffStartedAtIso).getTime();

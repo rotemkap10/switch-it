@@ -8,7 +8,6 @@ import {
   DEPARTURE_LATENESS_MINUTES,
   availableExtensionMs,
   canOfferHandoffExtension,
-  computeSpotAvailabilityWindow,
   formatHandoffExtensionButtonLabel,
   handoffHardCapMs,
 } from "@/lib/spots/constants";
@@ -23,32 +22,9 @@ describe("handoff waiting constants", () => {
     vi.useRealTimers();
   });
 
-  it("accepts Now and a 10-minute estimate", () => {
-    expect(computeSpotAvailabilityWindow(0).available_at).toBe(
-      "2026-08-03T12:00:00.000Z",
-    );
-    expect(computeSpotAvailabilityWindow(10).available_at).toBe(
-      "2026-08-03T12:10:00.000Z",
-    );
-  });
-
-  it("rejects a delay above 10 minutes", () => {
-    expect(() => computeSpotAvailabilityWindow(11)).toThrow("INVALID_LEAVE_DELAY");
-  });
-
-  it("starts the live handoff immediately when publishing Now", () => {
-    const window = computeSpotAvailabilityWindow(0);
-    expect(window.handoff_started_at).toBe("2026-08-03T12:00:00.000Z");
-    expect(window.expires_at).toBe("2026-08-03T12:03:00.000Z");
+  it("keeps the deprecated window aliases aligned", () => {
     expect(INITIAL_HANDOFF_WINDOW_MINUTES).toBe(3);
-    expect(INITIAL_HANDOFF_GRACE_MINUTES).toBe(3);
-  });
-
-  it("does not start the live handoff for a future estimate", () => {
-    const window = computeSpotAvailabilityWindow(10);
-    expect(window.available_at).toBe("2026-08-03T12:10:00.000Z");
-    expect(window.handoff_started_at).toBeNull();
-    expect(window.expires_at).toBe("2026-08-03T12:10:00.000Z");
+    expect(INITIAL_HANDOFF_GRACE_MINUTES).toBe(INITIAL_HANDOFF_WINDOW_MINUTES);
     expect(DEPARTURE_LATENESS_MINUTES).toBe(INITIAL_HANDOFF_WINDOW_MINUTES);
   });
 

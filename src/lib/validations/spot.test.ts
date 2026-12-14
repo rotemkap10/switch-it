@@ -1,7 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
-  computeSpotAvailabilityWindow,
   LEAVE_DELAY_MAX_MINUTES,
   LEAVE_DELAY_MIN_MINUTES,
 } from "@/lib/spots/constants";
@@ -117,30 +116,5 @@ describe("publishSpotSchema", () => {
     if (omitted.success) {
       expect(omitted.data.address).toBeNull();
     }
-  });
-});
-
-describe("computeSpotAvailabilityWindow", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-08-03T12:00:00.000Z"));
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("ends the unclaimed listing at estimated departure", () => {
-    const window = computeSpotAvailabilityWindow(10);
-    expect(window.available_at).toBe("2026-08-03T12:10:00.000Z");
-    expect(window.handoff_started_at).toBeNull();
-    expect(window.expires_at).toBe("2026-08-03T12:10:00.000Z");
-  });
-
-  it("supports delay 0 as Now and starts the live handoff", () => {
-    const window = computeSpotAvailabilityWindow(0);
-    expect(window.available_at).toBe("2026-08-03T12:00:00.000Z");
-    expect(window.handoff_started_at).toBe("2026-08-03T12:00:00.000Z");
-    expect(window.expires_at).toBe("2026-08-03T12:03:00.000Z");
   });
 });

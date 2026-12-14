@@ -13,7 +13,6 @@ import {
 } from "@/lib/feedback/error-map";
 import { flattenFieldErrors } from "@/lib/feedback/flatten-field-errors";
 import { withFeedbackQuery } from "@/lib/feedback/success-keys";
-import { computeSpotAvailabilityWindow } from "@/lib/spots/constants";
 import { cancelSpotSchema, startHandoffNowSchema } from "@/lib/validations/claim";
 import { publishSpotSchema } from "@/lib/validations/spot";
 
@@ -65,34 +64,26 @@ export async function publishSpot(
 
       const { latitude, longitude, address, available_in_minutes } = parsed.data;
 
-      // Authoritative server clock — never trust a client absolute timestamp.
-      const { available_at, expires_at, handoff_started_at } =
-        computeSpotAvailabilityWindow(available_in_minutes, new Date());
+      // Timing is computed inside the RPC from the database clock.
+      const { data, error } = await supabase.rpc("publish_spot", {
+        p_latitude: latitude,
+        p_longitude: longitude,
+        p_address: address,
+        p_available_in_minutes: available_in_minutes,
+      });
 
-      const { data, error } = await supabase
-        .from("parking_spots")
-        .insert({
-          owner_id: user.id,
-          latitude,
-          longitude,
-          address,
-          available_at,
-          expires_at,
-          handoff_started_at,
-        })
-        .select("id")
-        .single();
-
-      if (error || !data) {
-        if (error?.code === "23505") {
-          return {
-            error: APP_ERROR_MESSAGES.OPEN_SPOT_EXISTS,
-            errorCode: "OPEN_SPOT_EXISTS",
-          };
-        }
-
+      if (error) {
         const mapped = mapAppError(error, "Could not publish parking spot.");
         return { error: mapped.message, errorCode: mapped.code };
+      }
+
+      const row = Array.isArray(data) ? data[0] : data;
+      if (
+        !row ||
+        typeof row !== "object" ||
+        typeof (row as { spot_id?: unknown }).spot_id !== "string"
+      ) {
+        return { error: GENERIC_APP_ERROR, errorCode: "UNKNOWN" };
       }
 
       revalidatePath("/map");

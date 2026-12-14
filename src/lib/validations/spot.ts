@@ -8,7 +8,7 @@ import {
 
 /**
  * Client submits delay only. Absolute timestamps are computed in the
- * publishSpot server action via computeSpotAvailabilityWindow().
+ * publish_spot RPC from the database clock.
  */
 export const publishSpotSchema = z.object({
   latitude: z.coerce
