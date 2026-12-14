@@ -29,6 +29,7 @@ import {
   isCompleteHandoffVehicle,
   type HandoffVehicle,
 } from "@/lib/vehicle/handoff-vehicle";
+import { refreshWhenReachable } from "@/lib/realtime/refresh-when-reachable";
 
 export type ActiveClaimSummary = {
   claimId: string;
@@ -165,7 +166,7 @@ function ActiveClaimSheetBody({
 
   const onExpired = useCallback(() => {
     forceStopLiveShare();
-    router.refresh();
+    void refreshWhenReachable(() => router.refresh());
   }, [forceStopLiveShare, router]);
 
   const onDepartureDue = useCallback(() => {

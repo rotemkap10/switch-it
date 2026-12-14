@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 
 import {
@@ -10,6 +11,7 @@ import { useActionFeedback } from "@/components/feedback/useActionFeedback";
 import { LeaveTimeSlider } from "@/components/spots/LeaveTimeSlider";
 import { SpotLocationPickerLoader } from "@/components/spots/SpotLocationPickerLoader";
 import { Button } from "@/components/ui/Button";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import {
   MAP_SHEET_CLASS,
   MAP_SHEET_HOST_CLASS,
@@ -35,11 +37,13 @@ import {
   zoomForForwardGeocodeResult,
 } from "@/lib/map/address-search-camera";
 import { MAP_FALLBACK_CENTER } from "@/lib/map/resolve-initial-map-camera";
+import { refreshWhenReachable } from "@/lib/realtime/refresh-when-reachable";
 
 export const PUBLISHER_POOR_LOCATION_WARNING =
   "Your location may not be precise. Check that the pin is in the correct spot.";
 
 const initialState: PublishSpotActionState = {};
+const publishSpotWithRecovery = withActionRecovery("publish_spot", publishSpot);
 
 type GeoStatus = "loading" | "success" | "error" | "manual";
 
@@ -233,13 +237,26 @@ function LocationStatus({
 
 export function PublishSpotForm() {
   const [state, formAction, pending] = useActionState(
-    publishSpot,
+    publishSpotWithRecovery,
     initialState,
   );
 
   useActionFeedback(state, {
     toastErrors: true,
   });
+
+  // The spot may have been published before the connection dropped. Nothing
+  // polls this screen, so load the open spot instead of leaving the form up.
+  const { refresh } = useRouter();
+  useEffect(() => {
+    if (state.errorCode !== "NETWORK" && state.errorCode !== "OPEN_SPOT_EXISTS") {
+      return;
+    }
+    const load = () => void refreshWhenReachable(refresh);
+    load();
+    window.addEventListener("online", load);
+    return () => window.removeEventListener("online", load);
+  }, [state, refresh]);
 
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");

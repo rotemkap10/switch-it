@@ -9,6 +9,7 @@ import {
 import { CancellationReasonSheet } from "@/components/handoff/CancellationReasonSheet";
 import { useActionFeedback } from "@/components/feedback/useActionFeedback";
 import { Button } from "@/components/ui/Button";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import { presentHandoffTerminalEnded } from "@/lib/handoff/handoff-terminal-ended";
 import {
   SEEKER_CANCEL_REASON_LABELS,
@@ -20,6 +21,7 @@ import {
 } from "@/lib/realtime/use-suppress-realtime-on-success";
 
 const initialState: CancelClaimActionState = {};
+const cancelClaimWithRecovery = withActionRecovery("cancel_claim", cancelClaim);
 
 const SEEKER_OPTIONS = SEEKER_CANCEL_REASONS.map((value) => ({
   value,
@@ -39,7 +41,7 @@ export function CancelClaimButton({
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
   const [state, formAction, pending] = useActionState(
-    cancelClaim,
+    cancelClaimWithRecovery,
     initialState,
   );
   const triggerRef = useRef<HTMLButtonElement | null>(null);

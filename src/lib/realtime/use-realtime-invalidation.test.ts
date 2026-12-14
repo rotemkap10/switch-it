@@ -2,6 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const refreshMock = vi.fn();
+const fetchMock = vi.fn();
 const removeChannelMock = vi.fn();
 const subscribeMock = vi.fn();
 const onMock = vi.fn();
@@ -25,13 +26,16 @@ describe("useDebouncedRouterRefresh", () => {
   beforeEach(() => {
     refreshMock.mockReset();
     vi.useFakeTimers();
+    fetchMock.mockReset().mockResolvedValue(new Response(null));
+    vi.stubGlobal("fetch", fetchMock);
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 
-  it("coalesces burst scheduleRefresh calls into one router.refresh", () => {
+  it("coalesces burst scheduleRefresh calls into one router.refresh", async () => {
     const { result } = renderHook(() => useDebouncedRouterRefresh(200));
 
     act(() => {
@@ -41,10 +45,40 @@ describe("useDebouncedRouterRefresh", () => {
     });
     expect(refreshMock).not.toHaveBeenCalled();
 
-    act(() => {
-      vi.advanceTimersByTime(200);
-    });
+    await act(() => vi.advanceTimersByTimeAsync(200));
     expect(refreshMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not refresh while the server is unreachable, then recovers", async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    const { result } = renderHook(() => useDebouncedRouterRefresh(200));
+
+    act(() => result.current());
+    await act(() => vi.advanceTimersByTimeAsync(200));
+    expect(refreshMock).not.toHaveBeenCalled();
+
+    act(() => result.current());
+    await act(() => vi.advanceTimersByTimeAsync(200));
+    expect(refreshMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not refresh a route the user already left", async () => {
+    let answer: (value: Response) => void = () => {};
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        answer = resolve;
+      }),
+    );
+    const { result, unmount } = renderHook(() =>
+      useDebouncedRouterRefresh(200),
+    );
+
+    act(() => result.current());
+    await act(() => vi.advanceTimersByTimeAsync(200));
+    unmount();
+    answer(new Response(null));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(refreshMock).not.toHaveBeenCalled();
   });
 });
 

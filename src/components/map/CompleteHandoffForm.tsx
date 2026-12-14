@@ -10,6 +10,7 @@ import { useActionFeedback } from "@/components/feedback/useActionFeedback";
 import { PlateSuffixInput } from "@/components/map/PlateSuffixInput";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import { presentHandoffCompletionSuccess } from "@/lib/handoff/handoff-completion-success";
 import { sensoryHandoffCompleted } from "@/lib/sensory/feedback";
 import {
@@ -18,6 +19,10 @@ import {
 } from "@/lib/realtime/use-suppress-realtime-on-success";
 
 const initialState: CompleteClaimActionState = {};
+const completeClaimWithRecovery = withActionRecovery(
+  "complete_claim",
+  completeClaim,
+);
 
 type CompleteHandoffFormProps = {
   claimId: string;
@@ -33,7 +38,7 @@ export function CompleteHandoffForm({
   emphasized = false,
 }: CompleteHandoffFormProps) {
   const [state, formAction, pending] = useActionState(
-    completeClaim,
+    completeClaimWithRecovery,
     initialState,
   );
 

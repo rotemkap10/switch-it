@@ -7,6 +7,7 @@ import {
   PUBLISHER_POOR_LOCATION_WARNING,
   PublishSpotForm,
 } from "@/components/spots/PublishSpotForm";
+import { APP_ERROR_MESSAGES } from "@/lib/feedback/error-map";
 import { resetSharedForegroundLocationForTests } from "@/lib/map/shared-foreground-location";
 import { publishSpotSchema } from "@/lib/validations/spot";
 import { MAP_ADDRESS_SEARCH_ZOOM, MAP_DEFAULT_ZOOM, MAP_SELECTED_SPOT_ZOOM } from "@/lib/map/seekerMapConfig";
@@ -24,6 +25,13 @@ let pickerMountCount = 0;
 
 vi.mock("@/actions/spots", () => ({
   publishSpot: publishSpotMock,
+}));
+
+const refreshMock = vi.hoisted(() => vi.fn());
+
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ refresh: refreshMock }),
 }));
 
 const reverseGeocodeState = vi.hoisted(() => ({
@@ -1044,6 +1052,36 @@ describe("PublishSpotForm", () => {
         screen.getByRole("button", { name: "Share spot" }),
       ).toBeEnabled();
     });
+  });
+
+  it("keeps the form and reports every dropped connection, then loads a spot that did go through", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError("Failed to fetch"));
+    vi.stubGlobal("fetch", fetchMock);
+    publishSpotMock.mockRejectedValue(new TypeError("Failed to fetch"));
+    refreshMock.mockReset();
+
+    render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
+    await waitFor(() => {
+      expect(screen.getByTestId("leaver-map-picker")).toBeInTheDocument();
+    });
+
+    for (const attempt of [1, 2]) {
+      await user.click(screen.getByRole("button", { name: "Share spot" }));
+      await waitFor(() => {
+        expect(publishSpotMock).toHaveBeenCalledTimes(attempt);
+        expect(fetchMock).toHaveBeenCalledTimes(attempt);
+      });
+      expect(
+        (await screen.findAllByText(APP_ERROR_MESSAGES.NETWORK)).length,
+      ).toBeGreaterThan(0);
+    }
+    expect(screen.getByTestId("publish-spot-form")).toBeInTheDocument();
+    expect(refreshMock).not.toHaveBeenCalled();
+
+    fetchMock.mockResolvedValue(new Response(null));
+    window.dispatchEvent(new Event("online"));
+    await waitFor(() => expect(refreshMock).toHaveBeenCalledTimes(1));
   });
 
   it("prefers the more accurate GPS fix when several arrive", async () => {

@@ -42,6 +42,7 @@ export const APP_ERROR_MESSAGES = {
   INCONSISTENT_COMPLETION_STATE: GENERIC_APP_ERROR,
   INCONSISTENT_STATE: GENERIC_APP_ERROR,
   NETWORK: NETWORK_APP_ERROR,
+  APP_UPDATED: "Switch It was just updated. Reload the page and try again.",
 } as const;
 
 /** Optional secondary line for claim-distance UX (not an RPC error code). */

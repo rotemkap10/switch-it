@@ -9,6 +9,7 @@ import {
 import { CancellationReasonSheet } from "@/components/handoff/CancellationReasonSheet";
 import { useActionFeedback } from "@/components/feedback/useActionFeedback";
 import { Button } from "@/components/ui/Button";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import { presentHandoffTerminalEnded } from "@/lib/handoff/handoff-terminal-ended";
 import {
   PUBLISHER_CANCEL_REASON_LABELS,
@@ -20,6 +21,7 @@ import {
 } from "@/lib/realtime/use-suppress-realtime-on-success";
 
 const initialState: CancelSpotActionState = {};
+const cancelSpotWithRecovery = withActionRecovery("cancel_spot", cancelSpot);
 
 const PUBLISHER_OPTIONS = PUBLISHER_CANCEL_REASONS.map((value) => ({
   value,
@@ -58,7 +60,7 @@ export function CancelSpotButton({
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
   const [state, formAction, pending] = useActionState(
-    cancelSpot,
+    cancelSpotWithRecovery,
     initialState,
   );
   const triggerRef = useRef<HTMLButtonElement | null>(null);

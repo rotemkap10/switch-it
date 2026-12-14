@@ -3,16 +3,20 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 
+import { refreshWhenReachable } from "@/lib/realtime/refresh-when-reachable";
+
 const DEFAULT_DEBOUNCE_MS = 250;
 
 /**
  * Coalesce Realtime bursts into one router.refresh().
+ * Skipped while the server is unreachable; pollers retry.
  * Does not recreate MapLibre by itself — RSC props update in place.
  */
 export function useDebouncedRouterRefresh(debounceMs = DEFAULT_DEBOUNCE_MS) {
   const router = useRouter();
   const timerRef = useRef<number | null>(null);
   const pendingRef = useRef(false);
+  const mountedRef = useRef(false);
 
   const flush = useCallback(() => {
     timerRef.current = null;
@@ -20,7 +24,10 @@ export function useDebouncedRouterRefresh(debounceMs = DEFAULT_DEBOUNCE_MS) {
       return;
     }
     pendingRef.current = false;
-    router.refresh();
+    void refreshWhenReachable(
+      () => router.refresh(),
+      () => mountedRef.current,
+    );
   }, [router]);
 
   const scheduleRefresh = useCallback(() => {
@@ -32,7 +39,9 @@ export function useDebouncedRouterRefresh(debounceMs = DEFAULT_DEBOUNCE_MS) {
   }, [debounceMs, flush]);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       if (timerRef.current != null) {
         window.clearTimeout(timerRef.current);
       }

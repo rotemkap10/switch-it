@@ -16,6 +16,7 @@ import {
   CLAIM_TOO_FAR_HINT,
 } from "@/lib/feedback/error-map";
 import { FEEDBACK_SUCCESS_KEYS } from "@/lib/feedback/success-keys";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import { requestDiscoverySpotTombstone } from "@/lib/map/discovery-spot-tombstone-bus";
 import {
   isValidLatLng,
@@ -36,13 +37,14 @@ import { offerHandoffPushPrepromptBeforeHandoff } from "@/lib/push/preprompt-bus
 import { sensoryLightTap } from "@/lib/sensory/feedback";
 
 const initialState: ClaimSpotActionState = {};
+const claimSpotWithRecovery = withActionRecovery("claim_spot", claimSpot);
 
 async function claimSpotAndOfferNavigation(
   prev: ClaimSpotActionState,
   formData: FormData,
 ): Promise<ClaimSpotActionState> {
   logPostClaimNavigationDev("claim action started");
-  const result = await claimSpot(prev, formData);
+  const result = await claimSpotWithRecovery(prev, formData);
   if (result.success && result.claimId) {
     logPostClaimNavigationDev("claim success received");
     const spotId = String(formData.get("spot_id") ?? "");

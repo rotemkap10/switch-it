@@ -29,6 +29,7 @@ import {
   resolveHandoffTimingPhase,
 } from "@/lib/spots/handoff-phase";
 import type { HandoffVehicle } from "@/lib/vehicle/handoff-vehicle";
+import { refreshWhenReachable } from "@/lib/realtime/refresh-when-reachable";
 
 export type PublisherSpotSummary = {
   id: string;
@@ -120,7 +121,7 @@ export function PublisherSpotCard({
 
   const onExpired = useCallback(() => {
     clearLiveLocation();
-    router.refresh();
+    void refreshWhenReachable(() => router.refresh());
   }, [clearLiveLocation, router]);
 
   const onDepartureDue = useCallback(() => {
