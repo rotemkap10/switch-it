@@ -536,7 +536,7 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
 
         for location in locations {
             let ageMs = Int((Date().timeIntervalSince(location.timestamp)) * 1000)
-            print("[switch-it:handoff-live] didUpdateLocations raw claimId=\(claim) manager=\(managerId) count=\(locations.count) lat=\(location.coordinate.latitude) lng=\(location.coordinate.longitude) horizontalAccuracy=\(location.horizontalAccuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) isMainThread=\(Thread.isMainThread) appState=\(Self.appStateLabel()) provider=native-handoff-plugin")
+            print("[switch-it:handoff-live] didUpdateLocations raw claimId=\(claim) manager=\(managerId) count=\(locations.count) horizontalAccuracy=\(location.horizontalAccuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) isMainThread=\(Thread.isMainThread) appState=\(Self.appStateLabel()) provider=native-handoff-plugin")
         }
 
         lock.lock()
@@ -565,11 +565,11 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         let ageMs = Int((Date().timeIntervalSince(location.timestamp)) * 1000)
         if accuracy <= 0 || accuracy > maxAccuracyMeters {
             plugin?.emitUiState("weak")
-            print("[switch-it:handoff-live] gps rejected provider=corelocation claimId=\(claimId) lat=\(location.coordinate.latitude) lng=\(location.coordinate.longitude) accuracy=\(accuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) reason=unusable_accuracy")
+            print("[switch-it:handoff-live] gps rejected provider=corelocation claimId=\(claimId) accuracy=\(accuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) reason=unusable_accuracy")
             return
         }
 
-        print("[switch-it:handoff-live] gps accepted provider=corelocation claimId=\(claimId) lat=\(location.coordinate.latitude) lng=\(location.coordinate.longitude) accuracy=\(accuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) auth=\(HandoffBackgroundLocationPlugin.authLabel(manager.authorizationStatus))")
+        print("[switch-it:handoff-live] gps accepted provider=corelocation claimId=\(claimId) accuracy=\(accuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) auth=\(HandoffBackgroundLocationPlugin.authLabel(manager.authorizationStatus))")
 
         var heading: Double? = nil
         if location.course >= 0 {
@@ -599,7 +599,7 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         if let heading {
             payload["headingDegrees"] = heading
         }
-        print("[switch-it:handoff-live] native post attempt claimId=\(claimId) lat=\(location.coordinate.latitude) lng=\(location.coordinate.longitude) timestamp=\(now.timeIntervalSince1970 * 1000) sequence=\(seq) appState=\(appState)")
+        print("[switch-it:handoff-live] native post attempt claimId=\(claimId) timestamp=\(now.timeIntervalSince1970 * 1000) sequence=\(seq) appState=\(appState)")
         postEvent(
             url: url,
             token: token,

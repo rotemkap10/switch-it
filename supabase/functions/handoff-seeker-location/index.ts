@@ -215,8 +215,6 @@ Deno.serve(async (req) => {
     event,
     topic,
     seekerUserId: userData.user.id,
-    lat: (payload as { latitude?: number }).latitude ?? null,
-    lng: (payload as { longitude?: number }).longitude ?? null,
     sequence: (payload as { sequence?: number }).sequence ?? null,
     accuracyMeters: (payload as { accuracyMeters?: number }).accuracyMeters ?? null,
   });

@@ -333,8 +333,6 @@ export function useSeekerLiveLocationShare({
           logHandoffLive("gps rejected", {
             claimId: claimIdRef.current,
             provider: "geolocation",
-            lat: latitude,
-            lng: longitude,
             accuracy,
             timestamp: position.timestamp,
             ageMs: Date.now() - position.timestamp,
@@ -353,8 +351,6 @@ export function useSeekerLiveLocationShare({
         logHandoffLive("gps accepted", {
           claimId: claimIdRef.current,
           provider: "geolocation",
-          lat: latitude,
-          lng: longitude,
           accuracy,
           timestamp: position.timestamp,
           ageMs: Date.now() - position.timestamp,

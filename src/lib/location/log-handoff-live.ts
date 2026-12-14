@@ -1,16 +1,10 @@
-const TOKEN_KEYS = new Set([
-  "token",
-  "accessToken",
-  "authorization",
-  "jwt",
-  "apikey",
-  "publishableKey",
-]);
+import { REDACTED_LOG_KEYS } from "@/lib/location/redacted-log-keys";
 
 /**
  * Live-handoff pipeline diagnostics.
  * Always-on so production Capacitor + Safari two-device tests can be grepped
- * with the stable `[switch-it:handoff-live]` prefix. Never logs auth tokens.
+ * with the stable `[switch-it:handoff-live]` prefix. Never logs auth tokens
+ * or coordinates.
  */
 export function logHandoffLive(
   stage: string,
@@ -18,7 +12,7 @@ export function logHandoffLive(
 ): void {
   const safe: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(fields)) {
-    if (TOKEN_KEYS.has(key)) {
+    if (REDACTED_LOG_KEYS.has(key)) {
       continue;
     }
     safe[key] = value;

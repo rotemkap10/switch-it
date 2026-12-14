@@ -300,8 +300,6 @@ export function PublisherLiveProgressMap({
     logHandoffLive(
       [
         "publisher marker updated",
-        `lat=${target.lat}`,
-        `lng=${target.lng}`,
         `sequence=${seekerLocation.sequence}`,
         `timestamp=${seekerLocation.sentAt}`,
       ].join(" "),
