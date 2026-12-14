@@ -6,6 +6,7 @@ import {
   PublisherSpotExperience,
 } from "@/components/spots/PublisherSpotExperience";
 import { Alert } from "@/components/ui/Alert";
+import { ReportLoadFailures } from "@/components/monitoring/ReportLoadFailures";
 import { requireAuthenticatedVehicleAccess } from "@/lib/auth/vehicle-access";
 import { runRscQuery } from "@/lib/server/rsc-recovery";
 import {
@@ -140,6 +141,7 @@ export default async function NewSpotPage() {
       access={access}
       headerAlign="center"
     >
+      <ReportLoadFailures failures={{ publisher_open_spot: spotLoad.failed }} />
       <MissedHandoffOutcome
         role="publisher"
         userId={user.id}

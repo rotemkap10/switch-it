@@ -3,6 +3,7 @@ import { MissedHandoffOutcome } from "@/components/handoff/MissedHandoffOutcome"
 import { type ActiveClaimSummary } from "@/components/map/ActiveClaimPanel";
 import { MapRealtimeSync } from "@/components/map/MapRealtimeSync";
 import { SeekerMapExperience } from "@/components/map/SeekerMapExperience";
+import { ReportLoadFailures } from "@/components/monitoring/ReportLoadFailures";
 import { requireAuthenticatedVehicleAccess } from "@/lib/auth/vehicle-access";
 import type { requireUser } from "@/lib/auth/require-user";
 import { runRscQuery } from "@/lib/server/rsc-recovery";
@@ -370,6 +371,14 @@ export default async function MapPage() {
       <MapRealtimeSync
         userId={user.id}
         activeClaimId={activeClaim?.claimId ?? null}
+      />
+      <ReportLoadFailures
+        failures={{
+          map_spots: !spotsResult || Boolean(spotsResult.error),
+          map_active_claim:
+            !activeClaimResult || Boolean(activeClaimResult.error),
+          map_owned_spot: !ownedSpotResult || Boolean(ownedSpotResult.error),
+        }}
       />
       <MissedHandoffOutcome
         role="seeker"

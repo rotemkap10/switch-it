@@ -159,23 +159,6 @@ export function resetStaleClientBuildRecoveryForTests(): void {
   }
 }
 
-/** Strip query strings that might carry tokens from URLs in diagnostics. */
-export function sanitizeClientErrorText(text: string | undefined): string {
-  if (!text) {
-    return "";
-  }
-  return text
-    .replace(/https?:\/\/[^\s)'"]+/gi, (url) => {
-      try {
-        const parsed = new URL(url);
-        return `${parsed.origin}${parsed.pathname}`;
-      } catch {
-        return "[url]";
-      }
-    })
-    .slice(0, 500);
-}
-
 export function installStaleClientBuildListeners(): () => void {
   if (typeof window === "undefined") {
     return () => {};

@@ -1,3 +1,5 @@
+import { scrubText } from "@/lib/monitoring/scrub";
+
 export const GENERIC_APP_ERROR =
   "Something went wrong. Please try again." as const;
 
@@ -168,6 +170,11 @@ export function mapAppError(
     return { code: matched, message: APP_ERROR_MESSAGES[matched] };
   }
 
+  // The user sees only the fallback, so this is the one record of the cause.
+  console.error("[switch-it] unmapped error", {
+    code: error.code ?? null,
+    message: scrubText(error.message),
+  });
   return { code: "UNKNOWN", message: fallback };
 }
 

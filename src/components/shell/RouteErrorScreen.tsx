@@ -4,11 +4,12 @@ import { useEffect } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { logRecoverableFailure } from "@/lib/feedback/log-recoverable-failure";
+import { reportClientError } from "@/lib/monitoring/report-client-error";
+import { scrubText } from "@/lib/monitoring/scrub";
 import {
   canRecoverFromStaleClientBuild,
   isStaleClientBuildError,
   recoverFromStaleClientBuildOnce,
-  sanitizeClientErrorText,
 } from "@/lib/navigation/stale-client-build";
 
 type RouteErrorScreenProps = {
@@ -39,14 +40,14 @@ export function logRouteError(
   });
   console.error(`[switch-it] ${scope}`, {
     name: error.name,
-    message: sanitizeClientErrorText(error.message),
+    message: scrubText(error.message),
     digest: error.digest ?? null,
     pathname: pathname ?? null,
     hidden:
       typeof document !== "undefined" ? document.visibilityState === "hidden" : null,
     online: typeof navigator !== "undefined" ? navigator.onLine : null,
     staleClientBuild: isStaleClientBuildError(error),
-    stack: sanitizeClientErrorText(error.stack),
+    stack: scrubText(error.stack),
   });
 }
 
@@ -65,6 +66,7 @@ export function RouteErrorScreen({
       return;
     }
     logRouteError(error, logScope);
+    reportClientError(error, logScope);
     if (isStaleClientBuildError(error)) {
       recoverFromStaleClientBuildOnce();
     }

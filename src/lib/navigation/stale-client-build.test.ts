@@ -9,7 +9,6 @@ import {
   isStaleClientBuildError,
   recoverFromStaleClientBuildOnce,
   resetStaleClientBuildRecoveryForTests,
-  sanitizeClientErrorText,
   setStaleClientBuildReloadForTests,
   STALE_CLIENT_BUILD_RECOVERY_COOLDOWN_MS,
   STALE_CLIENT_BUILD_RECOVERY_KEY,
@@ -121,14 +120,6 @@ describe("stale client build recovery", () => {
     );
     expect(reload).toHaveBeenCalledTimes(1);
     unsub();
-  });
-
-  it("strips query strings from diagnostic URLs", () => {
-    expect(
-      sanitizeClientErrorText(
-        "Failed https://app.example/_next/static/chunk.js?token=secret-value",
-      ),
-    ).toBe("Failed https://app.example/_next/static/chunk.js");
   });
 });
 

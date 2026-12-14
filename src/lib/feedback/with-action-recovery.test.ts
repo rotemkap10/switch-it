@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { APP_ERROR_MESSAGES, GENERIC_APP_ERROR } from "@/lib/feedback/error-map";
+import * as reporting from "@/lib/monitoring/report-app-event";
 import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import {
   resetStaleClientBuildRecoveryForTests,
@@ -60,6 +61,24 @@ describe("withActionRecovery", () => {
     });
     await run(stale);
     expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports failures with the claim they belong to, and only failures", async () => {
+    const report = vi.spyOn(reporting, "reportAppEvent").mockImplementation(() => {});
+    const formData = new FormData();
+    formData.set("claim_id", "claim-1");
+    const wrapped = withActionRecovery<State>("cancel_claim", async (prev) => prev);
+
+    await wrapped({ success: true }, formData);
+    expect(report).not.toHaveBeenCalled();
+
+    await wrapped({ error: "Too far", errorCode: "CLAIM_TOO_FAR" }, formData);
+    expect(report).toHaveBeenCalledWith({
+      kind: "action_failed",
+      name: "cancel_claim",
+      code: "CLAIM_TOO_FAR",
+      claimId: "claim-1",
+    });
   });
 
   it("maps anything else to the generic message", async () => {
