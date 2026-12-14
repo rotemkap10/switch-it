@@ -219,7 +219,7 @@ export function AppLaunchShell({ children }: AppLaunchShellProps) {
           ].join(" ")}
           role="status"
           aria-live="polite"
-          aria-label="Loading Switch It"
+          aria-label="Switch It נטענת"
           data-testid="app-launch-splash"
           data-splash-phase={phase}
           data-launch-phase={launchPhase}

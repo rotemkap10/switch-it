@@ -40,7 +40,7 @@ describe("ExtendHandoffWaitButton", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Wait 2 more min" }),
+      screen.getByRole("button", { name: "להמתין עוד 2 דק׳" }),
     );
 
     await waitFor(() => {
@@ -86,7 +86,7 @@ describe("ExtendHandoffWaitButton", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Wait 1 more min" }),
+      screen.getByRole("button", { name: "להמתין עוד דקה" }),
     ).toBeInTheDocument();
   });
 });

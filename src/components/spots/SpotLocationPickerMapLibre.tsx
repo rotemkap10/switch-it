@@ -83,7 +83,7 @@ export function SpotLocationPickerMapLibre({
       ]
         .filter(Boolean)
         .join(" ")}
-      aria-label="Map to adjust your parking spot location"
+      aria-label="מפה לדיוק מיקום החניה"
       data-testid="leaver-map-picker"
       data-layout={fill ? "fill" : "card"}
     >

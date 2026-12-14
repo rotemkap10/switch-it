@@ -10,6 +10,7 @@ import { ModeGate } from "@/components/mode/ModeGate";
 import { ModeProvider } from "@/components/mode/ModeProvider";
 import { CoreRoutePrefetch } from "@/components/navigation/CoreRoutePrefetch";
 import { SecondaryPageTransition } from "@/components/shell/SecondaryPageTransition";
+import { UntranslatedContent } from "@/components/shell/UntranslatedContent";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 type AuthenticatedFrameProps = {
@@ -23,6 +24,7 @@ type AuthenticatedFrameProps = {
   credits?: number | null;
   hasActiveHandoff?: boolean;
   headerAlign?: "start" | "center";
+  untranslated?: boolean;
 };
 
 export function AuthenticatedFrame({
@@ -35,8 +37,17 @@ export function AuthenticatedFrame({
   credits = null,
   hasActiveHandoff = false,
   headerAlign = "start",
+  untranslated = false,
 }: AuthenticatedFrameProps) {
   const isMap = layout === "map";
+  const content = (
+    <>
+      {isMap ? null : (
+        <PageHeader title={title} description={description} align={headerAlign} />
+      )}
+      {children}
+    </>
+  );
 
   return (
     <ModeProvider userId={userId}>
@@ -55,14 +66,11 @@ export function AuthenticatedFrame({
             data-testid="authenticated-main"
           >
             <SecondaryPageTransition>
-              {isMap ? null : (
-                <PageHeader
-                  title={title}
-                  description={description}
-                  align={headerAlign}
-                />
+              {untranslated ? (
+                <UntranslatedContent>{content}</UntranslatedContent>
+              ) : (
+                content
               )}
-              {children}
             </SecondaryPageTransition>
           </main>
           <CoreRoutePrefetch />

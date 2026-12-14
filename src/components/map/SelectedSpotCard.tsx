@@ -88,13 +88,13 @@ export function SelectedSpotCard({
             <p className="mt-1 text-base">
               {hasHandoffStarted(spot.handoff_started_at) ? (
                 <span className="countdown-value countdown-ready">
-                  Available now
+                  פנויה עכשיו
                 </span>
               ) : (
                 <Countdown
                   targetIso={spot.available_at}
-                  pendingLabel="Available in"
-                  readyLabel="Available now"
+                  pendingLabel="מתפנה בעוד"
+                  readyLabel="פנויה עכשיו"
                 />
               )}
             </p>
@@ -112,9 +112,9 @@ export function SelectedSpotCard({
             variant="ghost"
             className="shrink-0 px-2 py-1 text-muted"
             onClick={handleClose}
-            aria-label="Close spot details"
+            aria-label="סגירת פרטי החניה"
           >
-            Close
+            סגירה
           </Button>
         </div>
 
@@ -128,7 +128,7 @@ export function SelectedSpotCard({
             />
           </div>
         ) : (
-          <p className="text-sm text-muted">This is your published spot.</p>
+          <p className="text-sm text-muted">זו החניה שפרסמתם.</p>
         )}
       </section>
     </div>

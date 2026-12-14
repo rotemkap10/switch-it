@@ -35,7 +35,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/components/map/CancelClaimButton", () => ({
-  CancelClaimButton: () => <button type="button">Release spot</button>,
+  CancelClaimButton: () => <button type="button">ויתור על החניה</button>,
 }));
 
 vi.mock("@/components/map/CompleteHandoffForm", () => ({
@@ -137,10 +137,10 @@ describe("post-claim navigation flow", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     const sheet = await screen.findByTestId("navigation-provider-sheet");
-    expect(within(sheet).getByText("Open in")).toBeInTheDocument();
+    expect(within(sheet).getByText("ניווט באמצעות")).toBeInTheDocument();
     expect(within(sheet).getByRole("button", { name: "Waze" })).toBeInTheDocument();
     expect(
       within(sheet).getByRole("button", { name: "Google Maps" }),
@@ -157,17 +157,17 @@ describe("post-claim navigation flow", () => {
 
     expect(screen.getByTestId("navigation-provider-sheet")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
   });
 
   it("does not open the chooser when claim fails", async () => {
     const user = userEvent.setup();
     claimSpotMock.mockResolvedValue({
-      error: "Not enough credits.",
+      error: "אין לכם מספיק קרדיטים.",
       errorCode: "INSUFFICIENT_CREDITS",
     });
 
@@ -181,7 +181,7 @@ describe("post-claim navigation flow", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
     expect(await screen.findByTestId("feedback-toast-error")).toBeInTheDocument();
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
   });
@@ -208,7 +208,7 @@ describe("post-claim navigation flow", () => {
 
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
   });
 
@@ -222,20 +222,20 @@ describe("post-claim navigation flow", () => {
 
     offerPostClaimNavigation({ claimId, ...destination });
     const sheet = await screen.findByTestId("navigation-provider-sheet");
-    await user.click(within(sheet).getByRole("button", { name: "Dismiss" }));
+    await user.click(within(sheet).getByRole("button", { name: "לא עכשיו" }));
 
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
     expect(screen.getByTestId("active-claim-sheet")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     const reopened = screen.getByTestId("navigation-provider-sheet");
-    expect(within(reopened).getByText("Open in")).toBeInTheDocument();
+    expect(within(reopened).getByText("ניווט באמצעות")).toBeInTheDocument();
     expect(within(reopened).getByRole("button", { name: "Waze" })).toBeInTheDocument();
   });
 

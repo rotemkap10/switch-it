@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s — Switch It",
   },
   description:
-    "Find and share public street parking handoffs nearby.",
+    "מוצאים ומוסרים חניות רחוב בסביבה.",
   icons: {
     icon: [
       { url: "/pwa/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -85,7 +85,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="he"
+      dir="rtl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       style={{ backgroundColor: PWA_BACKGROUND_COLOR, colorScheme: "only light" }}
       suppressHydrationWarning

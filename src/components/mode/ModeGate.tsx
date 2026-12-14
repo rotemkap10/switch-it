@@ -41,7 +41,7 @@ export function ModeGate({ children }: ModeGateProps) {
   if (!ready) {
     return (
       <div className="flex min-h-full flex-1 items-center justify-center px-4 py-16">
-        <p className="text-sm text-muted">Loading…</p>
+        <p className="text-sm text-muted">טוענים…</p>
       </div>
     );
   }

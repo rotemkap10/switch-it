@@ -33,6 +33,8 @@ type AuthenticatedShellProps = {
   access?: AuthenticatedAccess;
   /** Centered page title (Profile / History / Help / Share a spot). Does not affect card layout. */
   headerAlign?: "start" | "center";
+  /** The page is still in English; the header and menu are not. */
+  untranslated?: boolean;
 };
 
 export async function AuthenticatedShell({
@@ -44,6 +46,7 @@ export async function AuthenticatedShell({
   handoffException = null,
   access: accessProp,
   headerAlign = "start",
+  untranslated = false,
 }: AuthenticatedShellProps) {
   const access =
     accessProp ??
@@ -88,6 +91,7 @@ export async function AuthenticatedShell({
       credits={shellProfile.credits}
       hasActiveHandoff={access.status.hasActiveHandoff}
       headerAlign={headerAlign}
+      untranslated={untranslated}
     >
       {children}
     </AuthenticatedFrame>

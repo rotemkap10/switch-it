@@ -15,17 +15,17 @@ export const VEHICLE_COLORS = [
 export type VehicleColor = (typeof VEHICLE_COLORS)[number];
 
 export const VEHICLE_COLOR_LABELS: Record<VehicleColor, string> = {
-  white: "White",
-  black: "Black",
-  gray: "Gray",
-  silver: "Silver",
-  blue: "Blue",
-  red: "Red",
-  green: "Green",
-  yellow: "Yellow",
-  brown: "Brown",
-  beige: "Beige",
-  other: "Other",
+  white: "לבן",
+  black: "שחור",
+  gray: "אפור",
+  silver: "כסוף",
+  blue: "כחול",
+  red: "אדום",
+  green: "ירוק",
+  yellow: "צהוב",
+  brown: "חום",
+  beige: "בז׳",
+  other: "אחר",
 };
 
 /** Fill hex for local SVG illustrations (controlled palette only). */

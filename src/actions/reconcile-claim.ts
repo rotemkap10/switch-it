@@ -27,7 +27,7 @@ export async function reconcileClaimTiming(
 
   return runHandoffAction(
     "reconcile_claim_timing",
-    "Could not update the handoff.",
+    "לא הצלחנו לעדכן את המסירה.",
     { claimId: parsed.data.claim_id },
     async () => {
       const { supabase } = await requireUser();
@@ -36,7 +36,7 @@ export async function reconcileClaimTiming(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not update the handoff.");
+        const mapped = mapAppError(error, "לא הצלחנו לעדכן את המסירה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 

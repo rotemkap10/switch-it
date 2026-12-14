@@ -118,8 +118,8 @@ describe("PublisherRealtimeSync cancellation feedback", () => {
       "data-kind",
       "seeker_released",
     );
-    expect(screen.getByText("Seeker released the spot")).toBeInTheDocument();
-    expect(screen.getByText("No credits were transferred.")).toBeInTheDocument();
+    expect(screen.getByText("הנהג ויתר על החניה")).toBeInTheDocument();
+    expect(screen.getByText("לא עברו קרדיטים.")).toBeInTheDocument();
     expect(screen.getByTestId("header-credits-balance")).toHaveTextContent("4");
     expect(infoMock).not.toHaveBeenCalled();
     expect(scheduleRefreshMock).toHaveBeenCalled();
@@ -201,7 +201,7 @@ describe("PublisherRealtimeSync cancellation feedback", () => {
       "data-kind",
       "expired",
     );
-    expect(screen.getByText("Handoff expired")).toBeInTheDocument();
+    expect(screen.getByText("זמן המסירה נגמר")).toBeInTheDocument();
     expect(infoMock).not.toHaveBeenCalled();
   });
 
@@ -224,7 +224,7 @@ describe("PublisherRealtimeSync cancellation feedback", () => {
       "data-kind",
       "expired",
     );
-    expect(screen.getByText("The handoff window ended.")).toBeInTheDocument();
+    expect(screen.getByText("המסירה לא הושלמה בזמן.")).toBeInTheDocument();
   });
 
   it("shows publisher +1 from Realtime completed without duplicating", () => {
@@ -252,10 +252,10 @@ describe("PublisherRealtimeSync cancellation feedback", () => {
     });
 
     expect(screen.getAllByTestId("handoff-success-overlay")).toHaveLength(1);
-    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("+1 credit");
+    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("\u200E+1 קרדיט");
     expect(screen.queryByTestId("handoff-terminal-overlay")).not.toBeInTheDocument();
     expect(infoMock).not.toHaveBeenCalledWith(
-      expect.stringContaining("You earned 1 credit"),
+      expect.stringContaining("קיבלתם קרדיט אחד"),
     );
   });
 });

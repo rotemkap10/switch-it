@@ -54,8 +54,8 @@ describe("landing page", () => {
     expect(signIn.querySelector("button")).not.toHaveClass("border-border");
     expect(createAccount.querySelector("button")).toHaveClass("border-border");
     expect(screen.queryByText(/never sells or guarantees/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Find parking/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Share a spot/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/חיפוש חניה/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/שיתוף חניה/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Confirm the handoff/i)).not.toBeInTheDocument();
     expect(
       screen.queryByText(/Find a spot someone is leaving/i),
@@ -161,15 +161,15 @@ describe("startup auth routing", () => {
 describe("Phase 10 terminal feedback copy", () => {
   it("uses clear completion and cancellation messages", () => {
     expect(FEEDBACK_SUCCESS_KEYS["handoff-completed"]).toContain(
-      "Parking handoff complete",
+      "המסירה הושלמה",
     );
     expect(FEEDBACK_SUCCESS_KEYS["handoff-completed"]).toContain(
-      "1 credit was used",
+      "ירד קרדיט אחד",
     );
     expect(FEEDBACK_SUCCESS_KEYS["handoff-cancelled-publisher"]).toContain(
-      "Spot cancelled",
+      "החניה בוטלה",
     );
-    expect(FEEDBACK_SUCCESS_KEYS["claim-cancelled"]).toContain("Spot released");
+    expect(FEEDBACK_SUCCESS_KEYS["claim-cancelled"]).toContain("ויתרתם על החניה");
   });
 
   it("does not expose Phase 9C routing keys", () => {

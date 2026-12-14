@@ -42,9 +42,9 @@ export function NavigationProviderSheet({
   links,
   onChoose,
   returnFocusRef,
-  title = "Open in",
+  title = "ניווט באמצעות",
   description = WEB_HANDOFF_LOCATION_DISCLOSURE,
-  dismissLabel = "Dismiss",
+  dismissLabel = "לא עכשיו",
 }: NavigationProviderSheetProps) {
   const titleId = useId();
   const descId = useId();
@@ -120,7 +120,7 @@ export function NavigationProviderSheet({
               <button
                 type="button"
                 className={[
-                  "motion-interactive-press flex min-h-[var(--app-tap-min)] w-full items-center rounded-[var(--radius-card)] border px-3 py-2.5 text-left text-sm font-medium text-foreground",
+                  "motion-interactive-press flex min-h-[var(--app-tap-min)] w-full items-center rounded-[var(--radius-card)] border px-3 py-2.5 text-start text-sm font-medium text-foreground",
                   provider.emphasized
                     ? "border-border bg-accent-soft hover:border-accent"
                     : "border-border bg-surface hover:bg-accent-soft",

@@ -3,7 +3,7 @@ import type { LocationLabelParts } from "@/lib/geocoding/types";
 import type { ReverseGeocodeInput, ReverseGeocodeResult } from "@/lib/geocoding/types";
 
 const MAPTILER_GEOCODING_BASE = "https://api.maptiler.com/geocoding";
-const DEFAULT_LANGUAGE = "en";
+const DEFAULT_LANGUAGE = "he";
 const REQUEST_TIMEOUT_MS = 7000;
 
 type MapTilerContext = {

@@ -21,7 +21,7 @@ vi.mock("@/components/map/CancelClaimButton", () => ({
       data-claim-id={claimId}
       onClick={() => onCancelled?.()}
     >
-      Release spot
+      ויתור על החניה
     </button>
   ),
 }));
@@ -53,7 +53,7 @@ vi.mock("@/components/ui/HandoffWindowCountdown", async () => {
           data-expires={expiresAtIso}
           data-compact={compact ? "true" : "false"}
         >
-          {compact ? "Handoff in 0:43" : "Handoff starts in 0:43"}
+          {compact ? "מסירה בעוד 0:43" : "המסירה תתחיל בעוד 0:43"}
         </div>
       );
     },
@@ -169,7 +169,7 @@ describe("activeClaimDestinationLabel", () => {
 describe("activeClaimCompactVehicleLabel", () => {
   it("joins make/model and masked plate without color", () => {
     expect(activeClaimCompactVehicleLabel(ownerVehicle)).toBe(
-      "Hyundai Tucson · 12-345-**",
+      "Hyundai Tucson · \u206612-345-**\u2069",
     );
     expect(
       activeClaimCompactVehicleLabel({
@@ -178,7 +178,7 @@ describe("activeClaimCompactVehicleLabel", () => {
         model: "Ranger",
         year: 2021,
       }),
-    ).toBe("Ford Ranger · 12-345-**");
+    ).toBe("Ford Ranger · \u206612-345-**\u2069");
   });
 });
 
@@ -270,14 +270,14 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(
       screen.queryByRole("button", { name: "Share live location" }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Not now" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "לא עכשיו" })).not.toBeInTheDocument();
 
     expect(screen.getByTestId("active-claim-complete-actions")).toBeInTheDocument();
     expect(screen.queryByTestId("complete-handoff-form")).not.toBeInTheDocument();
     expect(
       screen.getByTestId("seeker-waiting-confirmation"),
     ).toHaveTextContent(ACTIVE_CLAIM_WAITING_CONFIRMATION);
-    expect(screen.getAllByText("Look for this vehicle")).toHaveLength(1);
+    expect(screen.getAllByText("חפשו את הרכב הזה")).toHaveLength(1);
     expect(
       screen.queryByText(
         "Meet the other driver before they pull away so you can take the spot smoothly.",
@@ -310,13 +310,13 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(screen.queryByTestId("seeker-waiting-confirmation")).not.toBeInTheDocument();
     expect(screen.queryByTestId("plate-suffix-input")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Confirm handoff" }),
+      screen.queryByRole("button", { name: "אישור המסירה" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
   });
 
@@ -331,7 +331,7 @@ describe("ActiveClaimPanel sheet UX", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
 
     expect(screen.getByTestId("active-claim-sheet").className).toContain(
@@ -348,9 +348,9 @@ describe("ActiveClaimPanel sheet UX", () => {
       screen.queryByTestId("active-claim-complete-actions"),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Navigate to spot" }),
+      screen.queryByRole("button", { name: "ניווט לחניה" }),
     ).not.toBeInTheDocument();
-    expect(screen.getByText("Handoff in 0:43")).toBeInTheDocument();
+    expect(screen.getByText("מסירה בעוד 0:43")).toBeInTheDocument();
   });
 
   it("starts expanded with complete and cancel actions", () => {
@@ -366,12 +366,12 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(region).toHaveAttribute("aria-labelledby");
     expect(region).not.toHaveAttribute("aria-label");
     expect(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     ).toHaveAttribute("aria-expanded", "true");
     const toggle = screen.getByTestId("active-claim-expand-toggle");
     expect(toggle).toHaveClass("h-11", "w-11", "rounded-full");
     expect(toggle.querySelector("svg")).not.toHaveClass("rotate-180");
-    expect(screen.queryByText("Parking spot")).not.toBeInTheDocument();
+    expect(screen.queryByText("החניה")).not.toBeInTheDocument();
     expect(screen.queryByTestId("active-claim-address")).not.toBeInTheDocument();
     expect(screen.queryByTestId("claim-destination-preview-map")).not.toBeInTheDocument();
     expect(screen.getByText(ACTIVE_CLAIM_ON_WAY_STATUS)).toBeInTheDocument();
@@ -392,13 +392,13 @@ describe("ActiveClaimPanel sheet UX", () => {
       claim.spotExpiresAt,
     );
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
       screen.getByTestId("seeker-waiting-confirmation"),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
   });
 
@@ -417,19 +417,19 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(screen.getByTestId("vehicle-identity-card")).toBeInTheDocument();
     expect(screen.getByTestId("vehicle-illustration")).toBeInTheDocument();
     expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent(
-      "White",
+      "לבן",
     );
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Live location on")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום פעיל")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
 
     expect(
-      screen.getByRole("button", { name: /Expand handoff details/i }),
+      screen.getByRole("button", { name: /הצגת פרטי המסירה/i }),
     ).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByTestId("active-claim-sheet")).toHaveAttribute(
       "data-expanded",
@@ -444,23 +444,23 @@ describe("ActiveClaimPanel sheet UX", () => {
       screen.getByTestId("active-claim-expand-toggle").querySelector("svg"),
     ).toHaveClass("rotate-180");
     expect(screen.getByTestId("active-claim-collapsed-summary")).toBeInTheDocument();
-    expect(screen.getByText("Handoff in 0:43")).toBeInTheDocument();
+    expect(screen.getByText("מסירה בעוד 0:43")).toBeInTheDocument();
     expect(screen.getByTestId("active-claim-compact-vehicle")).toHaveTextContent(
-      "Hyundai Tucson · 12-345-**",
+      "Hyundai Tucson · \u206612-345-**\u2069",
     );
     expect(screen.queryByTestId("vehicle-identity-card")).not.toBeInTheDocument();
     expect(screen.queryByTestId("vehicle-illustration")).not.toBeInTheDocument();
     expect(screen.queryByTestId("vehicle-identity-color")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Navigate to spot" }),
+      screen.queryByRole("button", { name: "ניווט לחניה" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Confirm handoff" }),
+      screen.queryByRole("button", { name: "אישור המסירה" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Release spot" }),
+      screen.queryByRole("button", { name: "ויתור על החניה" }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByText("Live location on")).not.toBeInTheDocument();
+    expect(screen.queryByText("שיתוף המיקום פעיל")).not.toBeInTheDocument();
     expect(
       screen.queryByTestId("seeker-waiting-confirmation"),
     ).not.toBeInTheDocument();
@@ -479,10 +479,10 @@ describe("ActiveClaimPanel sheet UX", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
     await user.click(
-      screen.getByRole("button", { name: /Expand handoff details/i }),
+      screen.getByRole("button", { name: /הצגת פרטי המסירה/i }),
     );
 
     expect(screen.getByTestId("active-claim-sheet")).toHaveAttribute(
@@ -490,23 +490,23 @@ describe("ActiveClaimPanel sheet UX", () => {
       "true",
     );
     expect(screen.getByText(ACTIVE_CLAIM_ON_WAY_STATUS)).toBeInTheDocument();
-    expect(screen.getByText("Handoff starts in 0:43")).toBeInTheDocument();
+    expect(screen.getByText("המסירה תתחיל בעוד 0:43")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("vehicle-identity-card")).toBeInTheDocument();
     expect(screen.getByTestId("vehicle-illustration")).toBeInTheDocument();
     expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent(
-      "White",
+      "לבן",
     );
     expect(screen.getByText("Hyundai Tucson")).toBeInTheDocument();
     expect(screen.getByText("12-345-**")).toBeInTheDocument();
-    expect(screen.getByText("Live location on")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום פעיל")).toBeInTheDocument();
     expect(
       screen.getByTestId("seeker-waiting-confirmation"),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByTestId("active-claim-compact-vehicle"),
@@ -528,31 +528,31 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(countdownLifecycle.mounts).toBe(1);
     const shareCallsAfterMount = startSharingMock.mock.calls.length;
     expect(shareCallsAfterMount).toBeGreaterThan(0);
-    expect(screen.getByText("Handoff starts in 0:43")).toBeInTheDocument();
-    expect(screen.getByText("Live location on")).toBeInTheDocument();
+    expect(screen.getByText("המסירה תתחיל בעוד 0:43")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום פעיל")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
 
     expect(countdownLifecycle.mounts).toBe(1);
     expect(startSharingMock.mock.calls.length).toBe(shareCallsAfterMount);
-    expect(screen.getByText("Handoff in 0:43")).toBeInTheDocument();
+    expect(screen.getByText("מסירה בעוד 0:43")).toBeInTheDocument();
     expect(screen.getByTestId("active-claim-compact-vehicle")).toHaveTextContent(
-      "Hyundai Tucson · 12-345-**",
+      "Hyundai Tucson · \u206612-345-**\u2069",
     );
-    expect(screen.queryByText("Live location on")).not.toBeInTheDocument();
+    expect(screen.queryByText("שיתוף המיקום פעיל")).not.toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: /Expand handoff details/i }),
+      screen.getByRole("button", { name: /הצגת פרטי המסירה/i }),
     );
 
     expect(countdownLifecycle.mounts).toBe(1);
     expect(startSharingMock.mock.calls.length).toBe(shareCallsAfterMount);
-    expect(screen.getByText("Handoff starts in 0:43")).toBeInTheDocument();
-    expect(screen.getByText("Live location on")).toBeInTheDocument();
+    expect(screen.getByText("המסירה תתחיל בעוד 0:43")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום פעיל")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
   });
 
@@ -568,7 +568,7 @@ describe("ActiveClaimPanel sheet UX", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
 
     const sheet = screen.getByTestId("active-claim-sheet");
@@ -596,10 +596,10 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(
       screen.getByRole("region", { name: ACTIVE_CLAIM_ON_WAY_STATUS }),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Parking spot")).not.toBeInTheDocument();
+    expect(screen.queryByText("החניה")).not.toBeInTheDocument();
     expect(screen.queryByTestId("claim-destination-preview-map")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(screen.queryByText(/32\.085/)).not.toBeInTheDocument();
   });
@@ -615,25 +615,25 @@ describe("ActiveClaimPanel sheet UX", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
 
     await waitFor(() => {
       expect(
-        screen.getByRole("button", { name: /Expand handoff details/i }),
+        screen.getByRole("button", { name: /הצגת פרטי המסירה/i }),
       ).toHaveAttribute("aria-expanded", "false");
     });
     expect(
       screen.getByRole("region", { name: ACTIVE_CLAIM_ON_WAY_STATUS }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Handoff in 0:43")).toBeInTheDocument();
+    expect(screen.getByText("מסירה בעוד 0:43")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Navigate to spot" }),
+      screen.queryByRole("button", { name: "ניווט לחניה" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Release spot" }),
+      screen.queryByRole("button", { name: "ויתור על החניה" }),
     ).not.toBeInTheDocument();
   });
 
@@ -644,10 +644,10 @@ describe("ActiveClaimPanel sheet UX", () => {
 
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
   });
 
@@ -664,23 +664,23 @@ describe("ActiveClaimPanel sheet UX", () => {
     );
 
     const sheet = screen.getByTestId("navigation-provider-sheet");
-    expect(within(sheet).getByText("Open in")).toBeInTheDocument();
+    expect(within(sheet).getByText("ניווט באמצעות")).toBeInTheDocument();
     expect(within(sheet).getByRole("button", { name: "Waze" })).toBeInTheDocument();
     expect(
       within(sheet).getByText(
-        /Share your live location while you drive to the parking spot/,
+        /המיקום שלכם ישותף בזמן הנסיעה לחניה/,
       ),
     ).toBeInTheDocument();
 
-    await user.click(within(sheet).getByRole("button", { name: "Dismiss" }));
+    await user.click(within(sheet).getByRole("button", { name: "לא עכשיו" }));
 
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
     expect(screen.getByTestId("active-claim-sheet")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("seeker-waiting-confirmation")).toHaveTextContent(
       ACTIVE_CLAIM_WAITING_CONFIRMATION,
@@ -695,9 +695,9 @@ describe("ActiveClaimPanel sheet UX", () => {
       <ActiveClaimPanel claim={claim} destination={destination} />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     const dialog = screen.getByRole("dialog");
-    expect(within(dialog).getByText("Open in")).toBeInTheDocument();
+    expect(within(dialog).getByText("ניווט באמצעות")).toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: "Waze" })).toBeInTheDocument();
     expect(
       within(dialog).getByRole("button", { name: "Google Maps" }),
@@ -705,7 +705,7 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(
       within(dialog).getByRole("button", { name: "Apple Maps" }),
     ).toBeInTheDocument();
-    expect(within(dialog).getByRole("button", { name: "Dismiss" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "לא עכשיו" })).toBeInTheDocument();
 
     const labels = within(dialog)
       .getAllByRole("button")
@@ -718,7 +718,7 @@ describe("ActiveClaimPanel sheet UX", () => {
       <ActiveClaimPanel claim={claim} destination={null} />,
     );
     expect(
-      screen.queryByRole("button", { name: "Navigate to spot" }),
+      screen.queryByRole("button", { name: "ניווט לחניה" }),
     ).not.toBeInTheDocument();
 
     rerender(
@@ -728,7 +728,7 @@ describe("ActiveClaimPanel sheet UX", () => {
       />,
     );
     expect(
-      screen.queryByRole("button", { name: "Navigate to spot" }),
+      screen.queryByRole("button", { name: "ניווט לחניה" }),
     ).not.toBeInTheDocument();
   });
 
@@ -737,7 +737,7 @@ describe("ActiveClaimPanel sheet UX", () => {
     const openSpy = vi.mocked(window.open);
     renderPanel(<ActiveClaimPanel claim={claim} destination={destination} />);
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     await user.click(screen.getByRole("button", { name: "Waze" }));
 
     expect(openSpy).toHaveBeenCalledWith(
@@ -749,10 +749,10 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(startSharingMock).toHaveBeenCalled();
     expect(forceStopMock).not.toHaveBeenCalled();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Open in Waze" }),
+      screen.queryByRole("button", { name: "ניווט באמצעות Waze" }),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Change navigation app" }),
@@ -761,10 +761,10 @@ describe("ActiveClaimPanel sheet UX", () => {
       screen.queryByRole("button", { name: "Waze · Change" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Open in" }),
+      screen.queryByRole("button", { name: "ניווט באמצעות" }),
     ).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     expect(screen.getByTestId("navigation-provider-sheet")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Google Maps" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Apple Maps" })).toBeInTheDocument();
@@ -781,7 +781,7 @@ describe("ActiveClaimPanel sheet UX", () => {
 
     expect(screen.queryByTestId("complete-handoff-form")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toHaveAttribute("data-claim-id", claim.claimId);
   });
 
@@ -796,13 +796,13 @@ describe("ActiveClaimPanel sheet UX", () => {
       />,
     );
 
-    expect(screen.getAllByText("Look for this vehicle")).toHaveLength(1);
+    expect(screen.getAllByText("חפשו את הרכב הזה")).toHaveLength(1);
     expect(
       screen.queryByText(
         "Meet the other driver before they pull away so you can take the spot smoothly.",
       ),
     ).not.toBeInTheDocument();
-    expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent("White");
+    expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent("לבן");
     expect(screen.getByText("Hyundai Tucson")).toBeInTheDocument();
     expect(screen.getByText("12-345-**")).toBeInTheDocument();
     expect(screen.queryByText("12-345-67")).not.toBeInTheDocument();
@@ -811,14 +811,14 @@ describe("ActiveClaimPanel sheet UX", () => {
     ).not.toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
 
-    expect(screen.queryByText("Look for this vehicle")).not.toBeInTheDocument();
+    expect(screen.queryByText("חפשו את הרכב הזה")).not.toBeInTheDocument();
     expect(screen.getByTestId("active-claim-compact-vehicle")).toHaveTextContent(
-      "Hyundai Tucson · 12-345-**",
+      "Hyundai Tucson · \u206612-345-**\u2069",
     );
-    expect(screen.queryByText("White")).not.toBeInTheDocument();
+    expect(screen.queryByText("לבן")).not.toBeInTheDocument();
     expect(
       screen.queryByTestId("handoff-vehicle-animation"),
     ).not.toBeInTheDocument();
@@ -838,22 +838,22 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(
       screen.queryByTestId("handoff-vehicle-animation"),
     ).not.toBeInTheDocument();
-    expect(screen.getByText("Look for this vehicle")).toBeInTheDocument();
+    expect(screen.getByText("חפשו את הרכב הזה")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
     await user.click(
-      screen.getByRole("button", { name: /Expand handoff details/i }),
+      screen.getByRole("button", { name: /הצגת פרטי המסירה/i }),
     );
 
     expect(
       screen.queryByTestId("handoff-vehicle-animation"),
     ).not.toBeInTheDocument();
-    expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent("White");
+    expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent("לבן");
     expect(screen.getByText("12-345-**")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("seeker-waiting-confirmation")).toBeInTheDocument();
     expect(screen.queryByTestId("complete-handoff-form")).not.toBeInTheDocument();
@@ -875,9 +875,9 @@ describe("ActiveClaimPanel sheet UX", () => {
       />,
     );
 
-    expect(screen.getByText("Look for this vehicle")).toBeInTheDocument();
+    expect(screen.getByText("חפשו את הרכב הזה")).toBeInTheDocument();
     expect(
-      screen.getByText("Vehicle details not added yet"),
+      screen.getByText("עדיין לא נוספו פרטי רכב"),
     ).toBeInTheDocument();
     expect(screen.queryByText(/@/)).not.toBeInTheDocument();
   });
@@ -892,7 +892,7 @@ describe("ActiveClaimPanel sheet UX", () => {
       />,
     );
 
-    expect(screen.queryByText("Look for this vehicle")).not.toBeInTheDocument();
+    expect(screen.queryByText("חפשו את הרכב הזה")).not.toBeInTheDocument();
   });
 
   it("navigates with exact coordinates when the display address differs", async () => {
@@ -906,9 +906,9 @@ describe("ActiveClaimPanel sheet UX", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     await user.click(screen.getByRole("button", { name: "Waze" }));
 
     expect(openSpy).toHaveBeenCalledWith(
@@ -920,7 +920,7 @@ describe("ActiveClaimPanel sheet UX", () => {
   });
 
   it("does not show straight-line distance copy on the simplified seeker card", () => {
-    distanceState.label = "120 m away";
+    distanceState.label = "במרחק 120 מ׳";
     distanceState.meters = 120;
     renderPanel(
       <ActiveClaimPanel claim={claim} destination={destination} />,
@@ -929,7 +929,7 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(screen.queryByTestId("active-claim-distance")).not.toBeInTheDocument();
     expect(screen.getByText(ACTIVE_CLAIM_ON_WAY_STATUS)).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
       screen.getByTestId("seeker-waiting-confirmation"),
@@ -944,13 +944,13 @@ describe("ActiveClaimPanel sheet UX", () => {
 
     expect(screen.queryByTestId("active-claim-distance")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
       screen.getByTestId("seeker-waiting-confirmation"),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Release spot" }),
+      screen.getByRole("button", { name: "ויתור על החניה" }),
     ).toBeInTheDocument();
   });
 
@@ -1002,9 +1002,9 @@ describe("ActiveClaimPanel sheet UX", () => {
     );
 
     expect(screen.queryByTestId("claim-destination-preview-map")).not.toBeInTheDocument();
-    expect(screen.queryByText("Parking spot")).not.toBeInTheDocument();
+    expect(screen.queryByText("החניה")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
   });
 
@@ -1020,7 +1020,7 @@ describe("ActiveClaimPanel sheet UX", () => {
 
     expect(screen.queryByTestId("active-claim-address")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("claim-destination-preview-map")).not.toBeInTheDocument();
   });
@@ -1037,7 +1037,7 @@ describe("ActiveClaimPanel sheet UX", () => {
 
     expect(screen.queryByTestId("claim-destination-preview-map")).not.toBeInTheDocument();
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
     expect(
       screen.queryByTestId("claim-destination-preview-map"),
@@ -1046,7 +1046,7 @@ describe("ActiveClaimPanel sheet UX", () => {
 
   it("shifts emphasis toward complete when the seeker is very close", async () => {
     const user = userEvent.setup();
-    distanceState.label = "40 m away";
+    distanceState.label = "במרחק 40 מ׳";
     distanceState.meters = 40;
     renderPanel(
       <ActiveClaimPanel
@@ -1065,26 +1065,26 @@ describe("ActiveClaimPanel sheet UX", () => {
     );
     expect(screen.getByTestId("seeker-waiting-confirmation")).toBeInTheDocument();
     expect(screen.queryByTestId("complete-handoff-form")).not.toBeInTheDocument();
-    expect(screen.getByText("Look for this vehicle")).toBeInTheDocument();
+    expect(screen.getByText("חפשו את הרכב הזה")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
 
-    expect(screen.getByText("Handoff in 0:43")).toBeInTheDocument();
+    expect(screen.getByText("מסירה בעוד 0:43")).toBeInTheDocument();
     expect(screen.getByTestId("active-claim-compact-vehicle")).toHaveTextContent(
-      "Hyundai Tucson · 12-345-**",
+      "Hyundai Tucson · \u206612-345-**\u2069",
     );
     expect(
       screen.queryByTestId("seeker-waiting-confirmation"),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Release spot" }),
+      screen.queryByRole("button", { name: "ויתור על החניה" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Navigate to spot" }),
+      screen.queryByRole("button", { name: "ניווט לחניה" }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByText("Look for this vehicle")).not.toBeInTheDocument();
+    expect(screen.queryByText("חפשו את הרכב הזה")).not.toBeInTheDocument();
   });
 
   it("renders paused live-location status without blocking the claim", () => {
@@ -1093,9 +1093,9 @@ describe("ActiveClaimPanel sheet UX", () => {
       <ActiveClaimPanel claim={claim} destination={destination} />,
     );
 
-    expect(screen.getByText("Live location paused")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום מושהה")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
       screen.getByTestId("seeker-waiting-confirmation"),
@@ -1108,13 +1108,13 @@ describe("ActiveClaimPanel sheet UX", () => {
       <ActiveClaimPanel claim={claim} destination={destination} />,
     );
 
-    expect(screen.getByText("Live location delayed")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום מתעכב")).toBeInTheDocument();
     expect(screen.getByTestId("seeker-share-location-hint")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Stop sharing" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
       screen.getByTestId("seeker-waiting-confirmation"),
@@ -1127,7 +1127,7 @@ describe("ActiveClaimPanel sheet UX", () => {
       <ActiveClaimPanel claim={claim} destination={destination} />,
     );
 
-    expect(screen.getByText("Live location on")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום פעיל")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Stop sharing" }),
     ).not.toBeInTheDocument();
@@ -1146,7 +1146,7 @@ describe("ActiveClaimPanel sheet UX", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Release spot" }));
+    await user.click(screen.getByRole("button", { name: "ויתור על החניה" }));
     expect(forceStopMock).toHaveBeenCalled();
   });
 });
@@ -1161,7 +1161,7 @@ describe("active claim experience gating", () => {
       screen.queryByRole("region", { name: "Rothschild Blvd 1" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Navigate to spot" }),
+      screen.queryByRole("button", { name: "ניווט לחניה" }),
     ).not.toBeInTheDocument();
   });
 });

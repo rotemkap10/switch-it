@@ -22,7 +22,7 @@ export default async function ProfilePage() {
 
   if (error || !profile) {
     return (
-      <AuthenticatedShell
+      <AuthenticatedShell untranslated
         title="Profile"
         vehicleAccess="allow-incomplete"
         headerAlign="center"
@@ -43,7 +43,7 @@ export default async function ProfilePage() {
   };
 
   return (
-    <AuthenticatedShell
+    <AuthenticatedShell untranslated
       title="Profile"
       vehicleAccess="allow-incomplete"
       headerAlign="center"

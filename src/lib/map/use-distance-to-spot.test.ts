@@ -35,7 +35,7 @@ describe("useDistanceToSpot", () => {
     const { result } = renderHook(() => useDistanceToSpot(destination));
 
     await waitFor(() => {
-      expect(result.current.label).toMatch(/^\d+ m away$/);
+      expect(result.current.label).toMatch(/^במרחק \d+ מ׳$/);
       expect(result.current.meters).toBeGreaterThan(100);
       expect(result.current.meters).toBeLessThan(130);
     });

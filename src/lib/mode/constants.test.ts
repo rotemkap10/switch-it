@@ -21,8 +21,8 @@ describe("mode constants helpers", () => {
   it("exposes mode home routes and canonical labels", () => {
     expect(MODE_HOME.seeker).toBe("/map");
     expect(MODE_HOME.leaver).toBe("/spots/new");
-    expect(MODE_LABELS.seeker).toBe("Find parking");
-    expect(MODE_LABELS.leaver).toBe("Share a spot");
+    expect(MODE_LABELS.seeker).toBe("חיפוש חניה");
+    expect(MODE_LABELS.leaver).toBe("שיתוף חניה");
   });
 
   it("derives mode from the pathname", () => {

@@ -69,7 +69,7 @@ async function enterPlateSuffix(
   digits: string,
 ) {
   await user.type(
-    screen.getByRole("textbox", { name: "Last 2 digits" }),
+    screen.getByRole("textbox", { name: "2 ספרות אחרונות" }),
     digits,
   );
 }
@@ -96,11 +96,11 @@ describe("CompleteHandoffForm", () => {
   it("shows plate-digit verification instead of the spoken handoff code", () => {
     renderForm();
 
-    expect(screen.getByText("Confirm the arriving vehicle")).toBeInTheDocument();
-    expect(screen.getByText("Last 2 digits")).toBeInTheDocument();
+    expect(screen.getByText("אימות הרכב שהגיע")).toBeInTheDocument();
+    expect(screen.getByText("2 ספרות אחרונות")).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Enter the last 2 digits of the arriving vehicle’s plate.",
+        "הזינו את 2 הספרות האחרונות במספר הרכב שהגיע.",
       ),
     ).toBeInTheDocument();
     expect(
@@ -114,7 +114,7 @@ describe("CompleteHandoffForm", () => {
       ),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     ).toBeInTheDocument();
     const suffix = screen.getByTestId("plate-suffix-input");
     expect(suffix).not.toHaveFocus();
@@ -137,11 +137,11 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "6");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Enter the last 2 digits.")).toBeInTheDocument();
+      expect(screen.getByText("הזינו את 2 הספרות האחרונות.")).toBeInTheDocument();
     });
     expect(screen.getByTestId("plate-suffix-input")).not.toHaveFocus();
   });
@@ -152,7 +152,7 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "67");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
@@ -173,11 +173,11 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "6");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Enter the last 2 digits.")).toBeInTheDocument();
+      expect(screen.getByText("הזינו את 2 הספרות האחרונות.")).toBeInTheDocument();
     });
   });
 
@@ -188,8 +188,8 @@ describe("CompleteHandoffForm", () => {
       </FeedbackShell>,
     );
 
-    expect(screen.getByText("Last 2 digits")).toBeInTheDocument();
-    const button = screen.getByRole("button", { name: "Confirm handoff" });
+    expect(screen.getByText("2 ספרות אחרונות")).toBeInTheDocument();
+    const button = screen.getByRole("button", { name: "אישור המסירה" });
     expect(button).toHaveAttribute("data-emphasized", "true");
     expect(button.className).toContain("border-accent");
     expect(button.className).toContain("border-2");
@@ -207,7 +207,7 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "67");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
@@ -232,7 +232,7 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "67");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
@@ -255,7 +255,7 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "67");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
@@ -263,7 +263,7 @@ describe("CompleteHandoffForm", () => {
     });
     expect(playSound).not.toHaveBeenCalled();
     expect(screen.queryByTestId("handoff-success-overlay")).not.toBeInTheDocument();
-    expect(screen.queryByText("+1 credit")).not.toBeInTheDocument();
+    expect(screen.queryByText("\u200E+1 קרדיט")).not.toBeInTheDocument();
   });
 
   it("shows publisher +1 credit only after complete_claim succeeds", async () => {
@@ -281,14 +281,14 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "67");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
       expect(screen.getByTestId("handoff-success-overlay")).toBeInTheDocument();
     });
-    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("+1 credit");
-    expect(screen.getByText("Thanks for sharing your spot.")).toBeInTheDocument();
+    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("\u200E+1 קרדיט");
+    expect(screen.getByText("תודה ששיתפתם את החניה.")).toBeInTheDocument();
 
     rerender(
       <FeedbackShell>
@@ -298,7 +298,7 @@ describe("CompleteHandoffForm", () => {
       </FeedbackShell>,
     );
     expect(screen.getByTestId("header-credits-balance")).toHaveTextContent("5");
-    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("+1 credit");
+    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("\u200E+1 קרדיט");
   });
 
   it("does not show success after a failed completion", async () => {
@@ -311,14 +311,14 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "67");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
       expect(screen.getByText("Those digits do not match.")).toBeInTheDocument();
     });
     expect(screen.queryByTestId("handoff-success-overlay")).not.toBeInTheDocument();
-    expect(screen.queryByText("+1 credit")).not.toBeInTheDocument();
+    expect(screen.queryByText("\u200E+1 קרדיט")).not.toBeInTheDocument();
     expect(screen.getByTestId("complete-handoff-form")).toBeInTheDocument();
   });
 
@@ -328,7 +328,7 @@ describe("CompleteHandoffForm", () => {
 
     await enterPlateSuffix(user, "67");
     await user.click(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     );
 
     await waitFor(() => {
@@ -338,6 +338,6 @@ describe("CompleteHandoffForm", () => {
     presentHandoffCompletionSuccess({ claimId, role: "publisher" });
     presentHandoffCompletionSuccess({ claimId, role: "seeker" });
     expect(screen.getAllByTestId("handoff-success-overlay")).toHaveLength(1);
-    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("+1 credit");
+    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("\u200E+1 קרדיט");
   });
 });

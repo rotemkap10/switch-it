@@ -62,7 +62,7 @@ export function HandoffVehicleSection({
           className="text-sm text-muted"
           data-testid="handoff-vehicle-fallback"
         >
-          Vehicle details not added yet
+          עדיין לא נוספו פרטי רכב
         </p>
       )}
     </section>

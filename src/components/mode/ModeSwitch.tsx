@@ -81,7 +81,7 @@ export function ModeSwitch({ fullWidth = false }: ModeSwitchProps) {
         navigating ? "is-mode-pending" : "",
       ].join(" ")}
       role="tablist"
-      aria-label="App mode"
+      aria-label="מצב האפליקציה"
       aria-busy={navigating || undefined}
       data-testid="mode-switch"
       data-pending={navigating ? "true" : "false"}
@@ -90,10 +90,11 @@ export function ModeSwitch({ fullWidth = false }: ModeSwitchProps) {
       {selected ? (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-[calc(var(--radius-card)-2px)] bg-accent shadow-sm motion-mode-pill"
+          className="pointer-events-none absolute inset-y-0.5 start-0.5 w-[calc(50%-2px)] rounded-[calc(var(--radius-card)-2px)] bg-accent shadow-sm motion-mode-pill"
           data-testid="mode-switch-pill"
           style={{
-            transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`,
+            // Right-to-left: the second option is to the left of the first.
+            transform: `translateX(${Math.max(activeIndex, 0) * -100}%)`,
           }}
         />
       ) : null}

@@ -1,6 +1,6 @@
 /** Shown when the publisher cancels while the seeker has an active handoff. */
 export const SEEKER_PARKING_SPOT_NO_LONGER_AVAILABLE =
-  "This parking spot is no longer available";
+  "החניה כבר לא זמינה";
 
 export type SeekerHandoffTerminalReason =
   | "publisher_cancel"

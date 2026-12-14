@@ -93,7 +93,7 @@ describe("claim live location snapshot pipeline contracts", () => {
       resolve(root, "src/components/spots/PublisherLiveProgressMap.tsx"),
       "utf8",
     );
-    expect(map).toContain("Recenter");
+    expect(map).toContain("מרכוז");
     expect(map).toContain("CurrentLocationControl");
     expect(map).not.toContain(">Follow<");
   });

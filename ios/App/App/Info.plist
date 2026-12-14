@@ -67,13 +67,13 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Switch It shares your live location with the leaving driver during an active parking handoff so they know when you are approaching.</string>
+	<string>Switch It משתפת את המיקום שלך עם הנהג שמפנה את החניה במהלך מסירה פעילה, כדי שיידע מתי מתקרבים אליו.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Switch It continues sharing your live location with the leaving driver while you navigate in Waze or Maps during an active parking handoff.</string>
+	<string>Switch It ממשיכה לשתף את המיקום שלך עם הנהג שמפנה את החניה גם בזמן ניווט ב-Waze או במפות, במהלך מסירה פעילה.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Switch It continues sharing your live location with the leaving driver while you navigate in Waze or Maps during an active parking handoff.</string>
+	<string>Switch It ממשיכה לשתף את המיקום שלך עם הנהג שמפנה את החניה גם בזמן ניווט ב-Waze או במפות, במהלך מסירה פעילה.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Switch It uses the camera so you can take a photo of your car for other drivers to recognize during a parking handoff.</string>
+	<string>Switch It משתמשת במצלמה כדי לצלם את הרכב שלך, כך שנהגים אחרים יזהו אותו במהלך מסירת חניה.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>

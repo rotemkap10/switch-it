@@ -363,8 +363,8 @@ export default async function MapPage() {
   return (
     <AuthenticatedShell
       layout="map"
-      title="Find parking"
-      description="Choose a spot nearby."
+      title="חיפוש חניה"
+      description="בוחרים חניה בסביבה."
       handoffException="active-seeker"
       access={access}
     >

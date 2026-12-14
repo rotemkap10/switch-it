@@ -135,7 +135,7 @@ export default async function NewSpotPage() {
   return (
     <AuthenticatedShell
       layout={view.layout}
-      title="Share a spot"
+      title="שיתוף חניה"
       description=""
       handoffException="active-publisher"
       access={access}
@@ -149,7 +149,7 @@ export default async function NewSpotPage() {
       />
       {view.showCompose ? null : <VehicleSetupReminder />}
       {view.showLoadError ? (
-        <Alert tone="error">Could not load your parking spot.</Alert>
+        <Alert tone="error">לא הצלחנו לטעון את החניה שלכם.</Alert>
       ) : null}
 
       {publisherSpot ? (

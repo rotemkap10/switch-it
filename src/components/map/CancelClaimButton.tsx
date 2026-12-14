@@ -73,7 +73,7 @@ export function CancelClaimButton({
   if (state.success) {
     return (
       <p className="text-xs text-muted" role="status">
-        Updating your trip…
+        מעדכנים את הנסיעה…
       </p>
     );
   }
@@ -91,7 +91,7 @@ export function CancelClaimButton({
         }}
         data-testid="cancel-claim-trigger"
       >
-        Release spot
+        ויתור על החניה
       </Button>
 
       <CancellationReasonSheet
@@ -100,15 +100,15 @@ export function CancelClaimButton({
           setOpen(false);
           setReason(null);
         }}
-        title="Why are you releasing the spot?"
+        title="למה מוותרים על החניה?"
         options={SEEKER_OPTIONS}
         selected={reason}
         onSelectedChange={setReason}
         formAction={formAction}
         hiddenFields={{ claim_id: claimId }}
-        confirmLabel="Release spot"
-        confirmPendingLabel="Releasing…"
-        closeLabel="Keep handoff"
+        confirmLabel="ויתור על החניה"
+        confirmPendingLabel="מוותרים…"
+        closeLabel="להמשיך במסירה"
         pending={pending}
         testId="cancel-claim-confirm"
         returnFocusRef={triggerRef}

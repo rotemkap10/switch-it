@@ -73,7 +73,7 @@ export function StartHandoffNowButton({
         className="w-full !min-h-[var(--app-tap-min)]"
         data-testid="start-handoff-now"
       >
-        {pending ? "Starting…" : "I’m leaving now"}
+        {pending ? "מתחילים…" : "יוצאים עכשיו"}
       </Button>
     </form>
   );

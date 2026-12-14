@@ -11,15 +11,15 @@ describe("BrandedLoadingState", () => {
   it("renders the driving-car loader with a polite status region", () => {
     render(
       <BrandedLoadingState
-        label="Loading…"
+        label="טוענים…"
         variant="page"
-        ariaLabel="Loading page"
+        ariaLabel="הדף נטען"
         reducedMotion
       />,
     );
 
     expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
-    expect(screen.getByLabelText("Loading page")).toBeInTheDocument();
+    expect(screen.getByLabelText("הדף נטען")).toBeInTheDocument();
     expect(screen.getByTestId("branded-loading-car")).toBeInTheDocument();
     expect(screen.getByTestId("branded-loading-car")).toHaveAttribute(
       "data-animated",
@@ -31,7 +31,7 @@ describe("BrandedLoadingState", () => {
 
   it("animates when reduced motion is off", () => {
     const { container } = render(
-      <BrandedLoadingState label="Loading…" reducedMotion={false} />,
+      <BrandedLoadingState label="טוענים…" reducedMotion={false} />,
     );
     expect(container.querySelector(".branded-loading-car-animate")).not.toBeNull();
     expect(screen.getByTestId("branded-loading-car")).toHaveAttribute(
@@ -57,7 +57,7 @@ describe("PageRouteLoadingChrome", () => {
     render(<PageRouteLoadingChrome testId="profile-loading-shell" />);
     expect(screen.getByTestId("profile-loading-shell")).toBeInTheDocument();
     expect(screen.getByTestId("branded-loading-car")).toBeInTheDocument();
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(screen.getByText("טוענים…")).toBeInTheDocument();
     expect(
       screen.getByTestId("profile-loading-shell").querySelector(".animate-pulse"),
     ).toBeNull();

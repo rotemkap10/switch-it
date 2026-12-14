@@ -62,7 +62,7 @@ export function HandoffTerminalEndedOverlay({
           disabled={exiting}
           data-testid="handoff-terminal-continue"
         >
-          Continue
+          המשך
         </Button>
       </div>
     </div>

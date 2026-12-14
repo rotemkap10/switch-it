@@ -469,6 +469,8 @@ export function BaseMap({
     <div className={["relative h-full w-full", className].join(" ")} style={style}>
       <div
         ref={containerRef}
+        // MapLibre positions its controls and markers left-to-right.
+        dir="ltr"
         className={[
           "absolute inset-0 h-full w-full touch-none overscroll-none map-canvas-fade",
           visuallyReady ? "is-ready" : "",

@@ -127,7 +127,7 @@ describe("HandoffPushController", () => {
       ).toBeInTheDocument();
       expect(
         screen.getByRole("heading", {
-          name: /Stay updated during your handoff/i,
+          name: /עדכונים במהלך המסירה/i,
         }),
       ).toBeInTheDocument();
       expect(requestPermissions).not.toHaveBeenCalled();
@@ -137,7 +137,7 @@ describe("HandoffPushController", () => {
       const user = userEvent.setup();
       render(<HandoffPushController userId="user-1" hasActiveHandoff />);
       await screen.findByTestId("handoff-push-preprompt");
-      await user.click(screen.getByRole("button", { name: "Not now" }));
+      await user.click(screen.getByRole("button", { name: "לא עכשיו" }));
       expect(requestPermissions).not.toHaveBeenCalled();
       expect(register).not.toHaveBeenCalled();
       expect(
@@ -150,7 +150,7 @@ describe("HandoffPushController", () => {
       render(<HandoffPushController userId="user-1" hasActiveHandoff />);
       await screen.findByTestId("handoff-push-preprompt");
       await user.click(
-        screen.getByRole("button", { name: "Enable notifications" }),
+        screen.getByRole("button", { name: "הפעלת התראות" }),
       );
       expect(requestPermissions).toHaveBeenCalledTimes(1);
       expect(register).toHaveBeenCalledTimes(1);

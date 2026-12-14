@@ -381,7 +381,7 @@ describe("ParkingMapMapLibre picker mode", () => {
     expect(onPickerLocationChange).toHaveBeenCalledWith(32.1, 34.8);
     expect(mockMap.jumpTo).not.toHaveBeenCalled();
     expect(mockMap.easeTo).not.toHaveBeenCalled();
-    expect(await screen.findByText("Location selected")).toBeInTheDocument();
+    expect(await screen.findByText("המיקום נבחר")).toBeInTheDocument();
   });
 
   it("does not treat a map-originated commit as an external camera command", async () => {
@@ -434,7 +434,7 @@ describe("ParkingMapMapLibre picker mode", () => {
 
     mockMap.easeTo.mockClear();
     await user.click(
-      await screen.findByRole("button", { name: "Use my current location" }),
+      await screen.findByRole("button", { name: "שימוש במיקום הנוכחי שלי" }),
     );
     expect(onRequested).toHaveBeenCalledTimes(1);
 

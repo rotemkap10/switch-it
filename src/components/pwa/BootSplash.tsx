@@ -20,7 +20,7 @@ export function BootSplash() {
       data-testid="app-launch-splash"
       role="status"
       aria-live="polite"
-      aria-label="Loading Switch It"
+      aria-label="Switch It נטענת"
       style={{
         position: "fixed",
         inset: 0,

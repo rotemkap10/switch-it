@@ -46,7 +46,7 @@ export function ExtendHandoffWaitButton({
 
   useActionFeedback(state, {
     successMessage: (s) =>
-      s.changed ? "Waiting time extended." : "Maximum wait already reached.",
+      s.changed ? "זמן ההמתנה הוארך." : "הגעתם לזמן ההמתנה המרבי.",
     toastErrors: true,
   });
 
@@ -80,7 +80,7 @@ export function ExtendHandoffWaitButton({
         data-testid="extend-handoff-wait"
         aria-label={label}
       >
-        {pending ? "Extending…" : label}
+        {pending ? "מאריכים…" : label}
       </Button>
     </form>
   );

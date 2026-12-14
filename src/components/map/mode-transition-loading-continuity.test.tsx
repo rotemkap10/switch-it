@@ -123,6 +123,6 @@ describe("mode transition loading continuity", () => {
       "data-variant",
       "compact",
     );
-    expect(screen.getByText("Loading the map…")).toBeInTheDocument();
+    expect(screen.getByText("טוענים את המפה…")).toBeInTheDocument();
   });
 });

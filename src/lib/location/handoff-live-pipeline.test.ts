@@ -284,7 +284,7 @@ describe("handoff live-location pipeline contracts", () => {
       resolve(root, "src/lib/map/publisher-live-map-sources.ts"),
       "utf8",
     );
-    expect(map).toContain("Recenter");
+    expect(map).toContain("מרכוז");
     expect(map).toContain("CurrentLocationControl");
     expect(map).not.toContain(">Follow<");
     expect(sources).toContain("SEEKER_MARKER_IMAGE_IDS.seekerLive");

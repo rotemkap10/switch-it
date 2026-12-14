@@ -35,7 +35,7 @@ export async function publishSpot(
 ): Promise<PublishSpotActionState> {
   return runHandoffAction(
     "publish_spot",
-    "Could not publish parking spot.",
+    "לא הצלחנו לפרסם את החניה.",
     {},
     async () => {
       const parsed = publishSpotSchema.safeParse({
@@ -73,7 +73,7 @@ export async function publishSpot(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not publish parking spot.");
+        const mapped = mapAppError(error, "לא הצלחנו לפרסם את החניה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 
@@ -116,7 +116,7 @@ export async function startHandoffNow(
 
   return runHandoffAction(
     "start_handoff_now",
-    "Could not start the handoff.",
+    "לא הצלחנו להתחיל את המסירה.",
     { spotId: parsed.data.spot_id },
     async () => {
       const { supabase } = await requireUser();
@@ -125,7 +125,7 @@ export async function startHandoffNow(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not start the handoff.");
+        const mapped = mapAppError(error, "לא הצלחנו להתחיל את המסירה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 
@@ -179,7 +179,7 @@ export async function cancelSpot(
 
   return runHandoffAction(
     "cancel_spot",
-    "Could not cancel this parking spot.",
+    "לא הצלחנו לבטל את החניה.",
     { spotId: parsed.data.spot_id },
     async () => {
       const { supabase } = await requireUser();
@@ -189,7 +189,7 @@ export async function cancelSpot(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not cancel this parking spot.");
+        const mapped = mapAppError(error, "לא הצלחנו לבטל את החניה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 

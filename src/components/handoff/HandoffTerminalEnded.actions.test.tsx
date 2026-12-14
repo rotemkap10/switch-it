@@ -53,23 +53,23 @@ describe("handoff terminal ended local actions", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Release spot" }));
-    await user.click(screen.getByRole("radio", { name: "Too far" }));
+    await user.click(screen.getByRole("button", { name: "ויתור על החניה" }));
+    await user.click(screen.getByRole("radio", { name: "רחוק מדי" }));
     const dialog = screen.getByTestId("cancel-claim-confirm");
     await user.click(dialog.querySelector("button[type='submit']") as HTMLButtonElement);
 
     await waitFor(() => {
       expect(screen.getByTestId("handoff-terminal-overlay")).toBeInTheDocument();
     });
-    expect(screen.getByText("Spot released")).toBeInTheDocument();
-    expect(screen.getByText("You released this handoff.")).toBeInTheDocument();
-    expect(screen.getByText("No credits were transferred.")).toBeInTheDocument();
+    expect(screen.getByText("ויתרתם על החניה")).toBeInTheDocument();
+    expect(screen.getByText("המסירה הסתיימה.")).toBeInTheDocument();
+    expect(screen.getByText("לא עברו קרדיטים.")).toBeInTheDocument();
     expect(screen.getByTestId("header-credits-balance")).toHaveTextContent("6");
   });
 
   it("does not show terminal overlay when seeker release fails", async () => {
     cancelClaimMock.mockResolvedValue({
-      error: "Could not cancel this claim.",
+      error: "לא הצלחנו לבטל את המסירה.",
       errorCode: "UNKNOWN",
     });
     const user = userEvent.setup();
@@ -80,13 +80,13 @@ describe("handoff terminal ended local actions", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Release spot" }));
-    await user.click(screen.getByRole("radio", { name: "Too far" }));
+    await user.click(screen.getByRole("button", { name: "ויתור על החניה" }));
+    await user.click(screen.getByRole("radio", { name: "רחוק מדי" }));
     const dialog = screen.getByTestId("cancel-claim-confirm");
     await user.click(dialog.querySelector("button[type='submit']") as HTMLButtonElement);
 
     await waitFor(() => {
-      expect(screen.getByText("Could not cancel this claim.")).toBeInTheDocument();
+      expect(screen.getByText("לא הצלחנו לבטל את המסירה.")).toBeInTheDocument();
     });
     expect(screen.queryByTestId("handoff-terminal-overlay")).not.toBeInTheDocument();
   });
@@ -101,22 +101,22 @@ describe("handoff terminal ended local actions", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Cancel handoff" }));
-    await user.click(screen.getByRole("radio", { name: "I had to leave" }));
+    await user.click(screen.getByRole("button", { name: "ביטול המסירה" }));
+    await user.click(screen.getByRole("radio", { name: "נאלצתי לצאת" }));
     const dialog = screen.getByTestId("cancel-spot-confirm");
     await user.click(dialog.querySelector("button[type='submit']") as HTMLButtonElement);
 
     await waitFor(() => {
       expect(screen.getByTestId("handoff-terminal-overlay")).toBeInTheDocument();
     });
-    expect(screen.getByText("Spot cancelled")).toBeInTheDocument();
-    expect(screen.getByText("This handoff has ended.")).toBeInTheDocument();
-    expect(screen.getByText("No credits were transferred.")).toBeInTheDocument();
+    expect(screen.getByText("החניה בוטלה")).toBeInTheDocument();
+    expect(screen.getByText("המסירה הסתיימה.")).toBeInTheDocument();
+    expect(screen.getByText("לא עברו קרדיטים.")).toBeInTheDocument();
   });
 
   it("does not show terminal overlay when publisher cancel fails", async () => {
     cancelSpotMock.mockResolvedValue({
-      error: "Could not cancel this parking spot.",
+      error: "לא הצלחנו לבטל את החניה.",
       errorCode: "UNKNOWN",
     });
     const user = userEvent.setup();
@@ -127,14 +127,14 @@ describe("handoff terminal ended local actions", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Cancel handoff" }));
-    await user.click(screen.getByRole("radio", { name: "I had to leave" }));
+    await user.click(screen.getByRole("button", { name: "ביטול המסירה" }));
+    await user.click(screen.getByRole("radio", { name: "נאלצתי לצאת" }));
     const dialog = screen.getByTestId("cancel-spot-confirm");
     await user.click(dialog.querySelector("button[type='submit']") as HTMLButtonElement);
 
     await waitFor(() => {
       expect(
-        screen.getByText("Could not cancel this parking spot."),
+        screen.getByText("לא הצלחנו לבטל את החניה."),
       ).toBeInTheDocument();
     });
     expect(screen.queryByTestId("handoff-terminal-overlay")).not.toBeInTheDocument();

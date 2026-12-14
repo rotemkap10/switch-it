@@ -7,11 +7,11 @@ import { leaveDelayValueText } from "@/lib/spots/labels";
 
 describe("leaveDelayValueText", () => {
   it("formats 0, 1, and N correctly", () => {
-    expect(leaveDelayValueText(0)).toBe("Now");
-    expect(leaveDelayValueText(1)).toBe("In 1 minute");
-    expect(leaveDelayValueText(7)).toBe("In 7 minutes");
-    expect(leaveDelayValueText(20)).toBe("In 20 minutes");
-    expect(leaveDelayValueText(10)).toBe("In 10 minutes");
+    expect(leaveDelayValueText(0)).toBe("עכשיו");
+    expect(leaveDelayValueText(1)).toBe("בעוד דקה");
+    expect(leaveDelayValueText(7)).toBe("בעוד 7 דקות");
+    expect(leaveDelayValueText(20)).toBe("בעוד 20 דקות");
+    expect(leaveDelayValueText(10)).toBe("בעוד 10 דקות");
   });
 });
 
@@ -23,13 +23,13 @@ describe("LeaveTimeSlider", () => {
     expect(range).toHaveAttribute("min", "0");
     expect(range).toHaveAttribute("max", "10");
     expect(range).toHaveAttribute("step", "1");
-    expect(range).toHaveAttribute("aria-valuetext", "Now");
-    expect(screen.getByText("When will you leave?")).toBeInTheDocument();
-    expect(screen.getByTestId("leave-time-value")).toHaveTextContent("Now");
+    expect(range).toHaveAttribute("aria-valuetext", "עכשיו");
+    expect(screen.getByText("מתי יוצאים?")).toBeInTheDocument();
+    expect(screen.getByTestId("leave-time-value")).toHaveTextContent("עכשיו");
     expect(screen.queryByText("More")).not.toBeInTheDocument();
-    expect(screen.getByText("10 min")).toBeInTheDocument();
-    expect(screen.queryByText("20 min")).not.toBeInTheDocument();
-    expect(screen.queryByText("25 min")).not.toBeInTheDocument();
+    expect(screen.getByText("10 דק׳")).toBeInTheDocument();
+    expect(screen.queryByText("20 דק׳")).not.toBeInTheDocument();
+    expect(screen.queryByText("25 דק׳")).not.toBeInTheDocument();
   });
 
   it("updates value text when changed", async () => {
@@ -38,7 +38,7 @@ describe("LeaveTimeSlider", () => {
     render(<LeaveTimeSlider value={1} onChange={onChange} />);
 
     expect(screen.getByTestId("leave-time-value")).toHaveTextContent(
-      "In 1 minute",
+      "בעוד דקה",
     );
 
     await user.click(screen.getByTestId("leave-time-range"));

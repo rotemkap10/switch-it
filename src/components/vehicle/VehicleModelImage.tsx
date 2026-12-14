@@ -235,7 +235,7 @@ function VehicleModelImageRequest({
     >
       <CarImagesLoader priority={prioritize} />
       {status === "pending" ? (
-        <span className="sr-only">Loading vehicle image</span>
+        <span className="sr-only">תמונת הרכב נטענת</span>
       ) : null}
       <div hidden={!showFallback}>{children}</div>
       <div

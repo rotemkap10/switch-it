@@ -82,7 +82,7 @@ describe("handoff completion success overlay", () => {
       "publisher",
     );
     expect(screen.getByText(HANDOFF_COMPLETION_COPY.publisher.title)).toBeInTheDocument();
-    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("+1 credit");
+    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("\u200E+1 קרדיט");
     expect(
       screen.getByText(HANDOFF_COMPLETION_COPY.publisher.detail),
     ).toBeInTheDocument();
@@ -103,7 +103,7 @@ describe("handoff completion success overlay", () => {
       "data-role",
       "seeker",
     );
-    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("−1 credit");
+    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("\u200E−1 קרדיט");
     expect(
       screen.getByText(HANDOFF_COMPLETION_COPY.seeker.detail),
     ).toBeInTheDocument();
@@ -123,7 +123,7 @@ describe("handoff completion success overlay", () => {
 
     renderController();
     expect(screen.getAllByTestId("handoff-success-overlay")).toHaveLength(1);
-    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("+1 credit");
+    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("\u200E+1 קרדיט");
   });
 
   it("does not dismiss the overlay before Find Parking is ready", () => {

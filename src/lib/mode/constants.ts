@@ -9,8 +9,8 @@ export const MODE_HOME: Record<AppMode, string> = {
 
 /** Primary navigation labels — keep these exact strings in the mode switch. */
 export const MODE_LABELS: Record<AppMode, string> = {
-  seeker: "Find parking",
-  leaver: "Share a spot",
+  seeker: "חיפוש חניה",
+  leaver: "שיתוף חניה",
 };
 
 export const MODE_OPTIONS: ReadonlyArray<{ mode: AppMode; href: string; label: string }> =

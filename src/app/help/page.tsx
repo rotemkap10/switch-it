@@ -3,7 +3,7 @@ import { HelpSafetyContent } from "@/components/help/HelpSafetyContent";
 
 export default function HelpPage() {
   return (
-    <AuthenticatedShell
+    <AuthenticatedShell untranslated
       title="Help & Safety"
       vehicleAccess="allow-incomplete"
       headerAlign="center"

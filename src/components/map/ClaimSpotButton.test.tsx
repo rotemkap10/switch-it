@@ -86,7 +86,7 @@ describe("ClaimSpotButton", () => {
     renderClaimButton();
 
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeInTheDocument();
   });
 
@@ -99,7 +99,7 @@ describe("ClaimSpotButton", () => {
     });
 
     renderClaimButton();
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     await waitFor(() => {
       expect(requestLocationMock).toHaveBeenCalled();
@@ -118,7 +118,7 @@ describe("ClaimSpotButton", () => {
     renderClaimButton({ seekerLocation: farSeeker });
 
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeEnabled();
     expect(screen.queryByTestId("claim-local-error")).not.toBeInTheDocument();
   });
@@ -127,17 +127,17 @@ describe("ClaimSpotButton", () => {
     const user = userEvent.setup();
     renderClaimButton({ seekerLocation: farSeeker });
 
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     const error = await screen.findByTestId("claim-local-error");
     expect(error).toHaveTextContent(
-      "You need to be within 1.5 km of the parking spot to claim it.",
+      "אפשר לתפוס חניה רק במרחק של עד 1.5 ק״מ ממנה.",
     );
-    expect(error).toHaveTextContent("Move closer to the spot and try again.");
+    expect(error).toHaveTextContent("התקרבו לחניה ונסו שוב.");
     expect(requestLocationMock).not.toHaveBeenCalled();
     expect(claimSpotMock).not.toHaveBeenCalled();
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeInTheDocument();
   });
 
@@ -154,10 +154,10 @@ describe("ClaimSpotButton", () => {
     });
 
     renderClaimButton({ seekerLocation: null });
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     expect(await screen.findByTestId("claim-local-error")).toHaveTextContent(
-      "You need to be within 1.5 km of the parking spot to claim it.",
+      "אפשר לתפוס חניה רק במרחק של עד 1.5 ק״מ ממנה.",
     );
     expect(requestLocationMock).toHaveBeenCalled();
     expect(claimSpotMock).not.toHaveBeenCalled();
@@ -171,10 +171,10 @@ describe("ClaimSpotButton", () => {
     });
 
     renderClaimButton({ seekerLocation: null });
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     expect(await screen.findByTestId("claim-local-error")).toHaveTextContent(
-      "Live location is required during a parking handoff.",
+      "צריך לשתף מיקום במהלך המסירה.",
     );
     expect(claimSpotMock).not.toHaveBeenCalled();
   });
@@ -187,10 +187,10 @@ describe("ClaimSpotButton", () => {
     });
 
     renderClaimButton({ seekerLocation: null });
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     expect(await screen.findByTestId("claim-local-error")).toHaveTextContent(
-      "Live location is required during a parking handoff.",
+      "צריך לשתף מיקום במהלך המסירה.",
     );
     expect(claimSpotMock).not.toHaveBeenCalled();
   });
@@ -199,10 +199,10 @@ describe("ClaimSpotButton", () => {
     renderClaimButton({ seekerLocation: null });
     expect(screen.queryByTestId("claim-location-hint")).not.toBeInTheDocument();
     expect(
-      screen.queryByText(/Live location is required during a parking handoff/i),
+      screen.queryByText(/צריך לשתף מיקום במהלך המסירה/i),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeInTheDocument();
   });
 
@@ -222,10 +222,10 @@ describe("ClaimSpotButton", () => {
     );
 
     renderClaimButton();
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     const pendingButton = await screen.findByRole("button", {
-      name: /Claiming…|Getting location…/,
+      name: /תופסים את החניה…|מאתרים מיקום…/,
     });
     expect(pendingButton).toBeDisabled();
 
@@ -242,10 +242,10 @@ describe("ClaimSpotButton", () => {
       claimExpiresAt: "2026-08-03T12:30:00.000Z",
     });
 
-    expect(await screen.findByText("Opening your trip…")).toBeInTheDocument();
+    expect(await screen.findByText("פותחים את הנסיעה…")).toBeInTheDocument();
     expect(
       await screen.findByTestId("feedback-toast-success"),
-    ).toHaveTextContent("You’re on your way.");
+    ).toHaveTextContent("אתם בדרך.");
     expect(await screen.findByTestId("navigation-provider-sheet")).toBeInTheDocument();
     expect(peekPostClaimNavigationPendingForTests()).toBeNull();
   });
@@ -253,18 +253,18 @@ describe("ClaimSpotButton", () => {
   it("surfaces stale claim race with friendly toast feedback", async () => {
     const user = userEvent.setup();
     claimSpotMock.mockResolvedValue({
-      error: "This spot was just claimed by another driver.",
+      error: "נהג אחר תפס עכשיו את החניה.",
       errorCode: "SPOT_UNAVAILABLE",
     });
 
     renderClaimButton();
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     expect(await screen.findByTestId("feedback-toast-error")).toHaveTextContent(
-      "This spot was just claimed by another driver.",
+      "נהג אחר תפס עכשיו את החניה.",
     );
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeInTheDocument();
     expect(peekPostClaimNavigationPendingForTests()).toBeNull();
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
@@ -280,18 +280,18 @@ describe("ClaimSpotButton", () => {
   it("surfaces same-listing reclaim with action-level toast feedback", async () => {
     const user = userEvent.setup();
     claimSpotMock.mockResolvedValue({
-      error: "You already released this spot.",
+      error: "כבר ויתרתם על החניה הזו.",
       errorCode: "ALREADY_RELEASED_THIS_SPOT",
     });
 
     renderClaimButton();
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     expect(await screen.findByTestId("feedback-toast-error")).toHaveTextContent(
-      "You already released this spot.",
+      "כבר ויתרתם על החניה הזו.",
     );
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeInTheDocument();
     expect(peekPostClaimNavigationPendingForTests()).toBeNull();
     await waitFor(() => {
@@ -311,14 +311,14 @@ describe("ClaimSpotButton", () => {
     });
 
     renderClaimButton();
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
-    expect(await screen.findByText("Opening your trip…")).toBeInTheDocument();
+    expect(await screen.findByText("פותחים את הנסיעה…")).toBeInTheDocument();
     expect(
       await screen.findByTestId("feedback-toast-success"),
-    ).toHaveTextContent("You’re on your way.");
+    ).toHaveTextContent("אתם בדרך.");
     expect(
-      screen.queryByRole("button", { name: "I’m on my way" }),
+      screen.queryByRole("button", { name: "אני בדרך" }),
     ).not.toBeInTheDocument();
     expect(await screen.findByTestId("navigation-provider-sheet")).toBeInTheDocument();
     expect(peekPostClaimNavigationPendingForTests()).toBeNull();
@@ -327,15 +327,15 @@ describe("ClaimSpotButton", () => {
   it("does not offer navigation when the claim action fails", async () => {
     const user = userEvent.setup();
     claimSpotMock.mockResolvedValue({
-      error: "Not enough credits.",
+      error: "אין לכם מספיק קרדיטים.",
       errorCode: "INSUFFICIENT_CREDITS",
     });
 
     renderClaimButton();
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     expect(await screen.findByTestId("feedback-toast-error")).toHaveTextContent(
-      "Not enough credits.",
+      "אין לכם מספיק קרדיטים.",
     );
     expect(peekPostClaimNavigationPendingForTests()).toBeNull();
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
@@ -356,11 +356,11 @@ describe("ClaimSpotButton", () => {
     });
 
     renderClaimButton();
-    await user.click(screen.getByRole("button", { name: "I’m on my way" }));
+    await user.click(screen.getByRole("button", { name: "אני בדרך" }));
 
     await waitFor(() => {
       expect(claimSpotMock).toHaveBeenCalledTimes(1);
     });
-    expect(await screen.findByText("Opening your trip…")).toBeInTheDocument();
+    expect(await screen.findByText("פותחים את הנסיעה…")).toBeInTheDocument();
   });
 });

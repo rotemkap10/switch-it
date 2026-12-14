@@ -54,13 +54,13 @@ describe("NavigationProviderSheet layout", () => {
     expect(dialog.className).not.toContain("bottom-0");
     expect(dialog.className).not.toContain("left-1/2");
 
-    expect(within(dialog).getByText("Open in")).toBeInTheDocument();
+    expect(within(dialog).getByText("ניווט באמצעות")).toBeInTheDocument();
     expect(
       within(dialog).getByText(WEB_HANDOFF_LOCATION_DISCLOSURE),
     ).toBeInTheDocument();
     expect(document.body.style.overflow).toBe("hidden");
 
-    await user.click(within(dialog).getByRole("button", { name: "Dismiss" }));
+    await user.click(within(dialog).getByRole("button", { name: "לא עכשיו" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 

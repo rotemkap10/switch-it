@@ -70,7 +70,12 @@ export default function HomePage() {
   }
 
   return (
-    <main className="landing-page" data-testid="landing-page">
+    <main
+      lang="en"
+      dir="ltr"
+      className="landing-page"
+      data-testid="landing-page"
+    >
       <InitialShellReadyMarker />
       <div
         aria-hidden

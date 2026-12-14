@@ -44,7 +44,7 @@ export function CompleteHandoffForm({
 
   useActionFeedback(state, {
     successMessage: (s) =>
-      s.alreadyCompleted ? "Handoff already completed." : null,
+      s.alreadyCompleted ? "המסירה כבר הושלמה." : null,
     toastErrors: false,
   });
 
@@ -68,8 +68,8 @@ export function CompleteHandoffForm({
       <div className="space-y-2" data-testid="handoff-complete-status" role="status">
         <p className="text-center text-sm text-muted">
           {state.alreadyCompleted
-            ? "Handoff already completed."
-            : "Updating your spot…"}
+            ? "המסירה כבר הושלמה."
+            : "מעדכנים את החניה…"}
         </p>
       </div>
     );
@@ -81,10 +81,10 @@ export function CompleteHandoffForm({
 
       <div>
         <h3 className="text-sm font-semibold text-foreground">
-          Confirm the arriving vehicle
+          אימות הרכב שהגיע
         </h3>
         <p className="mt-0.5 text-xs leading-5 text-muted">
-          Enter the last 2 digits of the arriving vehicle’s plate.
+          הזינו את 2 הספרות האחרונות במספר הרכב שהגיע.
         </p>
       </div>
 
@@ -107,7 +107,7 @@ export function CompleteHandoffForm({
         data-testid="complete-handoff-submit"
         data-emphasized={emphasized ? "true" : "false"}
       >
-        {pending ? "Verifying…" : "Confirm handoff"}
+        {pending ? "מאמתים…" : "אישור המסירה"}
       </Button>
     </form>
   );

@@ -928,9 +928,9 @@ export function ParkingMapMapLibre({
         >
           <div
             data-testid="location-loading-pill"
-            className="pointer-events-auto max-w-[11rem] rounded-full border border-border bg-surface/95 px-3 py-1.5 text-xs text-muted shadow-[var(--shadow-card)] motion-fade-in"
+            className="pointer-events-auto mr-13 max-w-[11rem] rounded-full border border-border bg-surface/95 px-3 py-1.5 text-xs text-muted shadow-[var(--shadow-card)] motion-fade-in"
           >
-            Finding location…
+            מאתרים מיקום…
           </div>
         </div>
       ) : null}
@@ -946,13 +946,13 @@ export function ParkingMapMapLibre({
         >
           <div
             data-testid="location-unavailable-pill"
-            className="pointer-events-auto max-w-[12.5rem] rounded-full border border-border bg-surface/95 px-3 py-1.5 text-left shadow-[var(--shadow-card)] motion-fade-in"
+            className="pointer-events-auto mr-13 max-w-[12.5rem] rounded-full border border-border bg-surface/95 px-3 py-1.5 text-start shadow-[var(--shadow-card)] motion-fade-in"
           >
             <p className="text-xs font-medium text-foreground">
-              Location unavailable
+              המיקום לא זמין
             </p>
             <p className="text-[0.65rem] leading-4 text-muted">
-              You can still browse the map.
+              אפשר להמשיך לעיין במפה.
             </p>
           </div>
         </div>
@@ -969,13 +969,13 @@ export function ParkingMapMapLibre({
         >
           <div
             data-testid="location-outside-pill"
-            className="pointer-events-auto max-w-[12.5rem] rounded-full border border-border bg-surface/95 px-3 py-1.5 text-left shadow-[var(--shadow-card)] motion-fade-in"
+            className="pointer-events-auto mr-13 max-w-[12.5rem] rounded-full border border-border bg-surface/95 px-3 py-1.5 text-start shadow-[var(--shadow-card)] motion-fade-in"
           >
             <p className="text-xs font-medium text-foreground">
-              Outside map area
+              מחוץ לאזור המפה
             </p>
             <p className="text-[0.65rem] leading-4 text-muted">
-              Browsing the map area.
+              מוצג אזור המפה.
             </p>
           </div>
         </div>
@@ -1176,7 +1176,7 @@ export function ParkingMapMapLibre({
           ].join(" ")}
           role="status"
         >
-          Location selected
+          המיקום נבחר
         </p>
       ) : null}
 
@@ -1184,7 +1184,7 @@ export function ParkingMapMapLibre({
         <CurrentLocationControl
           variant={isFullscreenPicker ? "floating" : isPicker ? "embedded" : "floating"}
           ariaLabel={
-            isPicker ? "Use my current location" : "Center on my location"
+            isPicker ? "שימוש במיקום הנוכחי שלי" : "מרכוז למיקום שלי"
           }
           data-testid={
             isPicker ? "picker-current-location-control" : "map-recenter-control"

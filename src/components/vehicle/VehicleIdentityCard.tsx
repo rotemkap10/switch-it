@@ -62,8 +62,9 @@ export function VehicleIdentityCard({
         {compact ? null : (
           <p
             className="vehicle-plate-display mt-2"
+            dir="ltr"
             data-testid="vehicle-identity-plate"
-            aria-label={`License plate ${licensePlateMasked}`}
+            aria-label={`מספר רכב ${licensePlateMasked}`}
           >
             {licensePlateMasked}
           </p>

@@ -34,14 +34,14 @@ describe("mapAppError", () => {
 
   it("maps CLAIM_TOO_FAR to a clear 1.5 km eligibility message", () => {
     expect(mapAppError("CLAIM_TOO_FAR").message).toBe(
-      "You need to be within 1.5 km of the parking spot to claim it.",
+      "אפשר לתפוס חניה רק במרחק של עד 1.5 ק״מ ממנה.",
     );
-    expect(APP_ERROR_MESSAGES.CLAIM_TOO_FAR).toMatch(/1\.5 km/);
+    expect(APP_ERROR_MESSAGES.CLAIM_TOO_FAR).toMatch(/1\.5 ק״מ/);
   });
 
   it("maps ALREADY_RELEASED_THIS_SPOT to reclaim copy", () => {
     expect(mapAppError("ALREADY_RELEASED_THIS_SPOT").message).toBe(
-      "You already released this spot.",
+      "כבר ויתרתם על החניה הזו.",
     );
   });
 
@@ -86,7 +86,7 @@ describe("feedback success keys", () => {
     expect(isFeedbackSuccessKey("vehicle-photo-removed")).toBe(false);
     expect(isFeedbackSuccessKey("arbitrary<script>")).toBe(false);
     expect(FEEDBACK_SUCCESS_KEYS["spot-published"]).toBe(
-      "Your parking spot is live.",
+      "החניה פורסמה.",
     );
   });
 

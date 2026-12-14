@@ -22,14 +22,14 @@ export type HandoffCompletionSuccessEvent = {
 
 export const HANDOFF_COMPLETION_COPY = {
   publisher: {
-    title: "Handoff completed!",
-    credit: "+1 credit",
-    detail: "Thanks for sharing your spot.",
+    title: "המסירה הושלמה!",
+    credit: "\u200E+1 קרדיט",
+    detail: "תודה ששיתפתם את החניה.",
   },
   seeker: {
-    title: "Handoff completed!",
-    credit: "−1 credit",
-    detail: "Enjoy your parking spot.",
+    title: "המסירה הושלמה!",
+    credit: "\u200E−1 קרדיט",
+    detail: "תיהנו מהחניה.",
   },
 } as const;
 

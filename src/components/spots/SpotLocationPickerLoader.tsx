@@ -19,7 +19,7 @@ function SpotLocationPickerChunkLoading() {
       className={["relative w-full overflow-hidden", LEAVER_MAP_SHELL_FILL_CLASS].join(
         " ",
       )}
-      aria-label="Map to adjust your parking spot location"
+      aria-label="מפה לדיוק מיקום החניה"
       data-testid="leaver-map-picker"
       data-layout="fill"
       data-map-shell="stable"

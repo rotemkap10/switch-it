@@ -96,7 +96,7 @@ describe("VehicleForm", () => {
     renderForm(<VehicleForm initialVehicle={existingVehicle} />);
 
     expect(screen.getByTestId("vehicle-summary-panel")).toBeInTheDocument();
-    expect(screen.getByTestId("vehicle-summary")).toHaveTextContent("White");
+    expect(screen.getByTestId("vehicle-summary")).toHaveTextContent("לבן");
     expect(screen.getByTestId("vehicle-summary")).not.toHaveTextContent("SUV");
     expect(screen.getByTestId("vehicle-summary")).toHaveTextContent(
       "Hyundai Tucson",

@@ -24,38 +24,38 @@ export type HandoffTerminalEndedEvent = {
 export const HANDOFF_TERMINAL_ENDED_COPY = {
   publisher_cancelled: {
     publisher: {
-      title: "Spot cancelled",
-      detail: "This handoff has ended.",
+      title: "החניה בוטלה",
+      detail: "המסירה הסתיימה.",
     },
     seeker: {
-      title: "Handoff cancelled",
-      detail: "The publisher cancelled the spot.",
+      title: "המסירה בוטלה",
+      detail: "מי שפרסם את החניה ביטל אותה.",
     },
   },
   seeker_released: {
     publisher: {
-      title: "Seeker released the spot",
-      detail: "This handoff has ended.",
+      title: "הנהג ויתר על החניה",
+      detail: "המסירה הסתיימה.",
     },
     seeker: {
-      title: "Spot released",
-      detail: "You released this handoff.",
+      title: "ויתרתם על החניה",
+      detail: "המסירה הסתיימה.",
     },
   },
   expired: {
     publisher: {
-      title: "Handoff expired",
-      detail: "The handoff window ended.",
+      title: "זמן המסירה נגמר",
+      detail: "המסירה לא הושלמה בזמן.",
     },
     seeker: {
-      title: "Handoff expired",
-      detail: "The handoff window ended.",
+      title: "זמן המסירה נגמר",
+      detail: "המסירה לא הושלמה בזמן.",
     },
   },
 } as const;
 
 export const HANDOFF_TERMINAL_ENDED_CREDIT_LINE =
-  "No credits were transferred.";
+  "לא עברו קרדיטים.";
 
 export function handoffTerminalEndedCopy(
   kind: HandoffTerminalEndedKind,

@@ -52,8 +52,8 @@ export function logRouteError(
 }
 
 export function RouteErrorScreen({
-  title = "This page couldn’t load",
-  body = "Something unexpected went wrong. Reload this page or go back.",
+  title = "לא הצלחנו לטעון את הדף",
+  body = "משהו השתבש. טענו את הדף מחדש או חזרו אחורה.",
   digest,
   error,
   logScope = "error-boundary",
@@ -79,9 +79,9 @@ export function RouteErrorScreen({
         data-testid="stale-client-build-recovery"
       >
         <div className="offline-page__card">
-          <h1 className="offline-page__title">Refreshing…</h1>
+          <h1 className="offline-page__title">מרעננים…</h1>
           <p className="offline-page__body">
-            Updating to the latest version of Switch It.
+            מעדכנים לגרסה האחרונה של Switch It.
           </p>
         </div>
       </main>
@@ -95,7 +95,7 @@ export function RouteErrorScreen({
         <p className="offline-page__body">{body}</p>
         {digest ? (
           <p className="text-xs text-muted" data-testid="route-error-digest">
-            Error code {digest}
+            קוד שגיאה {digest}
           </p>
         ) : null}
         <div className="mt-2 flex flex-col gap-2">
@@ -106,7 +106,7 @@ export function RouteErrorScreen({
               window.location.reload();
             }}
           >
-            Reload
+            טעינה מחדש
           </Button>
           <Button
             type="button"
@@ -120,7 +120,7 @@ export function RouteErrorScreen({
               window.location.assign("/map");
             }}
           >
-            Back
+            חזרה
           </Button>
         </div>
       </div>

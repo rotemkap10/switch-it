@@ -113,7 +113,7 @@ export function ClaimSpotButton({
   if (state.success) {
     return (
       <p className="text-sm text-muted" role="status">
-        Opening your trip…
+        פותחים את הנסיעה…
       </p>
     );
   }
@@ -188,10 +188,10 @@ export function ClaimSpotButton({
       ) : null}
       <Button type="submit" loading={busy} disabled={busy} className="w-full">
         {locating
-          ? "Getting location…"
+          ? "מאתרים מיקום…"
           : pending
-            ? "Claiming…"
-            : "I’m on my way"}
+            ? "תופסים את החניה…"
+            : "אני בדרך"}
       </Button>
     </form>
   );

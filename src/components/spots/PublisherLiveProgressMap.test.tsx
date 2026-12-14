@@ -161,8 +161,8 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -170,10 +170,10 @@ describe("PublisherLiveProgressMap", () => {
     expect(map).toHaveAttribute("data-has-destination", "true");
     expect(map).toHaveAttribute("data-has-seeker", "true");
     expect(screen.getByTestId("publisher-live-status")).toHaveTextContent(
-      "Live location",
+      "מיקום בזמן אמת",
     );
     expect(screen.getByTestId("publisher-live-updated")).toHaveTextContent(
-      "Updated just now",
+      "עודכן עכשיו",
     );
   });
 
@@ -183,8 +183,8 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
         expanded
         compactChrome
       />,
@@ -203,9 +203,9 @@ describe("PublisherLiveProgressMap", () => {
           sequence: 2,
           sentAt: Date.now() + 1_000,
         }}
-        statusLabel="Live location"
-        updatedLabel="Updated 1 second ago"
-        progressLabel="200 m away"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן לפני שנייה"
+        progressLabel="במרחק 200 מ׳"
         expanded
         compactChrome
       />,
@@ -221,8 +221,8 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -253,8 +253,8 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -285,20 +285,20 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location paused"
-        updatedLabel="Last update 28 seconds ago"
+        statusLabel="שיתוף המיקום מושהה"
+        updatedLabel="עדכון אחרון לפני 28 שניות"
         pauseHint={LIVE_LOCATION_PAUSE_WHILE_NAVIGATING}
       />,
     );
 
     expect(screen.getByTestId("publisher-live-status")).toHaveTextContent(
-      "Live location paused",
+      "שיתוף המיקום מושהה",
     );
     expect(screen.getByTestId("publisher-live-pause-hint")).toHaveTextContent(
       LIVE_LOCATION_PAUSE_WHILE_NAVIGATING,
     );
     expect(screen.getByTestId("publisher-live-updated")).toHaveTextContent(
-      "Last update 28 seconds ago",
+      "עדכון אחרון לפני 28 שניות",
     );
     expect(screen.getByTestId("publisher-live-progress-map")).toHaveAttribute(
       "data-has-seeker",
@@ -312,16 +312,16 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Location update delayed"
-        updatedLabel="Updated 14 seconds ago"
+        statusLabel="עדכון המיקום מתעכב"
+        updatedLabel="עודכן לפני 14 שניות"
       />,
     );
 
     expect(screen.getByTestId("publisher-live-status")).toHaveTextContent(
-      "Location update delayed",
+      "עדכון המיקום מתעכב",
     );
     expect(screen.getByTestId("publisher-live-updated")).toHaveTextContent(
-      "Updated 14 seconds ago",
+      "עודכן לפני 14 שניות",
     );
     expect(screen.getByTestId("publisher-live-progress-map")).toHaveAttribute(
       "data-has-seeker",
@@ -335,17 +335,17 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
-        progressLabel="Driver is about 120 m away"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
+        progressLabel="הנהג במרחק של כ-120 מ׳"
       />,
     );
 
     expect(screen.getByTestId("publisher-driver-distance")).toHaveTextContent(
-      "Driver is about 120 m away",
+      "הנהג במרחק של כ-120 מ׳",
     );
     expect(screen.getByTestId("publisher-live-legend")).toHaveTextContent(
-      "Parking spot · Approaching driver",
+      "החניה · הנהג המתקרב",
     );
   });
 
@@ -355,20 +355,20 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location temporarily unavailable"
-        updatedLabel="Last update 28 seconds ago"
+        statusLabel="מיקום הנהג לא זמין כרגע"
+        updatedLabel="עדכון אחרון לפני 28 שניות"
       />,
     );
 
     expect(screen.getByTestId("publisher-live-status")).toHaveTextContent(
-      "Live location temporarily unavailable",
+      "מיקום הנהג לא זמין כרגע",
     );
     expect(screen.getByTestId("publisher-live-progress-map")).toHaveAttribute(
       "data-has-seeker",
       "true",
     );
     expect(screen.getByTestId("publisher-live-legend")).toHaveTextContent(
-      "Parking spot · Approaching driver",
+      "החניה · הנהג המתקרב",
     );
   });
 
@@ -378,13 +378,13 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={null}
-        statusLabel="Waiting for driver location"
+        statusLabel="ממתינים למיקום הנהג"
         updatedLabel="Waiting"
       />,
     );
 
     expect(screen.getByTestId("publisher-live-status")).toHaveTextContent(
-      "Waiting for driver location",
+      "ממתינים למיקום הנהג",
     );
     expect(screen.queryByTestId("publisher-live-updated")).not.toBeInTheDocument();
     expect(screen.getByTestId("publisher-live-progress-map")).toHaveAttribute(
@@ -404,7 +404,7 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={null}
-        statusLabel="Waiting for driver location"
+        statusLabel="ממתינים למיקום הנהג"
         updatedLabel="Waiting"
       />,
     );
@@ -419,8 +419,8 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -442,8 +442,8 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     const map = readyMap();
@@ -478,8 +478,8 @@ describe("PublisherLiveProgressMap", () => {
           longitude: 34.783,
           sequence: 2,
         }}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -505,8 +505,8 @@ describe("PublisherLiveProgressMap", () => {
           longitude: 34.783,
           sequence: 3,
         }}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -521,7 +521,7 @@ describe("PublisherLiveProgressMap", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={null}
-        statusLabel="Waiting for driver location"
+        statusLabel="ממתינים למיקום הנהג"
         updatedLabel="Waiting"
       />,
     );
@@ -551,7 +551,7 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={null}
-        statusLabel="Waiting for driver location"
+        statusLabel="ממתינים למיקום הנהג"
         updatedLabel="Waiting"
       />,
     );
@@ -576,8 +576,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     const map = readyMap();
@@ -604,8 +604,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location paused"
-        updatedLabel="Last update 28 seconds ago"
+        statusLabel="שיתוף המיקום מושהה"
+        updatedLabel="עדכון אחרון לפני 28 שניות"
         pauseHint={LIVE_LOCATION_PAUSE_WHILE_NAVIGATING}
       />,
     );
@@ -626,8 +626,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     const map = readyMap();
@@ -642,8 +642,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={null}
-        statusLabel="Location update delayed"
-        updatedLabel="Updated 12 seconds ago"
+        statusLabel="עדכון המיקום מתעכב"
+        updatedLabel="עודכן לפני 12 שניות"
       />,
     );
 
@@ -660,7 +660,7 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={null}
-        statusLabel="Waiting for driver location"
+        statusLabel="ממתינים למיקום הנהג"
         updatedLabel="Waiting"
       />,
     );
@@ -672,8 +672,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -693,8 +693,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     const map = readyMap();
@@ -719,8 +719,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
           longitude: 34.783,
           sequence: 3,
         }}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -734,8 +734,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
         expanded
       />,
     );
@@ -755,9 +755,9 @@ describe("PublisherLiveProgressMap handoff focus", () => {
           longitude: 34.7821,
           sequence: 4,
         }}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
-        progressLabel="180 m away"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
+        progressLabel="במרחק 180 מ׳"
         expanded
       />,
     );
@@ -775,8 +775,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     const map = readyMap();
@@ -793,8 +793,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
           longitude: 34.783,
           sequence: 3,
         }}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     expect(map.fitBounds).not.toHaveBeenCalled();
@@ -818,8 +818,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -854,8 +854,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     const map = readyMap();
@@ -875,8 +875,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
           longitude: 34.783,
           sequence: 3,
         }}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -893,8 +893,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     const map = readyMap();
@@ -912,7 +912,7 @@ describe("PublisherLiveProgressMap handoff focus", () => {
     simulateUserPan(map);
 
     expect(screen.getByTestId("publisher-handoff-focus")).toHaveTextContent(
-      "Recenter",
+      "מרכוז",
     );
     expect(screen.getByTestId("publisher-live-progress-map")).toContainElement(
       screen.getByTestId("publisher-handoff-focus"),
@@ -934,8 +934,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={seekerLocation}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
     const map = readyMap();
@@ -952,8 +952,8 @@ describe("PublisherLiveProgressMap handoff focus", () => {
           longitude: 34.79,
           sequence: 3,
         }}
-        statusLabel="Live location"
-        updatedLabel="Updated just now"
+        statusLabel="מיקום בזמן אמת"
+        updatedLabel="עודכן עכשיו"
       />,
     );
 
@@ -967,7 +967,7 @@ describe("PublisherLiveProgressMap handoff focus", () => {
         parkingLatitude={parkingLatitude}
         parkingLongitude={parkingLongitude}
         seekerLocation={null}
-        statusLabel="Waiting for driver location"
+        statusLabel="ממתינים למיקום הנהג"
         updatedLabel="Waiting"
       />,
     );
@@ -976,7 +976,7 @@ describe("PublisherLiveProgressMap handoff focus", () => {
     simulateUserPan(map);
 
     expect(screen.getByTestId("publisher-handoff-focus")).toHaveTextContent(
-      "Recenter",
+      "מרכוז",
     );
     expect(screen.getByTestId("publisher-handoff-focus")).toHaveAttribute(
       "type",
@@ -986,7 +986,7 @@ describe("PublisherLiveProgressMap handoff focus", () => {
       screen.getByTestId("publisher-handoff-focus"),
     );
     expect(
-      screen.getByRole("button", { name: "Recenter on the parking spot" }),
+      screen.getByRole("button", { name: "מרכוז לחניה" }),
     ).toHaveClass("rounded-full");
     expect(screen.queryByText("Follow")).not.toBeInTheDocument();
   });

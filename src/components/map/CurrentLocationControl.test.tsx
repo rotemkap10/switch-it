@@ -15,7 +15,7 @@ describe("CurrentLocationControl", () => {
     render(<CurrentLocationControl onClick={vi.fn()} />);
 
     expect(
-      screen.getByRole("button", { name: "Center on my location" }),
+      screen.getByRole("button", { name: "מרכוז למיקום שלי" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("current-location-control")).toBeInTheDocument();
   });
@@ -24,7 +24,7 @@ describe("CurrentLocationControl", () => {
     const user = userEvent.setup();
     render(<CurrentLocationControl onClick={vi.fn()} pending />);
 
-    const button = screen.getByRole("button", { name: /Center on my location/i });
+    const button = screen.getByRole("button", { name: /מרכוז למיקום שלי/i });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
     await user.click(button);
@@ -42,7 +42,7 @@ describe("CurrentLocationControl", () => {
       />,
     );
 
-    const button = screen.getByRole("button", { name: /Center on my location/i });
+    const button = screen.getByRole("button", { name: /מרכוז למיקום שלי/i });
     expect(button).not.toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
     await user.click(button);
@@ -55,7 +55,7 @@ describe("CurrentLocationControl", () => {
     render(<CurrentLocationControl onClick={onClick} />);
 
     await user.click(
-      screen.getByRole("button", { name: "Center on my location" }),
+      screen.getByRole("button", { name: "מרכוז למיקום שלי" }),
     );
     expect(onClick).toHaveBeenCalledTimes(1);
   });
@@ -65,13 +65,13 @@ describe("CurrentLocationControl", () => {
       <CurrentLocationControl
         onClick={vi.fn()}
         variant="embedded"
-        ariaLabel="Recenter on the parking spot"
+        ariaLabel="מרכוז לחניה"
         data-testid="publisher-handoff-focus"
       />,
     );
 
     const button = screen.getByRole("button", {
-      name: "Recenter on the parking spot",
+      name: "מרכוז לחניה",
     });
     expect(button).toHaveAttribute("data-testid", "publisher-handoff-focus");
     expect(button).toHaveClass("h-11", "w-11", "rounded-full");
@@ -81,10 +81,10 @@ describe("CurrentLocationControl", () => {
     render(<CurrentLocationUnavailableNotice />);
     expect(
       screen.getByTestId("current-location-unavailable-notice"),
-    ).toHaveTextContent("Current location is unavailable.");
+    ).toHaveTextContent("המיקום הנוכחי לא זמין.");
     expect(
       screen.getByTestId("current-location-unavailable-notice"),
-    ).toHaveTextContent("You can still move the map manually.");
+    ).toHaveTextContent("אפשר להזיז את המפה ידנית.");
   });
 
   it("is the only live-map recenter control (no MapLibre geolocate control)", () => {

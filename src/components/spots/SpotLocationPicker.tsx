@@ -96,7 +96,7 @@ export function SpotLocationPicker({
   return (
     <div
       className="motion-fade-slide-up overflow-hidden rounded-[var(--radius-card)] border border-border"
-      aria-label="Map to adjust your parking spot location"
+      aria-label="מפה לדיוק מיקום החניה"
     >
       <MapContainer
         center={[latitude, longitude]}

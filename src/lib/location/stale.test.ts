@@ -13,41 +13,41 @@ describe("live location stale labels", () => {
   it("waiting before first point uses neutral publisher copy", () => {
     expect(liveLocationFreshness(null, t0)).toBe("waiting");
     expect(liveLocationStatusLabel("waiting")).toBe(
-      "Waiting for driver location",
+      "ממתינים למיקום הנהג",
     );
-    expect(liveLocationUpdatedLabel("waiting", null, t0)).toBe("Waiting");
+    expect(liveLocationUpdatedLabel("waiting", null, t0)).toBe("ממתינים");
   });
 
   it("live within 10s", () => {
     expect(liveLocationFreshness(t0, t0 + 5_000)).toBe("live");
-    expect(liveLocationStatusLabel("live")).toBe("Live location");
+    expect(liveLocationStatusLabel("live")).toBe("מיקום בזמן אמת");
     expect(liveLocationUpdatedLabel("live", t0, t0 + 5_000)).toBe(
-      "Updated just now",
+      "עודכן עכשיו",
     );
   });
 
   it("delayed between 10 and 25s", () => {
     expect(liveLocationFreshness(t0, t0 + 15_000)).toBe("delayed");
-    expect(liveLocationStatusLabel("delayed")).toBe("Location update delayed");
+    expect(liveLocationStatusLabel("delayed")).toBe("עדכון המיקום מתעכב");
     expect(liveLocationUpdatedLabel("delayed", t0, t0 + 15_000)).toBe(
-      "Updated 15 seconds ago",
+      "עודכן לפני 15 שניות",
     );
   });
 
   it("paused after 25s", () => {
     expect(liveLocationFreshness(t0, t0 + 30_000)).toBe("paused");
-    expect(liveLocationStatusLabel("paused")).toBe("Live location paused");
+    expect(liveLocationStatusLabel("paused")).toBe("שיתוף המיקום מושהה");
     expect(liveLocationUpdatedLabel("paused", t0, t0 + 30_000)).toBe(
-      "Last update 30 seconds ago",
+      "עדכון אחרון לפני 30 שניות",
     );
     expect(LIVE_LOCATION_PAUSE_WHILE_NAVIGATING).toBe(
-      "Live location paused while the driver is navigating",
+      "שיתוף המיקום מושהה בזמן שהנהג מנווט",
     );
   });
 
   it("unavailable uses calm connection copy", () => {
     expect(liveLocationStatusLabel("unavailable")).toBe(
-      "Live location temporarily unavailable",
+      "מיקום הנהג לא זמין כרגע",
     );
   });
 });

@@ -14,7 +14,7 @@ function LiveProgressChunkLoading() {
   return (
     <div
       className="publisher-live-map-shell publisher-live-map-shell--expanded overflow-hidden rounded-[var(--radius-card)] border border-border"
-      aria-label="Live progress map"
+      aria-label="מפת התקדמות"
       data-testid="publisher-live-progress-chunk-loading"
       data-map-shell="stable"
       data-expanded="true"

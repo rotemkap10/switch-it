@@ -13,7 +13,7 @@ let claimOnEvent:
 
 vi.mock("@/lib/handoff/seeker-handoff-terminal", () => ({
   SEEKER_PARKING_SPOT_NO_LONGER_AVAILABLE:
-    "This parking spot is no longer available",
+    "החניה כבר לא זמינה",
   notifySeekerHandoffTerminal: (...args: unknown[]) =>
     notifyTerminalMock(...args),
 }));
@@ -172,7 +172,7 @@ describe("MapRealtimeSync cancellation feedback", () => {
       "data-role",
       "seeker",
     );
-    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("−1 credit");
+    expect(screen.getByTestId("handoff-success-credit")).toHaveTextContent("\u200E−1 קרדיט");
 
     rerender(
       <>
@@ -202,7 +202,7 @@ describe("MapRealtimeSync cancellation feedback", () => {
     });
 
     expect(screen.queryByTestId("handoff-success-overlay")).not.toBeInTheDocument();
-    expect(screen.queryByText("−1 credit")).not.toBeInTheDocument();
+    expect(screen.queryByText("\u200E−1 קרדיט")).not.toBeInTheDocument();
   });
 
   it("does not re-show success when Realtime delivers completed twice", () => {

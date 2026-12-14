@@ -12,7 +12,7 @@ export default async function HistoryPage() {
   const result = await loadHistoryItems(access.supabase);
 
   return (
-    <AuthenticatedShell
+    <AuthenticatedShell untranslated
       title="History"
       access={access}
       headerAlign="center"

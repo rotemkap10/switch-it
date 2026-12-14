@@ -91,15 +91,15 @@ export function formatHandoffExtensionButtonLabel(
   }
   const fullStepMs = HANDOFF_EXTENSION_MINUTES * 60_000;
   if (ms >= fullStepMs) {
-    return "Wait 2 more min";
+    return "להמתין עוד 2 דק׳";
   }
   if (ms === 60_000) {
-    return "Wait 1 more min";
+    return "להמתין עוד דקה";
   }
   if (ms > 60_000 && ms % 60_000 === 0) {
-    return `Wait ${ms / 60_000} more min`;
+    return `להמתין עוד ${ms / 60_000} דק׳`;
   }
-  return `Wait ${formatExtensionClock(ms)} more`;
+  return `להמתין עוד ${formatExtensionClock(ms)}`;
 }
 
 /** True when the publisher may attempt an extension under product rules (client hint). */

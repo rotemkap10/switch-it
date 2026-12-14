@@ -57,8 +57,8 @@ export function AppShellHeaderLoadingPlaceholder({
         {showPill ? (
           <span
             className={[
-              "absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-[calc(var(--radius-card)-2px)] bg-accent shadow-sm",
-              mode === "publisher" ? "translate-x-full" : "",
+              "absolute inset-y-0.5 start-0.5 w-[calc(50%-2px)] rounded-[calc(var(--radius-card)-2px)] bg-accent shadow-sm",
+              mode === "publisher" ? "-translate-x-full" : "",
             ].join(" ")}
             data-testid="header-loading-mode-pill"
           />
@@ -69,7 +69,7 @@ export function AppShellHeaderLoadingPlaceholder({
             mode === "seeker" ? "text-foreground" : "text-muted",
           ].join(" ")}
         >
-          Find parking
+          חיפוש חניה
         </span>
         <span
           className={[
@@ -77,7 +77,7 @@ export function AppShellHeaderLoadingPlaceholder({
             mode === "publisher" ? "text-foreground" : "text-muted",
           ].join(" ")}
         >
-          Share a spot
+          שיתוף חניה
         </span>
       </div>
     </AppShellHeaderInner>

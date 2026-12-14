@@ -11,7 +11,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <html lang="en" style={{ backgroundColor: PWA_BACKGROUND_COLOR }}>
+    <html lang="he" dir="rtl" style={{ backgroundColor: PWA_BACKGROUND_COLOR }}>
       <body
         className="flex min-h-dvh flex-col bg-background text-foreground"
         style={{ backgroundColor: PWA_BACKGROUND_COLOR }}

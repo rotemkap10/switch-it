@@ -154,16 +154,16 @@ public class HandoffLocationForegroundService extends Service implements Locatio
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                 CHANNEL_ID,
-                "Parking handoff location",
+                "מיקום במסירת חניה",
                 NotificationManager.IMPORTANCE_LOW
             );
-            channel.setDescription("Shown only during an active Switch It parking handoff.");
+            channel.setDescription("מוצג רק במהלך מסירת חניה פעילה ב-Switch It.");
             manager.createNotificationChannel(channel);
         }
 
         Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle("Switch It")
-            .setContentText("Sharing location for active parking handoff")
+            .setContentText("המיקום משותף במהלך מסירת החניה")
             .setSmallIcon(android.R.drawable.ic_menu_mylocation)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

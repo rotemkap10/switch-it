@@ -53,7 +53,7 @@ describe("HandoffVehicleSection", () => {
   it("shows the fallback for incomplete vehicles", () => {
     render(
       <HandoffVehicleSection
-        title="Look for this vehicle"
+        title="חפשו את הרכב הזה"
         vehicle={{
           licensePlateMasked: null,
           make: null,
@@ -64,9 +64,9 @@ describe("HandoffVehicleSection", () => {
       />,
     );
 
-    expect(screen.getByText("Look for this vehicle")).toBeInTheDocument();
+    expect(screen.getByText("חפשו את הרכב הזה")).toBeInTheDocument();
     expect(screen.getByTestId("handoff-vehicle-fallback")).toHaveTextContent(
-      "Vehicle details not added yet",
+      "עדיין לא נוספו פרטי רכב",
     );
     expect(screen.queryByTestId("vehicle-identity-card")).not.toBeInTheDocument();
   });

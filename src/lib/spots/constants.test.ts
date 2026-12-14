@@ -51,7 +51,7 @@ describe("handoff waiting constants", () => {
 
     expect(availableExtensionMs(started, initial)).toBe(2 * 60_000);
     expect(formatHandoffExtensionButtonLabel(started, initial)).toBe(
-      "Wait 2 more min",
+      "להמתין עוד 2 דק׳",
     );
     expect(availableExtensionMs(started, atCap)).toBe(0);
     expect(formatHandoffExtensionButtonLabel(started, atCap)).toBeNull();
@@ -62,7 +62,7 @@ describe("handoff waiting constants", () => {
     const expires = "2026-08-03T12:14:30.000Z";
     expect(availableExtensionMs(started, expires)).toBe(30_000);
     expect(formatHandoffExtensionButtonLabel(started, expires)).toBe(
-      "Wait 0:30 more",
+      "להמתין עוד 0:30",
     );
   });
 

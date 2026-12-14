@@ -24,9 +24,9 @@ describe("MapLoadingState", () => {
 
   it("shows the primary loading copy immediately", () => {
     render(<MapLoadingState />);
-    expect(screen.getByRole("status")).toHaveTextContent("Loading the map…");
+    expect(screen.getByRole("status")).toHaveTextContent("טוענים את המפה…");
     expect(
-      screen.queryByText("This may take a moment on a slow connection."),
+      screen.queryByText("בחיבור איטי זה עשוי לקחת רגע."),
     ).not.toBeInTheDocument();
   });
 
@@ -37,14 +37,14 @@ describe("MapLoadingState", () => {
       vi.advanceTimersByTime(MAP_SLOW_NETWORK_HINT_MS - 1);
     });
     expect(
-      screen.queryByText("This may take a moment on a slow connection."),
+      screen.queryByText("בחיבור איטי זה עשוי לקחת רגע."),
     ).not.toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
     expect(
-      screen.getByText("This may take a moment on a slow connection."),
+      screen.getByText("בחיבור איטי זה עשוי לקחת רגע."),
     ).toBeInTheDocument();
   });
 
@@ -78,6 +78,6 @@ describe("MapLoadingState", () => {
       screen.getByTestId("map-loading-suppressed-by-launch"),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("branded-loading-car")).not.toBeInTheDocument();
-    expect(screen.queryByText("Loading the map…")).not.toBeInTheDocument();
+    expect(screen.queryByText("טוענים את המפה…")).not.toBeInTheDocument();
   });
 });

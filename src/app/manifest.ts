@@ -7,14 +7,14 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Switch It",
     short_name: "Switch It",
-    description: "Find and share public street parking handoffs nearby.",
+    description: "מוצאים ומוסרים חניות רחוב בסביבה.",
     start_url: "/map",
     scope: "/",
     display: "standalone",
     background_color: PWA_BACKGROUND_COLOR,
     theme_color: PWA_BACKGROUND_COLOR,
-    lang: "en",
-    dir: "ltr",
+    lang: "he",
+    dir: "rtl",
     icons: [
       {
         src: "/pwa/icon-192.png",
@@ -37,13 +37,13 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: "Find parking",
-        short_name: "Find parking",
+        name: "חיפוש חניה",
+        short_name: "חיפוש חניה",
         url: "/map",
       },
       {
-        name: "Share a spot",
-        short_name: "Share a spot",
+        name: "שיתוף חניה",
+        short_name: "שיתוף חניה",
         url: "/spots/new",
       },
     ],

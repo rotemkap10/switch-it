@@ -42,35 +42,35 @@ function seekerLongitudeField() {
 }
 
 export const claimSpotSchema = z.object({
-  spot_id: z.uuid("Choose a valid parking spot."),
+  spot_id: z.uuid("בחרו חניה תקינה."),
   seeker_latitude: seekerCoordinateField(),
   seeker_longitude: seekerLongitudeField(),
 });
 
 export const completeClaimSchema = z.object({
-  claim_id: z.uuid("Choose a valid claim."),
+  claim_id: z.uuid("המסירה לא תקינה."),
   plate_suffix: plateSuffixSchema,
 });
 
 export const cancelClaimSchema = z.object({
-  claim_id: z.uuid("Choose a valid claim."),
+  claim_id: z.uuid("המסירה לא תקינה."),
   reason: z.enum(SEEKER_CANCEL_REASONS),
 });
 
 export const extendHandoffWaitSchema = z.object({
-  claim_id: z.uuid("Choose a valid claim."),
+  claim_id: z.uuid("המסירה לא תקינה."),
 });
 
 export const startHandoffNowSchema = z.object({
-  spot_id: z.uuid("Choose a valid parking spot."),
+  spot_id: z.uuid("בחרו חניה תקינה."),
 });
 
 export const reconcileClaimTimingSchema = z.object({
-  claim_id: z.uuid("Choose a valid claim."),
+  claim_id: z.uuid("המסירה לא תקינה."),
 });
 
 export const cancelSpotSchema = z.object({
-  spot_id: z.uuid("Choose a valid parking spot."),
+  spot_id: z.uuid("בחרו חניה תקינה."),
   reason: z.enum(PUBLISHER_CANCEL_REASONS),
 });
 

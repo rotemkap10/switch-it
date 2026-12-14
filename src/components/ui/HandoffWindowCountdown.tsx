@@ -36,7 +36,7 @@ type HandoffWindowCountdownProps = {
 };
 
 export function handoffScheduledCopy(clock: string, compact = false): string {
-  return compact ? `Handoff in ${clock}` : `Handoff starts in ${clock}`;
+  return compact ? `מסירה בעוד ${clock}` : `המסירה תתחיל בעוד ${clock}`;
 }
 
 export function handoffUnclaimedDueCopy(
@@ -44,12 +44,12 @@ export function handoffUnclaimedDueCopy(
   clock: string,
 ): string {
   return role === "publisher"
-    ? `Waiting for a driver · ${clock} left`
-    : `Handoff starts in ${clock}`;
+    ? `ממתינים לנהג · נותרו ${clock}`
+    : `המסירה תתחיל בעוד ${clock}`;
 }
 
 export function handoffMeetupCopy(clock: string, compact = false): string {
-  return compact ? `Meetup · ${clock}` : `Meetup window · ${clock} left`;
+  return compact ? `זמן למסירה · ${clock}` : `זמן למסירה · נותרו ${clock}`;
 }
 
 export function handoffCloseCopy(
@@ -61,16 +61,16 @@ export function handoffCloseCopy(
     return handoffMeetupCopy(clock, true);
   }
   return role === "publisher"
-    ? `Driver is nearby · ${clock} left`
-    : `You’re close · ${clock} left`;
+    ? `הנהג קרוב · נותרו ${clock}`
+    : `אתם קרובים · נותרו ${clock}`;
 }
 
 export function handoffScheduledHelper(
   role: "publisher" | "seeker",
 ): string {
   return role === "publisher"
-    ? "Then you’ll have 3 minutes to complete the handoff"
-    : "Then you’ll have 3 minutes to meet";
+    ? "לאחר מכן יהיו לכם 3 דקות להשלים את המסירה"
+    : "לאחר מכן יהיו לכם 3 דקות להיפגש";
 }
 
 export function handoffMeetupHelper(
@@ -81,14 +81,14 @@ export function handoffMeetupHelper(
     return null;
   }
   return role === "publisher"
-    ? "The driver is on the way"
-    : "Head to the parking spot";
+    ? "הנהג בדרך"
+    : "סעו לחניה";
 }
 
 export function handoffCloseHelper(role: "publisher" | "seeker"): string {
   return role === "publisher"
-    ? "Get ready to complete the handoff"
-    : "Find the vehicle and complete the handoff";
+    ? "התכוננו להשלים את המסירה"
+    : "מצאו את הרכב והשלימו את המסירה";
 }
 
 function scheduledCopy(
@@ -185,17 +185,17 @@ export function HandoffWindowCountdown({
       !dueNotifiedRef.current
     ) {
       dueNotifiedRef.current = true;
-      setAnnounce("Meetup window is open.");
+      setAnnounce("זמן המסירה התחיל.");
       onDepartureDue?.();
     }
     if (previous === "scheduled" && phase === "active") {
-      setAnnounce("Meetup window is open.");
+      setAnnounce("זמן המסירה התחיל.");
     }
     if (phase === "active" && previous === "due") {
-      setAnnounce("Meetup window is open.");
+      setAnnounce("זמן המסירה התחיל.");
     }
     if (phase === "ended" && previous && previous !== "ended") {
-      setAnnounce("Handoff expired.");
+      setAnnounce("זמן המסירה נגמר.");
       if (!expiredNotifiedRef.current) {
         expiredNotifiedRef.current = true;
         onExpired?.();
@@ -221,7 +221,7 @@ export function HandoffWindowCountdown({
       !oneMinuteAnnouncedRef.current
     ) {
       oneMinuteAnnouncedRef.current = true;
-      setAnnounce("One minute remaining.");
+      setAnnounce("נותרה דקה אחת.");
     }
   }, [liveDisplay, expiresAtIso, now]);
 
@@ -233,7 +233,7 @@ export function HandoffWindowCountdown({
         data-phase="ended"
         data-compact={compact ? "true" : "false"}
       >
-        <p className="text-sm font-semibold text-foreground">Handoff expired</p>
+        <p className="text-sm font-semibold text-foreground">זמן המסירה נגמר</p>
         <p className="sr-only" aria-live="polite">
           {announce}
         </p>

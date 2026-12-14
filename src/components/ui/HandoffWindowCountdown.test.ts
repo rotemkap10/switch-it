@@ -86,57 +86,57 @@ describe("getHandoffPhase", () => {
 describe("handoff countdown copy", () => {
   it("shows a live estimated-departure clock before start", () => {
     expect(handoffWaitingCopy("publisher", "4:37")).toBe(
-      "Handoff starts in 4:37",
+      "המסירה תתחיל בעוד 4:37",
     );
-    expect(handoffWaitingCopy("seeker", "4:37")).toBe("Handoff starts in 4:37");
-    expect(handoffScheduledCopy("4:37")).toBe("Handoff starts in 4:37");
-    expect(handoffScheduledCopy("0:43", true)).toBe("Handoff in 0:43");
+    expect(handoffWaitingCopy("seeker", "4:37")).toBe("המסירה תתחיל בעוד 4:37");
+    expect(handoffScheduledCopy("4:37")).toBe("המסירה תתחיל בעוד 4:37");
+    expect(handoffScheduledCopy("0:43", true)).toBe("מסירה בעוד 0:43");
     expect(formatHandoffClock(4 * 60_000 + 37_000)).toBe("4:37");
   });
 
   it("explains that a 3-minute meetup window follows", () => {
     expect(handoffScheduledHelper("seeker")).toBe(
-      "Then you’ll have 3 minutes to meet",
+      "לאחר מכן יהיו לכם 3 דקות להיפגש",
     );
     expect(handoffScheduledHelper("publisher")).toBe(
-      "Then you’ll have 3 minutes to complete the handoff",
+      "לאחר מכן יהיו לכם 3 דקות להשלים את המסירה",
     );
   });
 
   it("keeps fallback waiting copy if an unclaimed listing is still open after the estimate", () => {
     expect(handoffUnclaimedDueCopy("publisher", "2:14")).toBe(
-      "Waiting for a driver · 2:14 left",
+      "ממתינים לנהג · נותרו 2:14",
     );
   });
 
   it("shows meetup-window copy after start instead of restarting Leaving in", () => {
     expect(handoffWindowCopy("publisher", "2:59")).toBe(
-      "Meetup window · 2:59 left",
+      "זמן למסירה · נותרו 2:59",
     );
     expect(handoffSeekerWindowCopy("seeker", "2:59")).toBe(
-      "Meetup window · 2:59 left",
+      "זמן למסירה · נותרו 2:59",
     );
-    expect(handoffMeetupCopy("2:59")).toBe("Meetup window · 2:59 left");
-    expect(handoffMeetupCopy("2:50", true)).toBe("Meetup · 2:50");
-    expect(handoffMeetupHelper("seeker", true)).toBe("Head to the parking spot");
+    expect(handoffMeetupCopy("2:59")).toBe("זמן למסירה · נותרו 2:59");
+    expect(handoffMeetupCopy("2:50", true)).toBe("זמן למסירה · 2:50");
+    expect(handoffMeetupHelper("seeker", true)).toBe("סעו לחניה");
     expect(handoffMeetupHelper("publisher", true)).toBe(
-      "The driver is on the way",
+      "הנהג בדרך",
     );
     expect(handoffMeetupHelper("publisher", false)).toBeNull();
     expect(formatHandoffClock(179_000)).toBe("2:59");
   });
 
   it("uses close-range meetup wording without dropping remaining time", () => {
-    expect(handoffCloseCopy("seeker", "1:24")).toBe("You’re close · 1:24 left");
+    expect(handoffCloseCopy("seeker", "1:24")).toBe("אתם קרובים · נותרו 1:24");
     expect(handoffCloseCopy("publisher", "1:24")).toBe(
-      "Driver is nearby · 1:24 left",
+      "הנהג קרוב · נותרו 1:24",
     );
-    expect(handoffCloseCopy("seeker", "1:24", true)).toBe("Meetup · 1:24");
+    expect(handoffCloseCopy("seeker", "1:24", true)).toBe("זמן למסירה · 1:24");
     expect(handoffCloseHelper("seeker")).toBe(
-      "Find the vehicle and complete the handoff",
+      "מצאו את הרכב והשלימו את המסירה",
     );
     expect(handoffCloseHelper("publisher")).toBe(
-      "Get ready to complete the handoff",
+      "התכוננו להשלים את המסירה",
     );
   });
 });

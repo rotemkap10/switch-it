@@ -8,7 +8,7 @@ describe("HeaderCreditsBalance", () => {
     render(<HeaderCreditsBalance credits={5} />);
 
     const indicator = screen.getByTestId("header-credits");
-    expect(indicator).toHaveAttribute("aria-label", "5 credits");
+    expect(indicator).toHaveAttribute("aria-label", "5 קרדיטים");
     expect(screen.getByTestId("header-credits-balance")).toHaveTextContent("5");
     expect(screen.getByTestId("coin-stack-icon")).toBeInTheDocument();
     expect(screen.getByTestId("header-credits-balance")).toHaveClass(
@@ -25,7 +25,7 @@ describe("HeaderCreditsBalance", () => {
     render(<HeaderCreditsBalance credits={1} />);
     expect(screen.getByTestId("header-credits")).toHaveAttribute(
       "aria-label",
-      "1 credit",
+      "קרדיט אחד",
     );
   });
 

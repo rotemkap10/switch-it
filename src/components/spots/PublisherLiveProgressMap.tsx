@@ -5,6 +5,7 @@ import { BaseMap } from "@/components/map/BaseMap";
 import { CurrentLocationControl } from "@/components/map/CurrentLocationControl";
 import { MapUnavailable } from "@/components/map/MapUnavailable";
 import { logHandoffLive } from "@/lib/location/log-handoff-live";
+import { LIVE_LOCATION_WAITING_LABEL } from "@/lib/location/stale";
 import type { SeekerLocationPayload } from "@/lib/location/payload";
 import {
   focusPublisherHandoffCamera,
@@ -376,7 +377,7 @@ export function PublisherLiveProgressMap({
     return (
       <div
         className={`flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-border ${publisherPreviewShellClass("claimed")}`}
-        aria-label="Live progress map"
+        aria-label="מפת התקדמות"
       >
         <MapUnavailable reason="configuration" />
       </div>
@@ -390,7 +391,7 @@ export function PublisherLiveProgressMap({
           "flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-border p-4",
           shellClass,
         ].join(" ")}
-        aria-label="Live progress map"
+        aria-label="מפת התקדמות"
       >
         <MapUnavailable
           reason="temporary"
@@ -410,7 +411,9 @@ export function PublisherLiveProgressMap({
   }
 
   const showUpdated =
-    Boolean(seekerLocation) && updatedLabel && updatedLabel !== "Waiting";
+    Boolean(seekerLocation) &&
+    updatedLabel &&
+    updatedLabel !== LIVE_LOCATION_WAITING_LABEL;
 
   return (
     <div className="flex flex-col gap-2" data-testid="publisher-live-progress">
@@ -425,7 +428,7 @@ export function PublisherLiveProgressMap({
             </p>
           ) : (
             <p className="text-xs text-muted" data-testid="publisher-live-legend">
-              {hasKnownSeeker ? "Parking spot · Approaching driver" : "Parking spot"}
+              {hasKnownSeeker ? "החניה · הנהג המתקרב" : "החניה"}
             </p>
           )}
           {progressLabel ? (
@@ -450,7 +453,7 @@ export function PublisherLiveProgressMap({
         </div>
       ) : (
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-foreground">Driver location</p>
+          <p className="text-sm font-semibold text-foreground">מיקום הנהג</p>
           <p
             className="text-sm text-foreground"
             aria-live="polite"
@@ -483,8 +486,8 @@ export function PublisherLiveProgressMap({
             </p>
           ) : null}
           <p className="mt-1 text-xs text-muted" data-testid="publisher-live-legend">
-            Parking spot
-            {hasKnownSeeker ? " · Approaching driver" : ""}
+            החניה
+            {hasKnownSeeker ? " · הנהג המתקרב" : ""}
           </p>
         </div>
       )}
@@ -603,8 +606,8 @@ export function PublisherLiveProgressMap({
             data-testid="publisher-handoff-focus"
             ariaLabel={
               seekerLocation
-                ? "Recenter on the approaching driver and parking spot"
-                : "Recenter on the parking spot"
+                ? "מרכוז לנהג המתקרב ולחניה"
+                : "מרכוז לחניה"
             }
             onClick={focusHandoff}
           />
@@ -619,7 +622,7 @@ export function PublisherLiveProgressMap({
             onClick={() => onExpandedChange(!expanded)}
             aria-expanded={expanded}
           >
-            {expanded ? "Collapse map" : "Expand map"}
+            {expanded ? "צמצום המפה" : "הגדלת המפה"}
           </button>
         </div>
       ) : null}

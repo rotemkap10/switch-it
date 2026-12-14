@@ -79,7 +79,7 @@ describe("MissedHandoffOutcome", () => {
     rerender(<App activeClaimId={null} />);
 
     expect(await screen.findByTestId("handoff-success-credit")).toHaveTextContent(
-      "−1 credit",
+      "\u200E−1 קרדיט",
     );
     expect(eqMock).toHaveBeenCalledWith("id", claimId);
   });

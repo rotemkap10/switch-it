@@ -31,10 +31,10 @@ describe("cancellation reasons", () => {
 
   it("exposes UI labels separately from stored values", () => {
     expect(SEEKER_CANCEL_REASON_LABELS.found_another_spot).toBe(
-      "Found another spot",
+      "מצאתי חניה אחרת",
     );
     expect(PUBLISHER_CANCEL_REASON_LABELS.someone_else_took_spot).toBe(
-      "Someone else took the spot",
+      "מישהו אחר תפס את החניה",
     );
   });
 });

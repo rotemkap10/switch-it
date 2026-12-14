@@ -54,7 +54,7 @@ export function VehicleImage({
       make={identity.make}
       model={identity.model}
       year={year}
-      alt={label || "Vehicle"}
+      alt={label || "רכב"}
       className={className}
       size={size}
     >

@@ -40,7 +40,7 @@ import { MAP_FALLBACK_CENTER } from "@/lib/map/resolve-initial-map-camera";
 import { refreshWhenReachable } from "@/lib/realtime/refresh-when-reachable";
 
 export const PUBLISHER_POOR_LOCATION_WARNING =
-  "Your location may not be precise. Check that the pin is in the correct spot.";
+  "ייתכן שהמיקום לא מדויק. ודאו שהסיכה במקום הנכון.";
 
 const initialState: PublishSpotActionState = {};
 const publishSpotWithRecovery = withActionRecovery("publish_spot", publishSpot);
@@ -68,11 +68,11 @@ function isHebrewText(value: string): boolean {
 function locationErrorCopy(reason: GeolocationReason | null): string {
   switch (reason) {
     case "denied":
-      return "Location permission denied. Place the pin on the map yourself.";
+      return "אין הרשאת מיקום. מקמו את הסיכה במפה בעצמכם.";
     case "timeout":
-      return "GPS timed out. Try again or place the pin on the map.";
+      return "איתור המיקום נמשך יותר מדי זמן. נסו שוב או מקמו את הסיכה במפה.";
     default:
-      return "Location unavailable. Choose the spot on the map manually.";
+      return "המיקום לא זמין. בחרו את החניה במפה.";
   }
 }
 
@@ -103,7 +103,7 @@ function AddressLookupSummary({
         aria-live="polite"
         data-testid="publisher-location-status"
       >
-        Finding your location…
+        מאתרים את המיקום שלכם…
       </p>
     );
   }
@@ -219,7 +219,7 @@ function LocationStatus({
           disabled={pending}
           className="!min-h-[var(--app-tap-min)] !px-3 !py-2 text-xs"
         >
-          Try again
+          לנסות שוב
         </Button>
         <Button
           type="button"
@@ -228,7 +228,7 @@ function LocationStatus({
           disabled={pending}
           className="!min-h-[var(--app-tap-min)] !px-3 !py-2 text-xs"
         >
-          Choose on map
+          בחירה במפה
         </Button>
       </div>
     </div>
@@ -680,7 +680,7 @@ export function PublishSpotForm() {
       <div className="publisher-compose-top-host">
         <section
           className="publisher-compose-search"
-          aria-label="Parking spot location"
+          aria-label="מיקום החניה"
           data-testid="parking-location-section"
         >
           <AddressLookupSummary
@@ -697,19 +697,19 @@ export function PublishSpotForm() {
           {canRenderPicker ? (
             <div data-testid="publish-spot-address-search">
               <label htmlFor="address-search" className="sr-only">
-                Search an address
+                חיפוש כתובת
               </label>
               <input
                 id="address-search"
                 type="text"
                 inputMode="search"
-                placeholder="Search an address"
+                placeholder="חיפוש כתובת"
                 value={addressQuery}
                 onChange={(e) => setAddressQuery(e.target.value)}
                 disabled={pending}
                 aria-busy={addressSearchPending || undefined}
                 className="publisher-compose-search__input"
-                dir={isHebrewText(addressQuery) ? "rtl" : "ltr"}
+                dir={addressQuery && !isHebrewText(addressQuery) ? "ltr" : "rtl"}
                 aria-autocomplete="list"
               />
 
@@ -728,7 +728,7 @@ export function PublishSpotForm() {
                     <li key={`${s.label}-${idx}`}>
                       <button
                         type="button"
-                        className="block w-full rounded-[var(--radius-card)] px-3 py-2 text-left text-sm text-foreground hover:bg-accent-soft"
+                        className="block w-full rounded-[var(--radius-card)] px-3 py-2 text-start text-sm text-foreground hover:bg-accent-soft"
                         onClick={() => handleAddressSearchSelect(s)}
                       >
                         {s.label}
@@ -789,7 +789,7 @@ export function PublishSpotForm() {
               aria-busy={pending}
               className="publisher-share-cta !w-full"
             >
-              {pending ? "Sharing…" : "Share spot"}
+              {pending ? "משתפים…" : "שיתוף החניה"}
             </Button>
           </div>
         </div>

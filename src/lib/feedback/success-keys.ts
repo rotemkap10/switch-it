@@ -6,18 +6,18 @@
 export const FEEDBACK_SUCCESS_KEYS = {
   "vehicle-added": "Vehicle added.",
   "vehicle-updated": "Vehicle updated.",
-  "spot-published": "Your parking spot is live.",
-  "handoff-started": "Handoff started\nDrivers have a few minutes to complete it.",
-  "spot-cancelled": "Spot cancelled\nNo credits were changed.",
+  "spot-published": "החניה פורסמה.",
+  "handoff-started": "המסירה התחילה\nיש כמה דקות להשלים אותה.",
+  "spot-cancelled": "החניה בוטלה\nהקרדיטים לא השתנו.",
   "handoff-cancelled-publisher":
-    "Spot cancelled\nThe driver has been notified. No credits were changed.",
-  "claim-created": "You’re on your way.",
+    "החניה בוטלה\nהנהג קיבל הודעה. הקרדיטים לא השתנו.",
+  "claim-created": "אתם בדרך.",
   "claim-cancelled":
-    "Spot released\nThe parking owner was notified. No credits were changed.",
-  "handoff-completed": "Parking handoff complete\n1 credit was used.",
-  "handoff-completed-publisher": "Spot handed off\nYou earned 1 credit.",
+    "ויתרתם על החניה\nמי שפרסם אותה קיבל הודעה. הקרדיטים לא השתנו.",
+  "handoff-completed": "המסירה הושלמה\nירד קרדיט אחד.",
+  "handoff-completed-publisher": "החניה נמסרה\nקיבלתם קרדיט אחד.",
   "handoff-expired":
-    "Handoff expired\nThe handoff window ended. No credits were changed.",
+    "זמן המסירה נגמר\nהקרדיטים לא השתנו.",
   "profile-updated": "Profile updated.",
 } as const;
 
