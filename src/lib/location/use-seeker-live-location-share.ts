@@ -9,6 +9,7 @@ import {
 } from "@/lib/location/constants";
 import { getHandoffLocationService } from "@/lib/location/handoff-location-service";
 import { decideNativeTrackingReconcile } from "@/lib/location/handoff-native-reconcile";
+import { nextSeekerLocationSequence } from "@/lib/location/location-ordering";
 import { getNativeHandoffPlugin } from "@/lib/location/native-handoff-plugin";
 import { logHandoffLive } from "@/lib/location/log-handoff-live";
 import {
@@ -194,7 +195,7 @@ export function useSeekerLiveLocationShare({
       if (!token) {
         return;
       }
-      sequenceRef.current += 1;
+      sequenceRef.current = nextSeekerLocationSequence(sequenceRef.current);
       await publishSeekerLiveLocationViaEdge({
         claimId: claimIdRef.current,
         event: SEEKER_LOCATION_STATUS_EVENT,
@@ -251,7 +252,7 @@ export function useSeekerLiveLocationShare({
         return;
       }
 
-      sequenceRef.current += 1;
+      sequenceRef.current = nextSeekerLocationSequence(sequenceRef.current);
       const payload: SeekerLocationPayload = {
         latitude: sample.latitude,
         longitude: sample.longitude,

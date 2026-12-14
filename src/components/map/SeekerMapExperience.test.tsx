@@ -224,6 +224,34 @@ describe("SeekerMapExperience overlay hierarchy", () => {
     expect(startSharingMock).toHaveBeenCalled();
   });
 
+  it("does not restart sharing when a refresh recreates the same claim object", () => {
+    startSharingMock.mockClear();
+    const { rerender } = renderExperience({ activeClaim: { ...claim } });
+    expect(startSharingMock).toHaveBeenCalledTimes(1);
+
+    const rerenderWith = (activeClaim: typeof claim) =>
+      rerender(
+        <SeekerMapExperience
+          spots={[]}
+          userId="seeker-1"
+          destination={null}
+          activeClaim={activeClaim}
+          showOwnSpotNotice={false}
+          spotsError={false}
+          activeClaimError={false}
+          ownedSpotError={false}
+        />,
+      );
+
+    rerenderWith({ ...claim });
+    rerenderWith({ ...claim });
+    expect(startSharingMock).toHaveBeenCalledTimes(1);
+
+    // An extended deadline must still resume sharing.
+    rerenderWith({ ...claim, spotExpiresAt: "2099-01-01T00:00:00.000Z" });
+    expect(startSharingMock).toHaveBeenCalledTimes(2);
+  });
+
   it("reports initial map ready for cold-launch splash when the map is usable", () => {
     reportInitialMapReadyMock.mockClear();
     renderExperience();

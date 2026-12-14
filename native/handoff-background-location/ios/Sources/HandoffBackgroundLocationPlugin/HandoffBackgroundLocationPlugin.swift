@@ -406,6 +406,12 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         }
     }
 
+    /// Epoch-ms based so it keeps increasing when tracking restarts for the same
+    /// claim. Keep aligned with nextSeekerLocationSequence in location-ordering.ts.
+    private static func nextSequence(after previous: Int) -> Int {
+        max(previous + 1, Int(Date().timeIntervalSince1970 * 1000))
+    }
+
     func stop(reason: String, notifyPublisher: Bool) {
         lock.lock()
         let wasActive = active
@@ -413,7 +419,7 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         let token = accessToken
         let url = edgeFunctionUrl
         let key = publishableKey
-        let nextSequence = sequence + 1
+        let nextSequence = Self.nextSequence(after: sequence)
         active = false
         sequence = 0
         lastSent = nil
@@ -578,7 +584,7 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         }
 
         lock.lock()
-        sequence += 1
+        sequence = Self.nextSequence(after: sequence)
         let seq = sequence
         lastSent = (location.coordinate.latitude, location.coordinate.longitude, accuracy, heading, now)
         lock.unlock()

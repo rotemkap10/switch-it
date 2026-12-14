@@ -166,6 +166,49 @@ describe("useSeekerLiveLocationShare lifecycle", () => {
     expect(order).toContain("authorize");
   });
 
+  it("keeps sequences increasing when the hook remounts for the same claim", async () => {
+    let onFix: PositionCallback | undefined;
+    watchPosition.mockImplementation(((success: PositionCallback) => {
+      onFix = success;
+      return 42;
+    }) as never);
+
+    const shareOnce = async () => {
+      const { result, unmount } = renderHook(() =>
+        useSeekerLiveLocationShare({
+          claimId: "11111111-1111-4111-8111-111111111111",
+          spotExpiresAtIso: new Date(Date.now() + 60_000).toISOString(),
+          enabled: true,
+        }),
+      );
+      await act(async () => {
+        await result.current.startSharing();
+      });
+      await act(async () => {
+        onFix?.({
+          coords: { latitude: 32.08, longitude: 34.78, accuracy: 10, heading: null },
+          timestamp: Date.now(),
+        } as GeolocationPosition);
+      });
+      unmount();
+    };
+
+    const now = vi.spyOn(Date, "now");
+    now.mockReturnValue(1_800_000_000_000);
+    await shareOnce();
+    now.mockReturnValue(1_800_000_005_000);
+    await shareOnce();
+    now.mockRestore();
+
+    const sequences = publishSeekerLiveLocationViaEdge.mock.calls.map(
+      (call) =>
+        (call as unknown as [{ payload: { sequence: number } }])[0].payload
+          .sequence,
+    );
+    expect(sequences).toHaveLength(2);
+    expect(sequences[1]).toBeGreaterThan(sequences[0]);
+  });
+
   it("marks denied without persisting coordinates", async () => {
     const setItem = vi.fn();
     vi.stubGlobal("localStorage", {

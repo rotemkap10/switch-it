@@ -76,7 +76,7 @@ public class HandoffLocationForegroundService extends Service implements Locatio
     private String accessToken;
     private String publishableKey;
     private String edgeFunctionUrl;
-    private int sequence = 0;
+    private long sequence = 0L;
     private Location lastSent;
     private long lastSentAtWallMs = 0L;
     private boolean updatesRegistered = false;
@@ -193,7 +193,7 @@ public class HandoffLocationForegroundService extends Service implements Locatio
     private void beginUpdates() {
         active = true;
         activeClaimId = claimId;
-        sequence = 0;
+        sequence = 0L;
         lastSent = null;
         lastSentAtWallMs = 0L;
         updatesRegistered = false;
@@ -335,11 +335,11 @@ public class HandoffLocationForegroundService extends Service implements Locatio
         String token = accessToken;
         String url = edgeFunctionUrl;
         String key = publishableKey;
-        int stoppedSequence = sequence + 1;
+        long stoppedSequence = nextSequence(sequence);
 
         active = false;
         activeClaimId = null;
-        sequence = 0;
+        sequence = 0L;
         lastSent = null;
         lastSentAtWallMs = 0L;
 
@@ -355,7 +355,15 @@ public class HandoffLocationForegroundService extends Service implements Locatio
         stopSelf();
     }
 
-    private JSONObject statusPayload(int seq) {
+    /**
+     * Epoch-ms based so it keeps increasing when tracking restarts for the same
+     * claim. Keep aligned with nextSeekerLocationSequence in location-ordering.ts.
+     */
+    private static long nextSequence(long previous) {
+        return Math.max(previous + 1L, System.currentTimeMillis());
+    }
+
+    private JSONObject statusPayload(long seq) {
         JSONObject payload = new JSONObject();
         try {
             payload.put("status", "stopped");
@@ -407,7 +415,7 @@ public class HandoffLocationForegroundService extends Service implements Locatio
             return;
         }
 
-        sequence += 1;
+        sequence = nextSequence(sequence);
         lastSent = new Location(location);
         lastSentAtWallMs = System.currentTimeMillis();
 

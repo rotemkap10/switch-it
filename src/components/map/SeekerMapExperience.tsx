@@ -115,12 +115,18 @@ export function SeekerMapExperience({
     });
   }, [activeClaim, forceStop]);
 
+  // Key on claim id + deadline, not the activeClaim object: every RSC refresh
+  // creates a new object, and restarting on each one tears down the GPS watch.
+  // A new deadline still restarts, so sharing resumes after an extension.
+  // Denied / unavailable retries are owned by ActiveClaimPanel.
+  const sharingClaimId = activeClaim?.claimId ?? null;
+  const sharingDeadline = activeClaim?.spotExpiresAt ?? null;
   useEffect(() => {
-    if (!activeClaim) {
+    if (!sharingClaimId) {
       return;
     }
     void startSharing();
-  }, [activeClaim, startSharing]);
+  }, [sharingClaimId, sharingDeadline, startSharing]);
 
   useEffect(() => {
     if (!activeClaim) {
