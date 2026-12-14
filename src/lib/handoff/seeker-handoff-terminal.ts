@@ -4,6 +4,7 @@ export const SEEKER_PARKING_SPOT_NO_LONGER_AVAILABLE =
 
 export type SeekerHandoffTerminalReason =
   | "publisher_cancel"
+  | "seeker_release"
   | "expired"
   | "completed";
 

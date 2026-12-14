@@ -32,6 +32,15 @@ export function SeekerHandoffTerminalController() {
         return;
       }
 
+      if (event.reason === "seeker_release") {
+        presentHandoffTerminalEnded({
+          id: event.claimId,
+          role: "seeker",
+          kind: "seeker_released",
+        });
+        return;
+      }
+
       if (event.reason === "expired") {
         presentHandoffTerminalEnded({
           id: event.claimId,

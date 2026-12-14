@@ -1,4 +1,5 @@
 import { AuthenticatedShell } from "@/components/auth/AuthenticatedShell";
+import { MissedHandoffOutcome } from "@/components/handoff/MissedHandoffOutcome";
 import { VehicleSetupReminder } from "@/components/onboarding/VehicleSetupReminder";
 import { PublishSpotForm } from "@/components/spots/PublishSpotForm";
 import {
@@ -139,6 +140,11 @@ export default async function NewSpotPage() {
       access={access}
       headerAlign="center"
     >
+      <MissedHandoffOutcome
+        role="publisher"
+        userId={user.id}
+        activeClaimId={activeClaimId}
+      />
       {view.showCompose ? null : <VehicleSetupReminder />}
       {view.showLoadError ? (
         <Alert tone="error">Could not load your parking spot.</Alert>

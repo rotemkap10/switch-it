@@ -5,6 +5,7 @@
  */
 
 import type { HandoffCompletionRole } from "@/lib/handoff/handoff-completion-success";
+import { forgetLastActiveClaim } from "@/lib/handoff/last-active-claim";
 
 /** Minimum readable time on the auto-dismiss path (1.5–2.0s). */
 export const HANDOFF_TERMINAL_ENDED_MS = 1800;
@@ -105,6 +106,7 @@ export function dismissHandoffTerminalEnded(): void {
   if (current == null) {
     return;
   }
+  forgetLastActiveClaim(current.role, current.id);
   current = null;
   emit(null);
 }

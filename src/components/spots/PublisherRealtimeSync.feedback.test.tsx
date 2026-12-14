@@ -125,6 +125,31 @@ describe("PublisherRealtimeSync cancellation feedback", () => {
     expect(scheduleRefreshMock).toHaveBeenCalled();
   });
 
+  it("does not blame the seeker when the publisher's own cancel arrives first", () => {
+    render(
+      <>
+        <HandoffTerminalEndedController />
+        <PublisherRealtimeSync
+          userId="owner-1"
+          spotId={spotId}
+          claimId={claimId}
+        />
+      </>,
+    );
+
+    act(() => {
+      claimOnEvent?.({
+        new: { id: claimId, status: "cancelled", cancelled_by: "publisher" },
+        old: { id: claimId, status: "active" },
+      });
+    });
+
+    expect(screen.getByTestId("handoff-terminal-overlay")).toHaveAttribute(
+      "data-kind",
+      "publisher_cancelled",
+    );
+  });
+
   it("does not show overlay when the local action already suppressed it", () => {
     suppressRealtimeFeedback(
       realtimeFeedbackKey("claim", claimId, "cancelled"),

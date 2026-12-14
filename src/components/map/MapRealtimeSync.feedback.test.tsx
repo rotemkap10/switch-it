@@ -102,6 +102,20 @@ describe("MapRealtimeSync cancellation feedback", () => {
     expect(scheduleRefreshMock).toHaveBeenCalled();
   });
 
+  it("does not blame the publisher when the seeker's own release arrives first", () => {
+    render(<MapRealtimeSync userId="seeker-1" activeClaimId={claimId} />);
+
+    claimOnEvent?.({
+      new: { id: claimId, status: "cancelled", cancelled_by: "seeker" },
+      old: { id: claimId, status: "active" },
+    });
+
+    expect(notifyTerminalMock).toHaveBeenCalledWith({
+      claimId,
+      reason: "seeker_release",
+    });
+  });
+
   it("notifies expiry without a toast", () => {
     render(<MapRealtimeSync userId="seeker-1" activeClaimId={claimId} />);
 

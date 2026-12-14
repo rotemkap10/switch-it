@@ -1,4 +1,5 @@
 import { AuthenticatedShell } from "@/components/auth/AuthenticatedShell";
+import { MissedHandoffOutcome } from "@/components/handoff/MissedHandoffOutcome";
 import { type ActiveClaimSummary } from "@/components/map/ActiveClaimPanel";
 import { MapRealtimeSync } from "@/components/map/MapRealtimeSync";
 import { SeekerMapExperience } from "@/components/map/SeekerMapExperience";
@@ -367,6 +368,11 @@ export default async function MapPage() {
       access={access}
     >
       <MapRealtimeSync
+        userId={user.id}
+        activeClaimId={activeClaim?.claimId ?? null}
+      />
+      <MissedHandoffOutcome
+        role="seeker"
         userId={user.id}
         activeClaimId={activeClaim?.claimId ?? null}
       />
