@@ -92,6 +92,10 @@ export function HandoffPushController({
   }, [permission]);
 
   useEffect(() => {
+    // On the web, WebPushController owns the preprompt.
+    if (!isNativePushEnabledForPlatform()) {
+      return;
+    }
     registerHandoffPushPrepromptHandler(() => openPreprompt());
     return () => {
       registerHandoffPushPrepromptHandler(null);

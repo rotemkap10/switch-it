@@ -30,6 +30,17 @@ describe("handoff push payload", () => {
     ).toBe(false);
   });
 
+  it("reads the empty spotId the sender uses for no spot", () => {
+    expect(
+      parseHandoffPushPayload({
+        type: "driver_claimed",
+        claimId,
+        spotId: "",
+        recipientRole: "publisher",
+      }),
+    ).toEqual({ type: "driver_claimed", claimId, spotId: null, recipientRole: "publisher" });
+  });
+
   it("rejects payloads that are not handoff events", () => {
     expect(parseHandoffPushPayload({ type: "promo", claimId })).toBeNull();
     expect(

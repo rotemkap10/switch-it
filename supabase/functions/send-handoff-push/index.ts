@@ -1,11 +1,21 @@
 /**
- * Drain/send native handoff push from the outbox.
+ * Drain/send handoff push from the outbox: native (APNs/FCM) and Web Push.
  * Invoked by pg_net AFTER INSERT, Database Webhook, or minute drain.
  * Never blocks claim/cancel/complete RPCs.
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { HANDOFF_PUSH_COPY } from "../_shared/handoff-push-copy.ts";
 import { sendPushToDevice } from "../_shared/push-providers.ts";
+import { sendWebPush, type VapidKeys } from "../_shared/web-push.ts";
+
+function vapidKeys(): VapidKeys | null {
+  const publicKey = Deno.env.get("WEB_PUSH_VAPID_PUBLIC_KEY") ?? "";
+  const privateKey = Deno.env.get("WEB_PUSH_VAPID_PRIVATE_KEY") ?? "";
+  const subject = Deno.env.get("WEB_PUSH_SUBJECT") ?? "";
+  return publicKey && privateKey && subject
+    ? { publicKey, privateKey, subject }
+    : null;
+}
 
 const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -143,7 +153,7 @@ async function processEvent(
 
   const { data: devices } = await service
     .from("push_devices")
-    .select("id, platform, push_token")
+    .select("id, platform, push_token, web_p256dh, web_auth")
     .eq("user_id", event.recipient_user_id)
     .eq("enabled", true);
 
@@ -161,25 +171,50 @@ async function processEvent(
 
   let anyOk = false;
   let lastError = "";
+  const vapid = vapidKeys();
   for (const device of devices) {
     if (
-      (device.platform !== "ios" && device.platform !== "android") ||
+      (device.platform !== "ios" &&
+        device.platform !== "android" &&
+        device.platform !== "web") ||
       typeof device.push_token !== "string"
     ) {
       continue;
     }
-    const provider = device.platform === "ios" ? "apns" : "fcm";
+    if (device.platform === "web" && !vapid) {
+      lastError = "web:not_configured";
+      log("web push skipped, VAPID keys not set", { eventId });
+      continue;
+    }
+    const provider =
+      device.platform === "ios"
+        ? "apns"
+        : device.platform === "android"
+          ? "fcm"
+          : "web";
     log("push send attempted", {
       provider,
       eventId,
       type: event.type,
       claimId: event.claim_id,
     });
-    const result = await sendPushToDevice({
-      platform: device.platform,
-      token: device.push_token,
-      message: { title: copy.title, body: copy.body, data },
-    });
+    const message = { title: copy.title, body: copy.body, data };
+    const result =
+      device.platform === "web"
+        ? await sendWebPush({
+            subscription: {
+              endpoint: device.push_token,
+              p256dh: String(device.web_p256dh ?? ""),
+              auth: String(device.web_auth ?? ""),
+            },
+            message,
+            keys: vapid as VapidKeys,
+          })
+        : await sendPushToDevice({
+            platform: device.platform,
+            token: device.push_token,
+            message,
+          });
     if (result.ok) {
       anyOk = true;
       log("push send succeeded", { provider, eventId });

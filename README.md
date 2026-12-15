@@ -366,6 +366,8 @@ npx supabase functions deploy verify-vehicle
 npx supabase functions deploy delete-account
 ```
 
+Handoff notifications in the browser need keys and a one-time database setting: see [docs/web-push-setup.md](docs/web-push-setup.md).
+
 Then:
 
 ```bash

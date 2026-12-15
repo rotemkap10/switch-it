@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { HandoffPushController } from "@/components/push/HandoffPushController";
+import { WebPushController } from "@/components/push/WebPushController";
 import { SeekerHandoffTerminalController } from "@/components/handoff/SeekerHandoffTerminalController";
 import { AppNav } from "@/components/layout/AppNav";
 import { MapLibreWarmup } from "@/components/map/MapLibreWarmup";
@@ -68,6 +69,10 @@ export function AuthenticatedFrame({
           <CoreRoutePrefetch />
           <MapLibreWarmup />
           <HandoffPushController
+            userId={userId}
+            hasActiveHandoff={hasActiveHandoff}
+          />
+          <WebPushController
             userId={userId}
             hasActiveHandoff={hasActiveHandoff}
           />
