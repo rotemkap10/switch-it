@@ -25,6 +25,18 @@ describe("mapTilerReverseGeocode", () => {
     expect(url).toContain("language=en");
   });
 
+  it("does not send limit, which MapTiler rejects on reverse geocoding without a single type", () => {
+    const url = new URL(
+      buildMapTilerReverseGeocodeUrl(
+        { latitude: 32.0853, longitude: 34.7818 },
+        "test-key",
+      ),
+    );
+
+    expect(url.searchParams.has("limit")).toBe(false);
+    expect(url.searchParams.has("types")).toBe(false);
+  });
+
   it("parses street, number, and city from features", () => {
     const parts = extractLocationLabelParts([
       {

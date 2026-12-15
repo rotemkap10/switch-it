@@ -130,10 +130,13 @@ export function buildMapTilerReverseGeocodeUrl(
   language = DEFAULT_LANGUAGE,
 ): string {
   const { longitude, latitude } = input;
+  // No `limit`: MapTiler rejects it on reverse geocoding unless exactly one
+  // `types` value is given (ERR_VALIDATION, HTTP 400). Without it the
+  // response already holds one feature per level (address, place,
+  // municipality…), which is what extractLocationLabelParts merges.
   const params = new URLSearchParams({
     key: apiKey,
     language,
-    limit: "5",
   });
 
   return `${MAPTILER_GEOCODING_BASE}/${longitude},${latitude}.json?${params.toString()}`;
