@@ -82,7 +82,7 @@ export function ProfileForm({ initialDisplayName }: ProfileFormProps) {
           aria-expanded={false}
           aria-controls="display-name-edit-panel"
         >
-          Edit
+          עריכה
         </Button>
       </div>
     );
@@ -94,14 +94,14 @@ export function ProfileForm({ initialDisplayName }: ProfileFormProps) {
       className="motion-reveal-panel is-open"
       data-testid="display-name-edit-panel"
       role="region"
-      aria-label="Edit display name"
+      aria-label="עריכת שם התצוגה"
     >
       <div className="motion-reveal-panel-inner">
         <form action={dispatch} className="flex flex-col gap-3" key={formKey}>
           <Input
             id="display_name"
             name="display_name"
-            label="Display name"
+            label="שם תצוגה"
             type="text"
             autoComplete="name"
             autoCapitalize="words"
@@ -121,7 +121,7 @@ export function ProfileForm({ initialDisplayName }: ProfileFormProps) {
               onClick={cancelEditing}
               disabled={pending}
             >
-              Cancel
+              ביטול
             </Button>
             <Button
               type="submit"
@@ -130,7 +130,7 @@ export function ProfileForm({ initialDisplayName }: ProfileFormProps) {
               aria-busy={pending}
               className="mobile-form-primary sm:!w-auto"
             >
-              {pending ? "Saving…" : "Save changes"}
+              {pending ? "שומרים…" : "שמירת השינויים"}
             </Button>
           </div>
         </form>

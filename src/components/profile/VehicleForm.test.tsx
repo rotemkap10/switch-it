@@ -88,7 +88,7 @@ describe("VehicleForm", () => {
 
     expect(screen.getByTestId("vehicle-setup-required")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Save and continue" }),
+      screen.getByRole("button", { name: "שמירה והמשך" }),
     ).toBeInTheDocument();
   });
 
@@ -108,9 +108,9 @@ describe("VehicleForm", () => {
     );
     expect(screen.queryByRole("button", { name: "Add photo" })).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Edit vehicle details" }),
+      screen.getByRole("button", { name: "עריכת פרטי הרכב" }),
     ).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByLabelText("Manufacturer")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("יצרן")).not.toBeInTheDocument();
   });
 
   it("does not force existing free-text vehicle profiles back into the editor", () => {
@@ -162,16 +162,16 @@ describe("VehicleForm", () => {
     renderForm(<VehicleForm initialVehicle={existingVehicle} />);
 
     await user.click(
-      screen.getByRole("button", { name: "Edit vehicle details" }),
+      screen.getByRole("button", { name: "עריכת פרטי הרכב" }),
     );
 
     expect(screen.getByTestId("vehicle-edit-panel")).toBeInTheDocument();
-    expect(screen.getByLabelText("Manufacturer")).toHaveValue("Hyundai");
-    expect(screen.getByLabelText("Model")).toHaveValue("Tucson");
-    expect(screen.getByLabelText("Vehicle year")).toHaveValue("");
-    expect(screen.getByLabelText("License plate")).toHaveValue("12-345-67");
+    expect(screen.getByLabelText("יצרן")).toHaveValue("Hyundai");
+    expect(screen.getByLabelText("דגם")).toHaveValue("Tucson");
+    expect(screen.getByLabelText("שנת הרכב")).toHaveValue("");
+    expect(screen.getByLabelText("מספר רכב")).toHaveValue("12-345-67");
     expect(screen.queryByLabelText("Vehicle type")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Color")).toHaveValue("white");
+    expect(screen.getByLabelText("צבע")).toHaveValue("white");
     expect(screen.getByTestId("vehicle-illustration")).toHaveAttribute(
       "data-vehicle-type",
       "suv",
@@ -193,16 +193,16 @@ describe("VehicleForm", () => {
     const user = userEvent.setup();
     renderForm(<VehicleForm initialVehicle={emptyVehicle} />);
 
-    const manufacturer = screen.getByLabelText("Manufacturer");
+    const manufacturer = screen.getByLabelText("יצרן");
     expect(manufacturer).toHaveAttribute("role", "combobox");
-    expect(manufacturer).toHaveAttribute("placeholder", "Select manufacturer");
-    expect(screen.getByLabelText("Model")).toBeDisabled();
-    expect(screen.getByLabelText("Model")).toHaveAttribute(
+    expect(manufacturer).toHaveAttribute("placeholder", "בחירת יצרן");
+    expect(screen.getByLabelText("דגם")).toBeDisabled();
+    expect(screen.getByLabelText("דגם")).toHaveAttribute(
       "placeholder",
-      "Select manufacturer first",
+      "קודם בוחרים יצרן",
     );
     expect(
-      screen.getByRole("button", { name: "Can't find your manufacturer?" }),
+      screen.getByRole("button", { name: "היצרן לא ברשימה?" }),
     ).toBeInTheDocument();
 
     await user.click(manufacturer);
@@ -211,10 +211,10 @@ describe("VehicleForm", () => {
     expect(screen.getByRole("option", { name: "Hyundai" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("option", { name: "Toyota" }));
-    await user.click(screen.getByLabelText("Model"));
+    await user.click(screen.getByLabelText("דגם"));
     expect(screen.getByRole("option", { name: "Corolla" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Can't find your model?" }),
+      screen.getByRole("button", { name: "הדגם לא ברשימה?" }),
     ).toBeInTheDocument();
   });
 
@@ -223,14 +223,14 @@ describe("VehicleForm", () => {
     renderForm(<VehicleForm initialVehicle={existingVehicle} />);
 
     await user.click(
-      screen.getByRole("button", { name: "Edit vehicle details" }),
+      screen.getByRole("button", { name: "עריכת פרטי הרכב" }),
     );
-    expect(screen.getByLabelText("Manufacturer")).toBeInTheDocument();
+    expect(screen.getByLabelText("יצרן")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "ביטול" }));
 
     expect(screen.getByTestId("vehicle-summary-panel")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Manufacturer")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("יצרן")).not.toBeInTheDocument();
   });
 
   it("discards unsaved edits on Cancel and restores persisted values", async () => {
@@ -238,17 +238,17 @@ describe("VehicleForm", () => {
     renderForm(<VehicleForm initialVehicle={existingVehicle} />);
 
     await user.click(
-      screen.getByRole("button", { name: "Edit vehicle details" }),
+      screen.getByRole("button", { name: "עריכת פרטי הרכב" }),
     );
-    const make = screen.getByLabelText("Manufacturer");
+    const make = screen.getByLabelText("יצרן");
     await user.clear(make);
     await user.type(make, "Changed");
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "ביטול" }));
 
     await user.click(
-      screen.getByRole("button", { name: "Edit vehicle details" }),
+      screen.getByRole("button", { name: "עריכת פרטי הרכב" }),
     );
-    expect(screen.getByLabelText("Manufacturer")).toHaveValue("Hyundai");
+    expect(screen.getByLabelText("יצרן")).toHaveValue("Hyundai");
     expect(screen.queryByRole("button", { name: "Done" })).not.toBeInTheDocument();
   });
 
@@ -256,11 +256,11 @@ describe("VehicleForm", () => {
     const user = userEvent.setup();
     renderForm(<VehicleForm initialVehicle={emptyVehicle} />);
 
-    await user.type(screen.getByLabelText("Manufacturer"), "Toyota");
+    await user.type(screen.getByLabelText("יצרן"), "Toyota");
     await user.click(screen.getByRole("option", { name: "Toyota" }));
-    await user.type(screen.getByLabelText("Model"), "Corolla");
+    await user.type(screen.getByLabelText("דגם"), "Corolla");
     await user.click(screen.getByRole("option", { name: "Corolla" }));
-    await user.selectOptions(screen.getByLabelText("Color"), "blue");
+    await user.selectOptions(screen.getByLabelText("צבע"), "blue");
 
     expect(screen.queryByLabelText("Vehicle type")).not.toBeInTheDocument();
     expect(screen.getByTestId("vehicle-illustration")).toHaveAttribute(
@@ -281,12 +281,12 @@ describe("VehicleForm", () => {
     const user = userEvent.setup();
     renderForm(<VehicleForm initialVehicle={emptyVehicle} />);
 
-    await user.type(screen.getByLabelText("Manufacturer"), "Toyota");
-    await user.click(screen.getByRole("button", { name: "Save changes" }));
+    await user.type(screen.getByLabelText("יצרן"), "Toyota");
+    await user.click(screen.getByRole("button", { name: "שמירת השינויים" }));
 
     await waitFor(() => {
-      expect(screen.getByText("Choose a vehicle color.")).toBeInTheDocument();
-      expect(screen.getByText("License plate is required.")).toBeInTheDocument();
+      expect(screen.getByText("בחרו את צבע הרכב.")).toBeInTheDocument();
+      expect(screen.getByText("צריך להזין מספר רכב.")).toBeInTheDocument();
       expect(screen.queryByText("Choose a vehicle type.")).not.toBeInTheDocument();
     });
     expect(screen.queryByTestId("feedback-toast-error")).not.toBeInTheDocument();
@@ -300,16 +300,16 @@ describe("VehicleForm", () => {
       </FeedbackShell>,
     );
 
-    await user.selectOptions(screen.getByLabelText("Color"), "red");
-    await user.type(screen.getByLabelText("Manufacturer"), "Mazda");
-    await user.type(screen.getByLabelText("Model"), "3");
-    await user.selectOptions(screen.getByLabelText("Vehicle year"), "2025");
-    await user.type(screen.getByLabelText("License plate"), "1234567");
-    await user.click(screen.getByRole("button", { name: "Save changes" }));
+    await user.selectOptions(screen.getByLabelText("צבע"), "red");
+    await user.type(screen.getByLabelText("יצרן"), "Mazda");
+    await user.type(screen.getByLabelText("דגם"), "3");
+    await user.selectOptions(screen.getByLabelText("שנת הרכב"), "2025");
+    await user.type(screen.getByLabelText("מספר רכב"), "1234567");
+    await user.click(screen.getByRole("button", { name: "שמירת השינויים" }));
 
     await waitFor(() => {
       expect(screen.getByTestId("feedback-toast-success")).toHaveTextContent(
-        "Vehicle updated.",
+        "פרטי הרכב עודכנו.",
       );
     });
 
@@ -327,9 +327,9 @@ describe("VehicleForm", () => {
     expect(screen.getByTestId("vehicle-summary")).toHaveTextContent(
       "Mazda 3 · 2025",
     );
-    expect(screen.queryByLabelText("Manufacturer")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("יצרן")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Edit vehicle details" }),
+      screen.getByRole("button", { name: "עריכת פרטי הרכב" }),
     ).toBeInTheDocument();
   });
 
@@ -349,8 +349,8 @@ describe("VehicleForm", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Edit vehicle details" }),
+      screen.getByRole("button", { name: "עריכת פרטי הרכב" }),
     );
-    expect(screen.getByLabelText("Vehicle year")).toHaveValue("2025");
+    expect(screen.getByLabelText("שנת הרכב")).toHaveValue("2025");
   });
 });

@@ -2,7 +2,7 @@ export type HistoryRole = "publisher" | "seeker";
 
 export type HistoryFinalStatus = "completed" | "cancelled" | "expired";
 
-export const HISTORY_ADDRESS_FALLBACK = "Parking location";
+export const HISTORY_ADDRESS_FALLBACK = "מיקום החניה";
 
 /** Newest-first page size for History. Further pages use Load more. */
 export const HISTORY_PAGE_SIZE = 20;
@@ -17,17 +17,17 @@ export type HistoryItem = {
 };
 
 export function historyRoleLabel(role: HistoryRole): string {
-  return role === "publisher" ? "You shared a spot" : "You found a spot";
+  return role === "publisher" ? "שיתפתם חניה" : "מצאתם חניה";
 }
 
 export function historyStatusLabel(status: HistoryFinalStatus): string {
   switch (status) {
     case "completed":
-      return "Completed";
+      return "הושלמה";
     case "cancelled":
-      return "Cancelled";
+      return "בוטלה";
     case "expired":
-      return "Expired";
+      return "הזמן נגמר";
   }
 }
 
@@ -37,13 +37,13 @@ export function historyCreditLabel(
 ): string {
   if (status === "completed" && creditDelta != null) {
     if (creditDelta > 0) {
-      return `+${creditDelta} credit`;
+      return `\u200E+${creditDelta} קרדיט`;
     }
     if (creditDelta < 0) {
-      return `${creditDelta} credit`;
+      return `\u200E${creditDelta} קרדיט`;
     }
   }
-  return "No credit change";
+  return "ללא שינוי בקרדיטים";
 }
 
 function startOfLocalDay(d: Date): number {
@@ -75,11 +75,11 @@ export function historyDayGroup(
 export function historyDayGroupLabel(group: HistoryDayGroup): string {
   switch (group) {
     case "today":
-      return "Today";
+      return "היום";
     case "yesterday":
-      return "Yesterday";
+      return "אתמול";
     case "earlier":
-      return "Earlier";
+      return "מוקדם יותר";
   }
 }
 
@@ -107,7 +107,7 @@ export function historySectionHeading(
 
   const key = `${at.getFullYear()}-${pad2(at.getMonth() + 1)}-${pad2(at.getDate())}`;
   const now = new Date(nowMs);
-  const label = new Intl.DateTimeFormat(undefined, {
+  const label = new Intl.DateTimeFormat("he-IL", {
     month: "short",
     day: "numeric",
     year: at.getFullYear() !== now.getFullYear() ? "numeric" : undefined,
@@ -115,7 +115,7 @@ export function historySectionHeading(
   return { key, label };
 }
 
-/** Relative day label + local time, e.g. "Today · 14:32". */
+/** Relative day label + local time, e.g. "היום · 14:32". */
 export function formatHistoryWhen(
   atIso: string,
   nowMs: number = Date.now(),
@@ -125,19 +125,19 @@ export function formatHistoryWhen(
     return "";
   }
   const group = historyDayGroup(atIso, nowMs);
-  const time = new Intl.DateTimeFormat(undefined, {
+  const time = new Intl.DateTimeFormat("he-IL", {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   }).format(at);
 
   if (group === "today") {
-    return `Today · ${time}`;
+    return `היום · ${time}`;
   }
   if (group === "yesterday") {
-    return `Yesterday · ${time}`;
+    return `אתמול · ${time}`;
   }
-  const date = new Intl.DateTimeFormat(undefined, {
+  const date = new Intl.DateTimeFormat("he-IL", {
     month: "short",
     day: "numeric",
   }).format(at);

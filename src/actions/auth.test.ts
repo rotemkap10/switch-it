@@ -238,7 +238,7 @@ describe("auth actions — email verification", () => {
       }),
     );
 
-    expect(state.fieldErrors?.password?.[0]).toMatch(/security requirements/i);
+    expect(state.fieldErrors?.password?.[0]).toMatch(/דרישות האבטחה/);
     expect(state.checkEmail).toBeUndefined();
     expect(redirectMock).not.toHaveBeenCalled();
   });
@@ -435,7 +435,7 @@ describe("auth actions — forgot password", () => {
   it("validates forgot-password email", async () => {
     const state = await requestPasswordReset({}, form({ email: "nope" }));
     expect(resetPasswordForEmailMock).not.toHaveBeenCalled();
-    expect(state.fieldErrors?.email?.[0]).toBe("Enter a valid email address.");
+    expect(state.fieldErrors?.email?.[0]).toBe("הזינו כתובת אימייל תקינה.");
   });
 
   it("maps reset rate limits to a friendly message", async () => {
@@ -477,32 +477,32 @@ describe("auth actions — forgot password", () => {
       {},
       form({ password: "Ab1!", confirm_password: "Ab1!" }),
     );
-    expect(under8.fieldErrors?.password?.[0]).toMatch(/8\+/i);
+    expect(under8.fieldErrors?.password?.[0]).toMatch(/8 תווים/);
     expect(updateUserMock).not.toHaveBeenCalled();
 
     const noUpper = await updatePasswordFromRecovery(
       {},
       form({ password: "password1!", confirm_password: "password1!" }),
     );
-    expect(noUpper.fieldErrors?.password?.[0]).toMatch(/uppercase/i);
+    expect(noUpper.fieldErrors?.password?.[0]).toMatch(/אות גדולה/);
 
     const noLower = await updatePasswordFromRecovery(
       {},
       form({ password: "PASSWORD1!", confirm_password: "PASSWORD1!" }),
     );
-    expect(noLower.fieldErrors?.password?.[0]).toMatch(/lowercase/i);
+    expect(noLower.fieldErrors?.password?.[0]).toMatch(/אות קטנה/);
 
     const noDigit = await updatePasswordFromRecovery(
       {},
       form({ password: "Password!", confirm_password: "Password!" }),
     );
-    expect(noDigit.fieldErrors?.password?.[0]).toMatch(/number/i);
+    expect(noDigit.fieldErrors?.password?.[0]).toMatch(/ספרה/);
 
     const noSpecial = await updatePasswordFromRecovery(
       {},
       form({ password: "Password1", confirm_password: "Password1" }),
     );
-    expect(noSpecial.fieldErrors?.password?.[0]).toMatch(/special/i);
+    expect(noSpecial.fieldErrors?.password?.[0]).toMatch(/תו מיוחד/);
 
     const mismatch = await updatePasswordFromRecovery(
       {},

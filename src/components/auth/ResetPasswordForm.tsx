@@ -48,7 +48,7 @@ export function ResetPasswordForm({
         data-testid="reset-password-invalid"
         role="alert"
       >
-        <h2 className="auth-check-email-title">Reset link unavailable</h2>
+        <h2 className="auth-check-email-title">קישור האיפוס לא זמין</h2>
         <p className="text-sm leading-6 text-muted">
           {PASSWORD_RESET_LINK_INVALID_MESSAGE}
         </p>
@@ -57,7 +57,7 @@ export function ResetPasswordForm({
           className="text-sm font-medium text-accent-hover underline-offset-2 hover:underline"
           data-testid="reset-password-request-new"
         >
-          Request a new reset link
+          בקשת קישור חדש
         </Link>
       </div>
     );
@@ -70,7 +70,7 @@ export function ResetPasswordForm({
         data-testid="reset-password-success"
         role="status"
       >
-        <h2 className="auth-check-email-title">Password updated</h2>
+        <h2 className="auth-check-email-title">הסיסמה עודכנה</h2>
         <p className="text-sm leading-6 text-muted">
           {PASSWORD_UPDATED_MESSAGE}
         </p>
@@ -79,7 +79,7 @@ export function ResetPasswordForm({
           className="text-sm font-medium text-accent-hover underline-offset-2 hover:underline"
           data-testid="reset-password-sign-in"
         >
-          Sign in
+          התחברות
         </Link>
       </div>
     );
@@ -95,7 +95,7 @@ export function ResetPasswordForm({
         data-testid="reset-password-invalid"
         role="alert"
       >
-        <h2 className="auth-check-email-title">Reset link unavailable</h2>
+        <h2 className="auth-check-email-title">קישור האיפוס לא זמין</h2>
         <p className="text-sm leading-6 text-muted">
           {PASSWORD_RESET_LINK_INVALID_MESSAGE}
         </p>
@@ -104,7 +104,7 @@ export function ResetPasswordForm({
           className="text-sm font-medium text-accent-hover underline-offset-2 hover:underline"
           data-testid="reset-password-request-new"
         >
-          Request a new reset link
+          בקשת קישור חדש
         </Link>
       </div>
     );
@@ -120,7 +120,7 @@ export function ResetPasswordForm({
         <Input
           id="password"
           name="password"
-          label="New password"
+          label="סיסמה חדשה"
           type="password"
           autoComplete="new-password"
           autoCapitalize="none"
@@ -138,7 +138,7 @@ export function ResetPasswordForm({
       <Input
         id="confirm_password"
         name="confirm_password"
-        label="Confirm new password"
+        label="אישור הסיסמה החדשה"
         type="password"
         autoComplete="new-password"
         autoCapitalize="none"
@@ -162,7 +162,7 @@ export function ResetPasswordForm({
         aria-busy={pending}
         className="mobile-form-primary"
       >
-        {pending ? "Updating…" : "Update password"}
+        {pending ? "מעדכנים…" : "עדכון הסיסמה"}
       </Button>
     </form>
   );

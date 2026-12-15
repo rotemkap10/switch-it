@@ -195,6 +195,6 @@ describe("handoff vehicle label mapping", () => {
     });
 
     expect(VEHICLE_COLOR_LABELS[vehicle.color!]).toBe("כחול");
-    expect(VEHICLE_TYPE_LABELS[vehicle.type!]).toBe("Sedan");
+    expect(VEHICLE_TYPE_LABELS[vehicle.type!]).toBe("סדאן");
   });
 });

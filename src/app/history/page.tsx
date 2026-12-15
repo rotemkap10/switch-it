@@ -12,8 +12,8 @@ export default async function HistoryPage() {
   const result = await loadHistoryItems(access.supabase);
 
   return (
-    <AuthenticatedShell untranslated
-      title="History"
+    <AuthenticatedShell
+      title="היסטוריה"
       access={access}
       headerAlign="center"
     >
@@ -25,8 +25,8 @@ export default async function HistoryPage() {
             nextCursor={result.nextCursor}
           />
         ) : (
-          <Alert tone="error" title="Couldn’t load history">
-            Something went wrong while loading your handoffs. Please try again.
+          <Alert tone="error" title="לא הצלחנו לטעון את ההיסטוריה">
+            משהו השתבש בטעינת המסירות שלכם. נסו שוב.
           </Alert>
         )}
       </div>

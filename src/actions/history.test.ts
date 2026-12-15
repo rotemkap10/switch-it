@@ -86,6 +86,6 @@ describe("loadMoreHistory", () => {
     if (result.ok) {
       return;
     }
-    expect(result.error).toMatch(/try again/i);
+    expect(result.error).toMatch(/נסו שוב/);
   });
 });

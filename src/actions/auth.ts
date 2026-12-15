@@ -80,7 +80,7 @@ export async function register(
   const origin = await readRequestOrigin();
 
   if (!origin) {
-    return { error: "Unable to create account. Try again." };
+    return { error: "לא הצלחנו ליצור חשבון. נסו שוב." };
   }
 
   const supabase = await createClient();
@@ -108,7 +108,7 @@ export async function register(
         error: ACCOUNT_ALREADY_EXISTS_MESSAGE,
       };
     }
-    return { error: "Unable to create account. Try again." };
+    return { error: "לא הצלחנו ליצור חשבון. נסו שוב." };
   }
 
   // Confirm Email enabled: no session until the link is opened.
@@ -156,7 +156,7 @@ export async function login(
       // Rare on login; never show raw AuthWeakPasswordError text.
       return { error: mapWeakPasswordError(error) };
     }
-    return { error: "Invalid email or password." };
+    return { error: "האימייל או הסיסמה שגויים." };
   }
 
   const status = await getAuthenticatedVehicleStatus(supabase, signInData.user.id);
@@ -187,7 +187,7 @@ export async function resendSignupVerification(
   if (!email || !email.includes("@")) {
     return {
       ...base,
-      resendError: "Enter a valid email to resend the verification link.",
+      resendError: "הזינו אימייל תקין כדי לשלוח שוב את קישור האימות.",
     };
   }
 

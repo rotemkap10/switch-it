@@ -4,7 +4,7 @@ export function formatDateTime(value: string): string {
     return value;
   }
 
-  return date.toLocaleString(undefined, {
+  return date.toLocaleString("he-IL", {
     dateStyle: "medium",
     timeStyle: "short",
   });
@@ -21,13 +21,13 @@ export function formatRelativeTime(value: string, now = Date.now()): string {
   const absMinutes = Math.round(Math.abs(diffMs) / 60_000);
 
   if (absMinutes < 1) {
-    return diffMs >= 0 ? "in under a minute" : "just now";
+    return diffMs >= 0 ? "בעוד פחות מדקה" : "עכשיו";
   }
 
   if (absMinutes < 60) {
-    return diffMs >= 0 ? `in ${absMinutes} min` : `${absMinutes} min ago`;
+    return diffMs >= 0 ? `בעוד ${absMinutes} דק׳` : `לפני ${absMinutes} דק׳`;
   }
 
   const absHours = Math.round(absMinutes / 60);
-  return diffMs >= 0 ? `in ${absHours} hr` : `${absHours} hr ago`;
+  return diffMs >= 0 ? `בעוד ${absHours} שע׳` : `לפני ${absHours} שע׳`;
 }

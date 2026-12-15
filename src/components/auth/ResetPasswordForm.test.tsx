@@ -59,9 +59,9 @@ describe("ResetPasswordForm", () => {
     const user = userEvent.setup();
     render(<ResetPasswordForm hasRecoverySession />);
 
-    await user.type(screen.getByLabelText("New password"), "x");
-    await user.type(screen.getByLabelText("Confirm new password"), "x");
-    await user.click(screen.getByRole("button", { name: "Update password" }));
+    await user.type(screen.getByLabelText("סיסמה חדשה"), "x");
+    await user.type(screen.getByLabelText("אישור הסיסמה החדשה"), "x");
+    await user.click(screen.getByRole("button", { name: "עדכון הסיסמה" }));
 
     expect(await screen.findByText(message)).toBeInTheDocument();
   });
@@ -73,9 +73,9 @@ describe("ResetPasswordForm", () => {
     const user = userEvent.setup();
     render(<ResetPasswordForm hasRecoverySession />);
 
-    await user.type(screen.getByLabelText("New password"), "Password1!");
-    await user.type(screen.getByLabelText("Confirm new password"), "Password2!");
-    await user.click(screen.getByRole("button", { name: "Update password" }));
+    await user.type(screen.getByLabelText("סיסמה חדשה"), "Password1!");
+    await user.type(screen.getByLabelText("אישור הסיסמה החדשה"), "Password2!");
+    await user.click(screen.getByRole("button", { name: "עדכון הסיסמה" }));
 
     expect(await screen.findByText(PASSWORD_MISMATCH_MESSAGE)).toBeInTheDocument();
   });
@@ -85,15 +85,15 @@ describe("ResetPasswordForm", () => {
     const user = userEvent.setup();
     render(<ResetPasswordForm hasRecoverySession />);
 
-    await user.type(screen.getByLabelText("New password"), "Password1!");
+    await user.type(screen.getByLabelText("סיסמה חדשה"), "Password1!");
     await user.type(
-      screen.getByLabelText("Confirm new password"),
+      screen.getByLabelText("אישור הסיסמה החדשה"),
       "Password1!",
     );
-    await user.click(screen.getByRole("button", { name: "Update password" }));
+    await user.click(screen.getByRole("button", { name: "עדכון הסיסמה" }));
 
     expect(await screen.findByTestId("reset-password-success")).toBeInTheDocument();
-    expect(screen.getByText("Password updated")).toBeInTheDocument();
+    expect(screen.getByText("הסיסמה עודכנה")).toBeInTheDocument();
     expect(screen.getByText(PASSWORD_UPDATED_MESSAGE)).toBeInTheDocument();
     expect(screen.getByTestId("reset-password-sign-in")).toHaveAttribute(
       "href",

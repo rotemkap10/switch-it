@@ -23,11 +23,10 @@ export default async function VehicleOnboardingPage() {
       <InitialShellReadyMarker />
       <AuthBrand />
       <div className="auth-page-header">
-        <p className="auth-step-label">Step 2 of 2</p>
-        <h1 className="auth-page-title">Tell drivers what to look for</h1>
+        <p className="auth-step-label">שלב 2 מתוך 2</p>
+        <h1 className="auth-page-title">ספרו לנהגים מה לחפש</h1>
         <p className="auth-page-helper">
-          Your vehicle details help the other driver recognize you during a
-          handoff.
+          פרטי הרכב עוזרים לנהג השני לזהות אתכם בזמן המסירה.
         </p>
       </div>
       <div className="mobile-form-surface">

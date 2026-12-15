@@ -35,40 +35,40 @@ describe("RegisterForm mobile layout", () => {
     render(<RegisterForm />);
 
     expect(screen.getByTestId("register-form")).toHaveClass("mobile-form-fields");
-    expect(screen.getByLabelText("Display name")).toHaveAttribute(
+    expect(screen.getByLabelText("שם תצוגה")).toHaveAttribute(
       "autocomplete",
       "name",
     );
-    expect(screen.getByLabelText("Email")).toHaveAttribute(
+    expect(screen.getByLabelText("אימייל")).toHaveAttribute(
       "autocomplete",
       "email",
     );
-    expect(screen.getByLabelText("Password")).toHaveAttribute(
+    expect(screen.getByLabelText("סיסמה")).toHaveAttribute(
       "autocomplete",
       "new-password",
     );
-    expect(screen.getByLabelText("Display name")).toHaveClass("app-form-control");
-    expect(screen.getByLabelText("Email")).toHaveClass("app-form-control");
-    expect(screen.getByLabelText("Password")).toHaveClass("app-form-control");
+    expect(screen.getByLabelText("שם תצוגה")).toHaveClass("app-form-control");
+    expect(screen.getByLabelText("אימייל")).toHaveClass("app-form-control");
+    expect(screen.getByLabelText("סיסמה")).toHaveClass("app-form-control");
     expect(screen.getByTestId("password-requirements")).toHaveTextContent(
       PASSWORD_POLICY_SUMMARY,
     );
     expect(screen.queryByLabelText("Vehicle type")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("License plate")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("מספר רכב")).not.toBeInTheDocument();
   });
 
   it("updates the compact password checklist as the user types", async () => {
     const user = userEvent.setup();
     render(<RegisterForm />);
 
-    await user.type(screen.getByLabelText("Password"), "Password1!");
+    await user.type(screen.getByLabelText("סיסמה"), "Password1!");
 
     const requirements = screen.getByTestId("password-requirements");
-    expect(requirements).toHaveTextContent("8+ characters");
-    expect(requirements).toHaveTextContent("Uppercase letter");
-    expect(requirements).toHaveTextContent("Lowercase letter");
-    expect(requirements).toHaveTextContent("Number");
-    expect(requirements).toHaveTextContent("Special character");
+    expect(requirements).toHaveTextContent("לפחות 8 תווים");
+    expect(requirements).toHaveTextContent("אות גדולה באנגלית");
+    expect(requirements).toHaveTextContent("אות קטנה באנגלית");
+    expect(requirements).toHaveTextContent("ספרה");
+    expect(requirements).toHaveTextContent("תו מיוחד");
     expect(
       requirements.querySelectorAll('[data-met="true"]'),
     ).toHaveLength(5);
@@ -82,15 +82,15 @@ describe("RegisterForm mobile layout", () => {
     const user = userEvent.setup();
     render(<RegisterForm />);
 
-    await user.type(screen.getByLabelText("Display name"), "Alex");
-    await user.type(screen.getByLabelText("Email"), "alex@example.com");
-    await user.type(screen.getByLabelText("Password"), "Password1!");
-    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.type(screen.getByLabelText("שם תצוגה"), "Alex");
+    await user.type(screen.getByLabelText("אימייל"), "alex@example.com");
+    await user.type(screen.getByLabelText("סיסמה"), "Password1!");
+    await user.click(screen.getByRole("button", { name: "המשך" }));
 
     expect(await screen.findByTestId("register-check-email")).toBeInTheDocument();
-    expect(screen.getByText("Check your email")).toBeInTheDocument();
+    expect(screen.getByText("בדקו את האימייל")).toBeInTheDocument();
     expect(screen.getByTestId("register-check-email")).toHaveTextContent(
-      "Check your inbox for a verification link to",
+      "שלחנו קישור אימות אל",
     );
     expect(screen.getByTestId("register-check-email-address")).toHaveTextContent(
       "alex@example.com",
@@ -98,26 +98,26 @@ describe("RegisterForm mobile layout", () => {
     expect(screen.queryByTestId("register-form")).not.toBeInTheDocument();
     expect(
       screen.getByTestId("register-already-registered-hint"),
-    ).toHaveTextContent("Already registered with this email?");
+    ).toHaveTextContent("כבר נרשמתם עם האימייל הזה?");
     const hintLink = screen
       .getByTestId("register-already-registered-hint")
       .querySelector("a");
     expect(hintLink).toHaveAttribute("href", "/login");
-    expect(hintLink).toHaveTextContent("Sign in");
+    expect(hintLink).toHaveTextContent("התחברו");
     expect(
-      screen.getByRole("button", { name: "Resend email" }),
+      screen.getByRole("button", { name: "שליחה חוזרת" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Return to Sign in" }),
+      screen.getByRole("link", { name: "חזרה להתחברות" }),
     ).toHaveAttribute("href", "/login");
 
-    await user.click(screen.getByRole("button", { name: "Resend email" }));
+    await user.click(screen.getByRole("button", { name: "שליחה חוזרת" }));
     expect(resendMock).toHaveBeenCalled();
     expect(
       await screen.findByTestId("resend-verification-success"),
     ).toHaveTextContent(EMAIL_VERIFICATION_RESEND_NEUTRAL_MESSAGE);
     expect(screen.getByTestId("resend-sign-in-hint")).toHaveTextContent(
-      "Already have an account?",
+      "כבר יש לכם חשבון?",
     );
     expect(
       screen.getByTestId("resend-sign-in-hint").querySelector("a"),
@@ -133,10 +133,10 @@ describe("RegisterForm mobile layout", () => {
     const user = userEvent.setup();
     render(<RegisterForm />);
 
-    await user.type(screen.getByLabelText("Display name"), "Alex");
-    await user.type(screen.getByLabelText("Email"), "existing@example.com");
-    await user.type(screen.getByLabelText("Password"), "Password1!");
-    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.type(screen.getByLabelText("שם תצוגה"), "Alex");
+    await user.type(screen.getByLabelText("אימייל"), "existing@example.com");
+    await user.type(screen.getByLabelText("סיסמה"), "Password1!");
+    await user.click(screen.getByRole("button", { name: "המשך" }));
 
     expect(
       await screen.findByTestId("register-account-exists"),

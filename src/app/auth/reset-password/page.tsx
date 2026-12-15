@@ -17,9 +17,9 @@ export default async function ResetPasswordPage() {
       <InitialShellReadyMarker />
       <AuthBrand />
       <div className="auth-page-header">
-        <h1 className="auth-page-title">Set new password</h1>
+        <h1 className="auth-page-title">הגדרת סיסמה חדשה</h1>
         <p className="auth-page-helper">
-          Choose a new password for your Switch It account.
+          בחרו סיסמה חדשה לחשבון שלכם ב-Switch It.
         </p>
       </div>
       <div className="mobile-form-surface">

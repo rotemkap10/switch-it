@@ -22,12 +22,12 @@ export default async function ProfilePage() {
 
   if (error || !profile) {
     return (
-      <AuthenticatedShell untranslated
-        title="Profile"
+      <AuthenticatedShell
+        title="פרופיל"
         vehicleAccess="allow-incomplete"
         headerAlign="center"
       >
-        <Alert tone="error">Your profile could not be loaded.</Alert>
+        <Alert tone="error">לא הצלחנו לטעון את הפרופיל.</Alert>
       </AuthenticatedShell>
     );
   }
@@ -43,8 +43,8 @@ export default async function ProfilePage() {
   };
 
   return (
-    <AuthenticatedShell untranslated
-      title="Profile"
+    <AuthenticatedShell
+      title="פרופיל"
       vehicleAccess="allow-incomplete"
       headerAlign="center"
     >
@@ -59,7 +59,7 @@ export default async function ProfilePage() {
             id="profile-display-name-title"
             className="mobile-form-section-title"
           >
-            Display name
+            שם תצוגה
           </h2>
           <ProfileForm initialDisplayName={profile.display_name} />
         </section>
@@ -72,7 +72,7 @@ export default async function ProfilePage() {
             id="profile-notifications-title"
             className="mobile-form-section-title"
           >
-            Notifications
+            התראות
           </h2>
           <NotificationsStatus />
         </section>
@@ -82,10 +82,10 @@ export default async function ProfilePage() {
           aria-labelledby="profile-feedback-title"
         >
           <h2 id="profile-feedback-title" className="mobile-form-section-title">
-            Sounds & haptics
+            צלילים ורטט
           </h2>
           <p className="mobile-form-section-helper">
-            Optional cues for important parking handoff events on this device.
+            צלילים ורטט לאירועים חשובים במסירה, רק במכשיר הזה.
           </p>
           <SensoryPreferences />
         </section>
@@ -95,10 +95,10 @@ export default async function ProfilePage() {
           aria-labelledby="profile-vehicle-title"
         >
           <h2 id="profile-vehicle-title" className="mobile-form-section-title">
-            Your vehicle
+            הרכב שלכם
           </h2>
           <p className="mobile-form-section-helper">
-            Used to recognize drivers during a handoff.
+            עוזר לזהות אתכם בזמן המסירה.
           </p>
           <VehicleForm
             initialVehicle={vehicle}

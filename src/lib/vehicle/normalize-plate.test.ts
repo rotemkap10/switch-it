@@ -45,7 +45,7 @@ describe("normalizeLicensePlate", () => {
     const result = normalizeLicensePlate("12-AB-345");
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.error).toMatch(/digits/i);
+      expect(result.error).toMatch(/ספרות/);
     }
   });
 

@@ -35,7 +35,7 @@ export async function completeVehicleOnboarding(
 
   return runHandoffAction(
     "complete_vehicle_onboarding",
-    "Could not save your vehicle details.",
+    "לא הצלחנו לשמור את פרטי הרכב.",
     {},
     async () => {
       const { supabase, user } = await requireAuthenticatedVehicleAccess({
@@ -56,7 +56,7 @@ export async function completeVehicleOnboarding(
         .eq("id", user.id);
 
       if (error) {
-        const mapped = mapAppError(error, "Could not save your vehicle details.");
+        const mapped = mapAppError(error, "לא הצלחנו לשמור את פרטי הרכב.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 

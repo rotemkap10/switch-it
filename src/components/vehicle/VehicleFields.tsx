@@ -84,7 +84,7 @@ export function VehicleFields({
 
   const colorOptions = useMemo(
     () => [
-      { value: "", label: "Select color", disabled: true },
+      { value: "", label: "בחירת צבע", disabled: true },
       ...VEHICLE_COLORS.map((color) => ({
         value: color,
         label: VEHICLE_COLOR_LABELS[color],
@@ -95,7 +95,7 @@ export function VehicleFields({
 
   const yearOptions = useMemo(
     () => [
-      { value: "", label: "Select year", disabled: true },
+      { value: "", label: "בחירת שנה", disabled: true },
       ...vehicleYearSelectOptions(),
     ],
     [],
@@ -123,7 +123,7 @@ export function VehicleFields({
             label={
               previewColor
                 ? VEHICLE_COLOR_LABELS[previewColor]
-                : "Vehicle preview"
+                : "תצוגה מקדימה של הרכב"
             }
           />
         </div>
@@ -168,7 +168,7 @@ export function VehicleFields({
       <Select
         id="vehicle_year"
         name="vehicle_year"
-        label="Vehicle year"
+        label="שנת הרכב"
         options={yearOptions}
         value={vehicleYear}
         onChange={(event) => setVehicleYear(event.target.value)}
@@ -179,7 +179,7 @@ export function VehicleFields({
       <Select
         id="vehicle_color"
         name="vehicle_color"
-        label="Color"
+        label="צבע"
         options={colorOptions}
         value={vehicleColor}
         onChange={(event) => setVehicleColor(event.target.value)}
@@ -190,15 +190,16 @@ export function VehicleFields({
       <Input
         id="license_plate"
         name="license_plate"
-        label="License plate"
+        label="מספר רכב"
+        dir="ltr"
         type="text"
         inputMode="numeric"
         autoComplete="off"
         defaultValue={plateDefault}
         key={`plate-${initialVehicle.license_plate ?? "empty"}`}
         disabled={disabled}
-        placeholder="e.g. 12-345-67"
-        hint="Digits only; separators are fine."
+        placeholder="12-345-67"
+        hint="רק ספרות. אפשר גם עם מקפים."
         error={state?.fieldErrors?.license_plate?.[0]}
       />
     </>

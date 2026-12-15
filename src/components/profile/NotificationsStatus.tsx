@@ -11,22 +11,22 @@ import { checkNativePushPermission } from "@/lib/push/native-plugin";
 
 function disabledPushLabel(platform: "ios" | "android" | null): string {
   if (platform === "android") {
-    return "Android push disabled until FCM is configured";
+    return "עדיין לא זמין באנדרואיד";
   }
   if (platform === "ios") {
-    return "Not available on this iOS build";
+    return "לא זמין בגרסת ה-iOS הזו";
   }
-  return "Not available on this build";
+  return "לא זמין בגרסה הזו";
 }
 
 function disabledPushHelper(platform: "ios" | "android" | null): string {
   if (platform === "android") {
-    return "Handoff alerts stay off until Firebase Cloud Messaging is configured for this Android build.";
+    return "התראות המסירה כבויות עד שיוגדר Firebase Cloud Messaging בגרסת האנדרואיד הזו.";
   }
   if (platform === "ios") {
-    return "Handoff alerts are not included in this iOS development build.";
+    return "התראות המסירה לא כלולות בגרסת הפיתוח הזו של iOS.";
   }
-  return "Handoff alerts are not available on this build.";
+  return "התראות המסירה לא זמינות בגרסה הזו.";
 }
 
 export function NotificationsStatus() {
@@ -35,12 +35,12 @@ export function NotificationsStatus() {
   const platform = nativePushPlatform();
   const [label, setLabel] = useState(() => {
     if (!native) {
-      return "Native app only";
+      return "רק באפליקציה";
     }
     if (!enabled) {
       return disabledPushLabel(platform);
     }
-    return "Checking…";
+    return "בודקים…";
   });
 
   useEffect(() => {
@@ -49,25 +49,25 @@ export function NotificationsStatus() {
     }
     void checkNativePushPermission().then((status) => {
       if (status === "granted") {
-        setLabel("Enabled");
+        setLabel("פעילות");
         return;
       }
       if (status === "denied") {
-        setLabel("Disabled — enable in system Settings");
+        setLabel("כבויות. אפשר להפעיל אותן בהגדרות המכשיר");
         return;
       }
-      setLabel("Not enabled yet");
+      setLabel("עדיין לא הופעלו");
     });
   }, [enabled, native]);
 
   const helper =
     native && !enabled
       ? disabledPushHelper(platform)
-      : "Handoff alerts use this device's system notification permission. Switch It cannot re-open the system prompt after a permanent denial.";
+      : "התראות המסירה משתמשות בהרשאת ההתראות של המכשיר. אם סירבתם להרשאה, Switch It לא יכולה לבקש אותה שוב, ואפשר להפעיל אותה בהגדרות המכשיר.";
 
   return (
     <div data-testid="profile-notifications-status">
-      <p className="text-sm font-medium text-foreground">Notifications</p>
+      <p className="text-sm font-medium text-foreground">התראות</p>
       <p className="mt-1 text-sm text-muted">{label}</p>
       <p className="mt-1 text-xs text-muted">{helper}</p>
     </div>

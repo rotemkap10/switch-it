@@ -37,7 +37,7 @@ describe("auth and onboarding branding", () => {
       "src",
       "/branding/switch-it-logo.png",
     );
-    expect(screen.getByRole("heading", { name: "Welcome back" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "שמחים לראות אתכם שוב" })).toBeInTheDocument();
   });
 
   it("shows AuthBrand on register", () => {
@@ -47,7 +47,7 @@ describe("auth and onboarding branding", () => {
       "/branding/switch-it-logo.png",
     );
     expect(
-      screen.getByRole("heading", { name: "Create your account" }),
+      screen.getByRole("heading", { name: "יצירת חשבון" }),
     ).toBeInTheDocument();
   });
 
@@ -58,7 +58,7 @@ describe("auth and onboarding branding", () => {
       "/branding/switch-it-logo.png",
     );
     expect(
-      screen.getByRole("heading", { name: "Tell drivers what to look for" }),
+      screen.getByRole("heading", { name: "ספרו לנהגים מה לחפש" }),
     ).toBeInTheDocument();
   });
 

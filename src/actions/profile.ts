@@ -48,7 +48,7 @@ export async function updateDisplayName(
 
   return runHandoffAction(
     "update_display_name",
-    "Could not update display name.",
+    "לא הצלחנו לעדכן את שם התצוגה.",
     {},
     async () => {
       const { display_name } = parsed.data;
@@ -62,7 +62,7 @@ export async function updateDisplayName(
         .single();
 
       if (error || !data) {
-        const mapped = mapAppError(error, "Could not update display name.");
+        const mapped = mapAppError(error, "לא הצלחנו לעדכן את שם התצוגה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 
@@ -95,7 +95,7 @@ export async function updateVehicle(
 
   return runHandoffAction(
     "update_vehicle",
-    "Could not update vehicle details.",
+    "לא הצלחנו לעדכן את פרטי הרכב.",
     {},
     async () => {
       const { supabase, user } = await requireUser();
@@ -119,7 +119,7 @@ export async function updateVehicle(
         .single();
 
       if (error || !data) {
-        const mapped = mapAppError(error, "Could not update vehicle details.");
+        const mapped = mapAppError(error, "לא הצלחנו לעדכן את פרטי הרכב.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 

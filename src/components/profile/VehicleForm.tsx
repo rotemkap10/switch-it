@@ -76,7 +76,7 @@ export function VehicleForm({
           className="rounded-[var(--radius-card)] border border-dashed border-border bg-accent-soft/50 px-3.5 py-2.5 text-sm text-muted"
           data-testid="vehicle-setup-required"
         >
-          Vehicle setup required before you can publish or claim new spots.
+          צריך להוסיף רכב לפני שאפשר לפרסם או לתפוס חניות.
         </div>
       ) : null}
 
@@ -96,7 +96,7 @@ export function VehicleForm({
             aria-expanded={false}
             aria-controls="vehicle-edit-panel"
           >
-            Edit vehicle details
+            עריכת פרטי הרכב
           </Button>
         </div>
       ) : (
@@ -105,7 +105,7 @@ export function VehicleForm({
           className="motion-reveal-panel is-open"
           data-testid="vehicle-edit-panel"
           role="region"
-          aria-label="Edit vehicle details"
+          aria-label="עריכת פרטי הרכב"
         >
           <div className="motion-reveal-panel-inner">
             <form action={dispatch} className="mobile-form-fields" key={formKey}>
@@ -135,7 +135,7 @@ export function VehicleForm({
                     aria-expanded={true}
                     aria-controls="vehicle-edit-panel"
                   >
-                    Cancel
+                    ביטול
                   </Button>
                 ) : (
                   <span />
@@ -148,10 +148,10 @@ export function VehicleForm({
                   className="mobile-form-primary sm:!w-auto"
                 >
                   {pending
-                    ? "Saving…"
+                    ? "שומרים…"
                     : requiresSetup
-                      ? "Save and continue"
-                      : "Save changes"}
+                      ? "שמירה והמשך"
+                      : "שמירת השינויים"}
                 </Button>
               </div>
             </form>

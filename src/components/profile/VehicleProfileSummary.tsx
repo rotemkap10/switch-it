@@ -36,7 +36,7 @@ export function VehicleProfileSummary({
         className={["text-sm text-muted", className].join(" ")}
         data-testid="vehicle-summary-empty"
       >
-        No vehicle details yet
+        עדיין לא הוספתם פרטי רכב
       </p>
     );
   }

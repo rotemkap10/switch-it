@@ -73,7 +73,7 @@ export function Combobox({
   placeholder,
   error,
   hint,
-  emptyText = "No matches",
+  emptyText = "אין תוצאות",
 }: ComboboxProps) {
   const listId = useId();
   const containerRef = useRef<HTMLDivElement>(null);

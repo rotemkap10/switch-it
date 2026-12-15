@@ -10,11 +10,11 @@ type CreditsSummaryCardProps = {
 };
 
 function creditNoun(n: number): string {
-  return n === 1 ? "credit" : "credits";
+  return n === 1 ? "קרדיט" : "קרדיטים";
 }
 
 function handoffNoun(n: number): string {
-  return n === 1 ? "parking handoff" : "parking handoffs";
+  return n === 1 ? "מסירה" : "מסירות";
 }
 
 export function CreditsSummaryCard({ credits }: CreditsSummaryCardProps) {
@@ -42,7 +42,7 @@ export function CreditsSummaryCard({ credits }: CreditsSummaryCardProps) {
       data-testid="credits-summary-card"
     >
       <p className="text-xs font-medium uppercase tracking-wide text-muted">
-        Credits
+        קרדיטים
       </p>
 
       <div className="mt-auto flex items-end gap-2.5">
@@ -67,7 +67,7 @@ export function CreditsSummaryCard({ credits }: CreditsSummaryCardProps) {
             {balanceLabel}
           </p>
           <p className="mt-0.5 text-xs leading-4 text-muted">
-            Enough for {safeCredits} {handoffNoun(safeCredits)}
+            מספיק ל-{safeCredits} {handoffNoun(safeCredits)}
           </p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export function CreditsSummaryCard({ credits }: CreditsSummaryCardProps) {
           aria-controls="credits-how-it-works"
           onClick={() => setHelpOpen((open) => !open)}
         >
-          How credits work
+          איך קרדיטים עובדים
           <span
             className={["motion-chevron inline-block", helpOpen ? "is-open" : ""].join(
               " ",
@@ -97,10 +97,7 @@ export function CreditsSummaryCard({ credits }: CreditsSummaryCardProps) {
         >
           <div className="motion-reveal-panel-inner">
             <p className="pt-2 text-xs leading-5 text-muted">
-              You start with credits for this course MVP. Use one credit when you
-              receive a spot. Earn one when another driver receives yours. Credits
-              are virtual points—not money—and transfer only when a handoff is
-              completed.
+              במסגרת הקורס מתחילים עם כמה קרדיטים. כל חניה שמקבלים עולה קרדיט אחד, וכל חניה שמוסרים לנהג אחר מוסיפה קרדיט אחד. הקרדיטים הם נקודות וירטואליות ולא כסף, והם עוברים רק כשמסירה מושלמת.
             </p>
           </div>
         </div>

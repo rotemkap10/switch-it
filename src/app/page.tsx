@@ -71,8 +71,6 @@ export default function HomePage() {
 
   return (
     <main
-      lang="en"
-      dir="ltr"
       className="landing-page"
       data-testid="landing-page"
     >
@@ -89,11 +87,11 @@ export default function HomePage() {
 
       <div className="landing-page__actions">
         <Link href="/login" className="w-full">
-          <Button className="w-full min-h-12">Sign in</Button>
+          <Button className="w-full min-h-12">התחברות</Button>
         </Link>
         <Link href="/register" className="w-full">
           <Button variant="secondary" className="w-full min-h-12">
-            Create account
+            יצירת חשבון
           </Button>
         </Link>
       </div>

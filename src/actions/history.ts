@@ -38,7 +38,7 @@ export async function loadMoreHistory(input: {
     if (!result.ok) {
       return {
         ok: false,
-        error: "Couldn’t load more handoffs. Please try again.",
+        error: "לא הצלחנו לטעון עוד מסירות. נסו שוב.",
       };
     }
 

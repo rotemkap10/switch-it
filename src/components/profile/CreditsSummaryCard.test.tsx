@@ -22,8 +22,8 @@ describe("CreditsSummaryCard", () => {
   it("shows the balance and handoff capacity copy", () => {
     render(<CreditsSummaryCard credits={4} />);
 
-    expect(screen.getByTestId("credits-balance")).toHaveTextContent("4 credits");
-    expect(screen.getByText("Enough for 4 parking handoffs")).toBeInTheDocument();
+    expect(screen.getByTestId("credits-balance")).toHaveTextContent("4 קרדיטים");
+    expect(screen.getByText("מספיק ל-4 מסירות")).toBeInTheDocument();
     expect(screen.getByTestId("credits-coin-visual")).toBeInTheDocument();
   });
 
@@ -31,13 +31,13 @@ describe("CreditsSummaryCard", () => {
     const user = userEvent.setup();
     render(<CreditsSummaryCard credits={1} />);
 
-    const toggle = screen.getByRole("button", { name: /How credits work/i });
+    const toggle = screen.getByRole("button", { name: /איך קרדיטים עובדים/i });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
 
     await user.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(
-      screen.getByText(/Use one credit when you receive a spot/i),
+      screen.getByText(/כל חניה שמקבלים עולה קרדיט אחד/),
     ).toBeInTheDocument();
 
     await user.click(toggle);

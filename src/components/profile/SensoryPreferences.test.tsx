@@ -15,11 +15,11 @@ describe("SensoryPreferences", () => {
 
   it("defaults both switches on", () => {
     render(<SensoryPreferences />);
-    expect(screen.getByRole("switch", { name: "Sounds" })).toHaveAttribute(
+    expect(screen.getByRole("switch", { name: "צלילים" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
-    expect(screen.getByRole("switch", { name: "Haptics" })).toHaveAttribute(
+    expect(screen.getByRole("switch", { name: "רטט" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
@@ -28,8 +28,8 @@ describe("SensoryPreferences", () => {
   it("persists sounds off in localStorage", async () => {
     const user = userEvent.setup();
     render(<SensoryPreferences />);
-    await user.click(screen.getByRole("switch", { name: "Sounds" }));
-    expect(screen.getByRole("switch", { name: "Sounds" })).toHaveAttribute(
+    await user.click(screen.getByRole("switch", { name: "צלילים" }));
+    expect(screen.getByRole("switch", { name: "צלילים" })).toHaveAttribute(
       "aria-checked",
       "false",
     );

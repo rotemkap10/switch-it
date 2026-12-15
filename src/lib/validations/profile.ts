@@ -4,8 +4,8 @@ export const updateDisplayNameSchema = z.object({
   display_name: z
     .string()
     .trim()
-    .min(2, "Display name must be at least 2 characters.")
-    .max(50, "Display name must be at most 50 characters."),
+    .min(2, "שם התצוגה צריך לכלול לפחות 2 תווים.")
+    .max(50, "שם התצוגה יכול לכלול עד 50 תווים."),
 });
 
 export type UpdateDisplayNameInput = z.infer<typeof updateDisplayNameSchema>;

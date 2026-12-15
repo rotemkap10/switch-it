@@ -17,14 +17,14 @@ export type PlateNormalizeResult =
 export function normalizeLicensePlate(raw: string): PlateNormalizeResult {
   const trimmed = raw.trim();
   if (trimmed.length === 0) {
-    return { ok: false, error: "License plate is required." };
+    return { ok: false, error: "צריך להזין מספר רכב." };
   }
 
   const withoutSeparators = trimmed.replace(SEPARATOR_PATTERN, "");
   if (NON_DIGIT_PATTERN.test(withoutSeparators)) {
     return {
       ok: false,
-      error: "License plate may only contain digits and separators.",
+      error: "מספר הרכב יכול לכלול רק ספרות ומפרידים.",
     };
   }
 
@@ -32,7 +32,7 @@ export function normalizeLicensePlate(raw: string): PlateNormalizeResult {
   if (digits.length < PLATE_MIN_DIGITS || digits.length > PLATE_MAX_DIGITS) {
     return {
       ok: false,
-      error: `License plate must be ${PLATE_MIN_DIGITS}–${PLATE_MAX_DIGITS} digits.`,
+      error: `מספר הרכב צריך לכלול ${PLATE_MIN_DIGITS} עד ${PLATE_MAX_DIGITS} ספרות.`,
     };
   }
 

@@ -4,8 +4,8 @@
  * Values may use a newline to separate title and supporting message.
  */
 export const FEEDBACK_SUCCESS_KEYS = {
-  "vehicle-added": "Vehicle added.",
-  "vehicle-updated": "Vehicle updated.",
+  "vehicle-added": "הרכב נוסף.",
+  "vehicle-updated": "פרטי הרכב עודכנו.",
   "spot-published": "החניה פורסמה.",
   "handoff-started": "המסירה התחילה\nיש כמה דקות להשלים אותה.",
   "spot-cancelled": "החניה בוטלה\nהקרדיטים לא השתנו.",
@@ -18,7 +18,7 @@ export const FEEDBACK_SUCCESS_KEYS = {
   "handoff-completed-publisher": "החניה נמסרה\nקיבלתם קרדיט אחד.",
   "handoff-expired":
     "זמן המסירה נגמר\nהקרדיטים לא השתנו.",
-  "profile-updated": "Profile updated.",
+  "profile-updated": "הפרופיל עודכן.",
 } as const;
 
 export type FeedbackSuccessKey = keyof typeof FEEDBACK_SUCCESS_KEYS;

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Card } from "@/components/ui/Card";
 
-const FLOW_STEPS = ["Share", "Claim", "Navigate", "Meet", "Confirm"] as const;
+const FLOW_STEPS = ["שיתוף", "תפיסה", "ניווט", "מפגש", "אישור"] as const;
 
 function HelpSection({
   title,
@@ -28,13 +28,13 @@ function HelpSection({
 export function HelpSafetyContent() {
   return (
     <div className="help-page" data-testid="help-safety-page">
-      <HelpSection title="How Switch It works" testId="help-section-how">
-        <ol className="help-flow" aria-label="Handoff flow">
+      <HelpSection title="איך Switch It עובדת" testId="help-section-how">
+        <ol className="help-flow" aria-label="שלבי המסירה">
           {FLOW_STEPS.map((step, index) => (
             <li key={step} className="help-flow__item">
               {index > 0 ? (
                 <span className="help-flow__arrow" aria-hidden="true">
-                  →
+                  ←
                 </span>
               ) : null}
               <span className="help-flow__step">{step}</span>
@@ -42,81 +42,82 @@ export function HelpSafetyContent() {
           ))}
         </ol>
         <p>
-          A driver leaving a public street spot shares when they expect to
-          leave. Another driver can claim the handoff and use{" "}
-          <strong className="font-medium text-foreground">Navigate to spot</strong>{" "}
-          to get there. Each tap opens Waze, Google Maps, or Apple Maps.
+          מי שעומד לפנות חניה ברחוב משתף מתי הוא מתכנן לצאת. נהג אחר יכול
+          לתפוס את המסירה וללחוץ על{" "}
+          <strong className="font-medium text-foreground">ניווט לחניה</strong>{" "}
+          כדי להגיע. כל לחיצה פותחת את Waze, Google Maps או Apple Maps.
         </p>
       </HelpSection>
 
-      <HelpSection title="Timing" testId="help-section-timing">
+      <HelpSection title="זמנים" testId="help-section-timing">
         <ul className="help-list">
           <li>
-            Publisher chooses <strong className="font-medium text-foreground">Now–10 minutes</strong>
+            מי שמפנה את החניה בוחר זמן יציאה: <strong className="font-medium text-foreground">עכשיו עד 10 דקות</strong>
           </li>
-          <li>The active handoff starts automatically at that departure time</li>
+          <li>המסירה מתחילה אוטומטית בזמן היציאה שנבחר</li>
           <li>
-            <strong className="font-medium text-foreground">I&apos;m leaving now</strong>{" "}
-            starts it earlier. If nobody has claimed yet, the spot stays
-            live and claimable for those 3 minutes.
-          </li>
-          <li>
-            Active handoff = <strong className="font-medium text-foreground">3 minutes</strong>
+            <strong className="font-medium text-foreground">יוצאים עכשיו</strong>{" "}
+            מקדים את ההתחלה. אם עדיין אף אחד לא תפס את החניה, היא נשארת
+            זמינה לתפיסה במשך 3 הדקות האלה.
           </li>
           <li>
-            Publisher can{" "}
-            <strong className="font-medium text-foreground">Wait 2 more min</strong>{" "}
-            once — at most 5 minutes from when the handoff actually starts
+            מסירה פעילה = <strong className="font-medium text-foreground">3 דקות</strong>
+          </li>
+          <li>
+            מי שמפנה את החניה יכול ללחוץ על{" "}
+            <strong className="font-medium text-foreground">להמתין עוד 2 דק׳</strong>{" "}
+            פעם אחת, עד 5 דקות לכל היותר מתחילת המסירה בפועל
           </li>
         </ul>
       </HelpSection>
 
-      <HelpSection title="Completing the handoff" testId="help-section-complete">
+      <HelpSection title="השלמת המסירה" testId="help-section-complete">
         <p>
-          The publisher identifies the arriving seeker&apos;s vehicle. Plates stay
-          masked. Enter the seeker&apos;s{" "}
-          <strong className="font-medium text-foreground">last 2 plate digits</strong>
-          , then{" "}
-          <strong className="font-medium text-foreground">Confirm handoff</strong>.
-          Credits move only after that succeeds.
+          מי שמפנה את החניה מזהה את הרכב שהגיע. מספרי הרכב מוצגים חלקית.
+          מזינים את{" "}
+          <strong className="font-medium text-foreground">2 הספרות האחרונות</strong>{" "}
+          של הרכב שהגיע ולוחצים על{" "}
+          <strong className="font-medium text-foreground">אישור המסירה</strong>.
+          הקרדיטים עוברים רק אחרי שהאישור מצליח.
         </p>
         <p>
-          Vehicle images come from the catalog for make, model, and year. A
-          generic illustration is used when there is no match.
+          תמונות הרכבים נלקחות מקטלוג לפי יצרן, דגם ושנה. כשאין התאמה מוצג
+          איור כללי.
         </p>
       </HelpSection>
 
-      <HelpSection title="Credits & cancellations" testId="help-section-credits">
+      <HelpSection title="קרדיטים וביטולים" testId="help-section-credits">
         <ul className="help-list">
-          <li>Claiming does not spend a credit</li>
+          <li>תפיסת חניה לא עולה קרדיט</li>
           <li>
-            Successful completion: seeker <strong className="font-medium text-foreground">−1</strong>
-            , publisher <strong className="font-medium text-foreground">+1</strong>
+            מסירה שהושלמה: מי שמחפש חניה{" "}
+            <strong className="font-medium text-foreground"><span dir="ltr">−1</span></strong>, מי שמפנה{" "}
+            <strong className="font-medium text-foreground"><span dir="ltr">+1</span></strong>
           </li>
           <li>
-            Cancel, <strong className="font-medium text-foreground">Release spot</strong>
-            , or expiry = no credit transfer
+            ביטול, <strong className="font-medium text-foreground">ויתור על החניה</strong> או
+            זמן שנגמר = לא עוברים קרדיטים
           </li>
         </ul>
       </HelpSection>
 
-      <HelpSection title="Safety & public parking" testId="help-section-safety">
+      <HelpSection title="בטיחות וחניה ציבורית" testId="help-section-safety">
         <p>
-          Switch It coordinates two drivers. It does not reserve, own, or
-          guarantee a public parking spot — someone else may take it first.
+          Switch It מתאמת בין שני נהגים. היא לא שומרת, לא מחזיקה ולא מבטיחה
+          חניה ציבורית, ומישהו אחר עלול לתפוס אותה קודם.
         </p>
         <p>
-          Use the app and navigation only when it is safe and legal. Confirm
-          the actual vehicle and location before completing the handoff.
+          השתמשו באפליקציה ובניווט רק כשזה בטוח וחוקי. לפני שמשלימים את
+          המסירה, ודאו שזה באמת הרכב והמקום הנכונים.
         </p>
       </HelpSection>
 
-      <HelpSection title="Something not working?" testId="help-section-tips">
+      <HelpSection title="משהו לא עובד?" testId="help-section-tips">
         <ul className="help-list">
-          <li>Check location permission</li>
-          <li>Check your internet connection</li>
-          <li>Reopen the app if live state looks stale</li>
-          <li>Make sure the map pin is in the correct location</li>
+          <li>בדקו את הרשאת המיקום</li>
+          <li>בדקו את החיבור לאינטרנט</li>
+          <li>פתחו מחדש את האפליקציה אם המידע נראה לא מעודכן</li>
+          <li>ודאו שהסיכה במפה נמצאת במקום הנכון</li>
         </ul>
       </HelpSection>
     </div>

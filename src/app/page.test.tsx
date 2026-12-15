@@ -44,8 +44,8 @@ describe("landing page", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Switch It" }),
     ).toBeInTheDocument();
-    const signIn = screen.getByRole("link", { name: "Sign in" });
-    const createAccount = screen.getByRole("link", { name: "Create account" });
+    const signIn = screen.getByRole("link", { name: "התחברות" });
+    const createAccount = screen.getByRole("link", { name: "יצירת חשבון" });
     expect(signIn).toHaveAttribute("href", "/login");
     expect(createAccount).toHaveAttribute("href", "/register");
     expect(signIn.compareDocumentPosition(createAccount)).toBe(

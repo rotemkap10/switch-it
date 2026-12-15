@@ -13,27 +13,27 @@ import {
 describe("password policy", () => {
   it("rejects passwords shorter than 8 characters", () => {
     expect(isPasswordPolicySatisfied("Ab1!xyz")).toBe(false);
-    expect(describePasswordPolicyFailure("Ab1!xyz")).toMatch(/8\+/i);
+    expect(describePasswordPolicyFailure("Ab1!xyz")).toMatch(/8 תווים/);
   });
 
   it("rejects missing uppercase", () => {
     expect(isPasswordPolicySatisfied("password1!")).toBe(false);
-    expect(describePasswordPolicyFailure("password1!")).toMatch(/uppercase/i);
+    expect(describePasswordPolicyFailure("password1!")).toMatch(/אות גדולה/);
   });
 
   it("rejects missing lowercase", () => {
     expect(isPasswordPolicySatisfied("PASSWORD1!")).toBe(false);
-    expect(describePasswordPolicyFailure("PASSWORD1!")).toMatch(/lowercase/i);
+    expect(describePasswordPolicyFailure("PASSWORD1!")).toMatch(/אות קטנה/);
   });
 
   it("rejects missing number", () => {
     expect(isPasswordPolicySatisfied("Password!")).toBe(false);
-    expect(describePasswordPolicyFailure("Password!")).toMatch(/number/i);
+    expect(describePasswordPolicyFailure("Password!")).toMatch(/ספרה/);
   });
 
   it("rejects missing special character", () => {
     expect(isPasswordPolicySatisfied("Password1")).toBe(false);
-    expect(describePasswordPolicyFailure("Password1")).toMatch(/special/i);
+    expect(describePasswordPolicyFailure("Password1")).toMatch(/תו מיוחד/);
   });
 
   it("accepts a valid password", () => {
@@ -71,14 +71,14 @@ describe("password policy", () => {
         code: "weak_password",
         reasons: ["length", "characters"],
       }),
-    ).toMatch(/8 characters/i);
+    ).toMatch(/8 תווים/);
 
     expect(
       mapWeakPasswordError({
         code: "weak_password",
         reasons: ["pwned"],
       }),
-    ).toMatch(/breach/i);
+    ).toMatch(/דליפות מידע/);
 
     expect(mapWeakPasswordError({ code: "weak_password" })).toBe(
       WEAK_PASSWORD_GENERIC_MESSAGE,
@@ -86,8 +86,8 @@ describe("password policy", () => {
   });
 
   it("keeps the public summary stable for registration UX", () => {
-    expect(PASSWORD_POLICY_SUMMARY).toContain("8 characters");
-    expect(PASSWORD_POLICY_SUMMARY).toContain("uppercase");
-    expect(PASSWORD_POLICY_SUMMARY).toContain("special character");
+    expect(PASSWORD_POLICY_SUMMARY).toContain("8 תווים");
+    expect(PASSWORD_POLICY_SUMMARY).toContain("אות גדולה");
+    expect(PASSWORD_POLICY_SUMMARY).toContain("תו מיוחד");
   });
 });

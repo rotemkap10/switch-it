@@ -43,7 +43,7 @@ function parseMakeModel(
   if (trimmed.length === 0) {
     ctx.addIssue({
       code: "custom",
-      message: "This field is required.",
+      message: "זהו שדה חובה.",
       path: [path],
     });
     return;
@@ -51,7 +51,7 @@ function parseMakeModel(
   if (trimmed.length > 40) {
     ctx.addIssue({
       code: "custom",
-      message: "Must be at most 40 characters.",
+      message: "אפשר להזין עד 40 תווים.",
       path: [path],
     });
   }
@@ -61,7 +61,7 @@ function parseVehicleYear(value: string, ctx: z.RefinementCtx): number | null {
   if (isBlank(value)) {
     ctx.addIssue({
       code: "custom",
-      message: "Choose a vehicle year.",
+      message: "בחרו את שנת הרכב.",
       path: ["vehicle_year"],
     });
     return null;
@@ -71,7 +71,7 @@ function parseVehicleYear(value: string, ctx: z.RefinementCtx): number | null {
   if (!/^\d{4}$/.test(trimmed)) {
     ctx.addIssue({
       code: "custom",
-      message: "Enter a 4-digit year.",
+      message: "הזינו שנה בת 4 ספרות.",
       path: ["vehicle_year"],
     });
     return null;
@@ -81,7 +81,7 @@ function parseVehicleYear(value: string, ctx: z.RefinementCtx): number | null {
   if (!isVehicleYear(year)) {
     ctx.addIssue({
       code: "custom",
-      message: `Choose a year between ${MIN_VEHICLE_YEAR} and ${maxVehicleYear()}.`,
+      message: `בחרו שנה בין ${MIN_VEHICLE_YEAR} ל-${maxVehicleYear()}.`,
       path: ["vehicle_year"],
     });
     return null;
@@ -117,7 +117,7 @@ export const updateVehicleSchema = z
     if (blankCount === 5) {
       ctx.addIssue({
         code: "custom",
-        message: "Complete all vehicle fields.",
+        message: "מלאו את כל פרטי הרכב.",
         path: ["form"],
       });
       return;
@@ -126,7 +126,7 @@ export const updateVehicleSchema = z
     if (blankCount > 0) {
       ctx.addIssue({
         code: "custom",
-        message: "Complete all vehicle fields.",
+        message: "מלאו את כל פרטי הרכב.",
         path: ["form"],
       });
     }
@@ -143,7 +143,7 @@ export const updateVehicleSchema = z
     } else {
       ctx.addIssue({
         code: "custom",
-        message: "License plate is required.",
+        message: "צריך להזין מספר רכב.",
         path: ["license_plate"],
       });
     }
@@ -155,7 +155,7 @@ export const updateVehicleSchema = z
     if (isBlank(data.vehicle_color) || !isVehicleColor(data.vehicle_color)) {
       ctx.addIssue({
         code: "custom",
-        message: "Choose a vehicle color.",
+        message: "בחרו את צבע הרכב.",
         path: ["vehicle_color"],
       });
     }

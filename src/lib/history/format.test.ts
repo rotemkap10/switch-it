@@ -13,19 +13,19 @@ import {
 
 describe("history formatting", () => {
   it("uses friendly role and status labels", () => {
-    expect(historyRoleLabel("publisher")).toBe("You shared a spot");
-    expect(historyRoleLabel("seeker")).toBe("You found a spot");
-    expect(historyStatusLabel("completed")).toBe("Completed");
-    expect(historyStatusLabel("cancelled")).toBe("Cancelled");
-    expect(historyStatusLabel("expired")).toBe("Expired");
+    expect(historyRoleLabel("publisher")).toBe("שיתפתם חניה");
+    expect(historyRoleLabel("seeker")).toBe("מצאתם חניה");
+    expect(historyStatusLabel("completed")).toBe("הושלמה");
+    expect(historyStatusLabel("cancelled")).toBe("בוטלה");
+    expect(historyStatusLabel("expired")).toBe("הזמן נגמר");
   });
 
   it("formats credit effects from ledger deltas only", () => {
-    expect(historyCreditLabel("completed", 1)).toBe("+1 credit");
-    expect(historyCreditLabel("completed", -1)).toBe("-1 credit");
-    expect(historyCreditLabel("completed", null)).toBe("No credit change");
-    expect(historyCreditLabel("cancelled", null)).toBe("No credit change");
-    expect(historyCreditLabel("expired", 1)).toBe("No credit change");
+    expect(historyCreditLabel("completed", 1)).toBe("\u200E+1 קרדיט");
+    expect(historyCreditLabel("completed", -1)).toBe("\u200E-1 קרדיט");
+    expect(historyCreditLabel("completed", null)).toBe("ללא שינוי בקרדיטים");
+    expect(historyCreditLabel("cancelled", null)).toBe("ללא שינוי בקרדיטים");
+    expect(historyCreditLabel("expired", 1)).toBe("ללא שינוי בקרדיטים");
   });
 
   it("groups Today / Yesterday / calendar dates using local days", () => {
@@ -59,12 +59,12 @@ describe("history formatting", () => {
 
     const groups = groupHistoryItems(items, now);
     expect(groups.map((g) => g.key)).toEqual(["today", "yesterday", "2026-08-01"]);
-    expect(groups[0].label).toBe("Today");
-    expect(groups[1].label).toBe("Yesterday");
-    expect(groups[2].label).not.toBe("Today");
-    expect(groups[2].label).not.toBe("Yesterday");
+    expect(groups[0].label).toBe("היום");
+    expect(groups[1].label).toBe("אתמול");
+    expect(groups[2].label).not.toBe("היום");
+    expect(groups[2].label).not.toBe("אתמול");
     expect(groups[2].label.length).toBeGreaterThan(0);
-    expect(formatHistoryWhen(items[0].atIso, now)).toMatch(/^Today · /);
+    expect(formatHistoryWhen(items[0].atIso, now)).toMatch(/^היום · /);
   });
 
   it("keeps a single section when later pages continue the same calendar day", () => {

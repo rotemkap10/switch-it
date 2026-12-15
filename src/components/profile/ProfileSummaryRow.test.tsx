@@ -14,7 +14,7 @@ describe("ProfileSummaryRow", () => {
     expect(row.querySelectorAll(".profile-summary-card")).toHaveLength(2);
     expect(row.querySelector(".profile-summary-email")).toBeNull();
     expect(screen.getByTestId("credits-summary-card")).toBeInTheDocument();
-    expect(screen.getByTestId("credits-balance")).toHaveTextContent("4 credits");
+    expect(screen.getByTestId("credits-balance")).toHaveTextContent("4 קרדיטים");
     expect(screen.getByTestId("profile-email-value")).toHaveTextContent(
       "driver@example.com",
     );

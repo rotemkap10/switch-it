@@ -22,7 +22,7 @@ describe("LoginForm mobile layout", () => {
   beforeEach(() => {
     loginMock.mockReset();
     resendMock.mockReset();
-    loginMock.mockResolvedValue({ error: "Invalid email or password." });
+    loginMock.mockResolvedValue({ error: "האימייל או הסיסמה שגויים." });
     resendMock.mockResolvedValue({
       needsEmailVerification: true,
       email: "a@example.com",
@@ -40,14 +40,14 @@ describe("LoginForm mobile layout", () => {
     const form = screen.getByTestId("login-form");
     expect(form.className).toContain("mobile-form-fields");
 
-    const email = screen.getByLabelText("Email");
-    const password = screen.getByLabelText("Password");
+    const email = screen.getByLabelText("אימייל");
+    const password = screen.getByLabelText("סיסמה");
     expect(email).toHaveAttribute("autocomplete", "email");
     expect(password).toHaveAttribute("autocomplete", "current-password");
     expect(email.className).toContain("app-form-control");
     expect(password.className).toContain("app-form-control");
 
-    const submit = screen.getByRole("button", { name: "Sign in" });
+    const submit = screen.getByRole("button", { name: "התחברות" });
     expect(submit.className).toContain("mobile-form-primary");
   });
 
@@ -56,19 +56,19 @@ describe("LoginForm mobile layout", () => {
 
     const link = screen.getByTestId("forgot-password-link");
     expect(link).toHaveAttribute("href", "/forgot-password");
-    expect(link).toHaveTextContent("Forgot password?");
+    expect(link).toHaveTextContent("שכחתם את הסיסמה?");
   });
 
   it("shows inline credential errors without duplicate toast wiring", async () => {
     const user = userEvent.setup();
     render(<LoginForm next="/map" />);
 
-    await user.type(screen.getByLabelText("Email"), "a@example.com");
-    await user.type(screen.getByLabelText("Password"), "wrong-password");
-    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    await user.type(screen.getByLabelText("אימייל"), "a@example.com");
+    await user.type(screen.getByLabelText("סיסמה"), "wrong-password");
+    await user.click(screen.getByRole("button", { name: "התחברות" }));
 
     expect(
-      await screen.findByText("Invalid email or password."),
+      await screen.findByText("האימייל או הסיסמה שגויים."),
     ).toBeInTheDocument();
   });
 
@@ -81,19 +81,19 @@ describe("LoginForm mobile layout", () => {
     const user = userEvent.setup();
     render(<LoginForm next="/map" />);
 
-    await user.type(screen.getByLabelText("Email"), "a@example.com");
-    await user.type(screen.getByLabelText("Password"), "password123");
-    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    await user.type(screen.getByLabelText("אימייל"), "a@example.com");
+    await user.type(screen.getByLabelText("סיסמה"), "password123");
+    await user.click(screen.getByRole("button", { name: "התחברות" }));
 
     expect(
       await screen.findByTestId("login-email-verification-required"),
     ).toHaveTextContent(EMAIL_VERIFICATION_REQUIRED_MESSAGE);
     expect(
-      screen.getByRole("button", { name: "Resend verification email" }),
+      screen.getByRole("button", { name: "שליחה חוזרת של אימייל האימות" }),
     ).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: "Resend verification email" }),
+      screen.getByRole("button", { name: "שליחה חוזרת של אימייל האימות" }),
     );
     expect(resendMock).toHaveBeenCalled();
     expect(
@@ -118,17 +118,17 @@ describe("LoginForm mobile layout", () => {
     const user = userEvent.setup();
     render(<LoginForm next="/map" />);
 
-    await user.type(screen.getByLabelText("Email"), "a@example.com");
-    await user.type(screen.getByLabelText("Password"), "password123");
-    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    await user.type(screen.getByLabelText("אימייל"), "a@example.com");
+    await user.type(screen.getByLabelText("סיסמה"), "password123");
+    await user.click(screen.getByRole("button", { name: "התחברות" }));
 
-    const pending = await screen.findByRole("button", { name: "Signing in…" });
+    const pending = await screen.findByRole("button", { name: "מתחברים…" });
     expect(pending).toBeDisabled();
     expect(pending).toHaveAttribute("aria-busy", "true");
 
     await waitFor(() => {
       expect(
-        screen.getByRole("button", { name: "Sign in" }),
+        screen.getByRole("button", { name: "התחברות" }),
       ).toBeInTheDocument();
     });
   });

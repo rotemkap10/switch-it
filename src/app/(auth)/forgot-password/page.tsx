@@ -19,9 +19,9 @@ export default async function ForgotPasswordPage({
       <InitialShellReadyMarker />
       <AuthBrand />
       <div className="auth-page-header">
-        <h1 className="auth-page-title">Forgot password?</h1>
+        <h1 className="auth-page-title">שכחתם את הסיסמה?</h1>
         <p className="auth-page-helper">
-          Enter your email and we&apos;ll send you a password reset link.
+          הזינו את כתובת האימייל ונשלח לכם קישור לאיפוס הסיסמה.
         </p>
       </div>
       <div className="mobile-form-surface">
@@ -32,7 +32,7 @@ export default async function ForgotPasswordPage({
           href="/login"
           className="font-medium text-accent-hover underline-offset-2 hover:underline"
         >
-          Back to sign in
+          חזרה להתחברות
         </Link>
       </p>
     </main>

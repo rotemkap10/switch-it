@@ -84,12 +84,12 @@ describe("email verification helpers", () => {
 
   it("uses neutral resend wording that does not assert delivery", () => {
     expect(EMAIL_VERIFICATION_RESEND_NEUTRAL_MESSAGE).toBe(
-      "If this email is awaiting verification, a new verification email has been sent.",
+      "אם האימייל הזה ממתין לאימות, שלחנו אליו אימייל אימות חדש.",
     );
     expect(EMAIL_VERIFICATION_SENT_MESSAGE).toBe(
       EMAIL_VERIFICATION_RESEND_NEUTRAL_MESSAGE,
     );
-    expect(ACCOUNT_ALREADY_EXISTS_MESSAGE).toMatch(/already exists/i);
+    expect(ACCOUNT_ALREADY_EXISTS_MESSAGE).toMatch(/כבר קיים חשבון/);
   });
 
   it("maps resend errors to friendly copy", () => {

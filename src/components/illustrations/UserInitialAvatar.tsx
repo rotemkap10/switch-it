@@ -23,7 +23,7 @@ export function UserInitialAvatar({
   size = "sm",
 }: UserInitialAvatarProps) {
   const initial = displayNameInitial(name);
-  const label = name?.trim() ? `Avatar for ${name.trim()}` : "User avatar";
+  const label = name?.trim() ? `הסמל של ${name.trim()}` : "סמל המשתמש";
   const sizeClass = size === "md" ? "h-9 w-9 text-sm" : "h-7 w-7 text-xs";
 
   return (
