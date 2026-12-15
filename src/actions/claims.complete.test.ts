@@ -175,4 +175,59 @@ describe("completeClaim plate verification", () => {
       errorCode: "NETWORK",
     });
   });
+
+  it("reads a wrong-digit result row and keeps the attempt count", async () => {
+    rpcMock.mockResolvedValue({
+      data: [
+        {
+          claim_id: claimId,
+          spot_id: "660e8400-e29b-41d4-a716-446655440000",
+          seeker_credits: null,
+          already_completed: false,
+          outcome: "invalid_digits",
+          attempts_remaining: 1,
+        },
+      ],
+      error: null,
+    });
+
+    const result = await completeClaim({}, form("12"));
+
+    expect(result.success).toBeUndefined();
+    expect(result.error).toBe("הספרות לא מתאימות. נותר ניסיון אחד.");
+    expect(result.errorCode).toBe("INVALID_PLATE_DIGITS");
+  });
+
+  it("locks the form when the result row says locked", async () => {
+    rpcMock.mockResolvedValue({
+      data: [
+        {
+          claim_id: claimId,
+          spot_id: "660e8400-e29b-41d4-a716-446655440000",
+          seeker_credits: null,
+          already_completed: false,
+          outcome: "locked",
+          attempts_remaining: 0,
+        },
+      ],
+      error: null,
+    });
+
+    const result = await completeClaim({}, form("12"));
+
+    expect(result.lockout).toBe(true);
+    expect(result.errorCode).toBe("HANDOFF_TEMPORARILY_LOCKED");
+  });
+
+  it("explains when the seeker is not at the spot", async () => {
+    rpcMock.mockResolvedValue({
+      data: null,
+      error: { message: "SEEKER_NOT_NEARBY" },
+    });
+
+    const result = await completeClaim({}, form("67"));
+
+    expect(result.errorCode).toBe("SEEKER_NOT_NEARBY");
+    expect(result.error).toContain("עוד לא לידה");
+  });
 });

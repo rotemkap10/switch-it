@@ -1,4 +1,5 @@
 import { scrubText } from "@/lib/monitoring/scrub";
+import { SUPPORT_EMAIL } from "@/lib/support";
 
 export const GENERIC_APP_ERROR =
   "משהו השתבש. נסו שוב." as const;
@@ -12,6 +13,21 @@ export const NETWORK_APP_ERROR =
  */
 export const APP_ERROR_MESSAGES = {
   VEHICLE_PROFILE_REQUIRED: "הוסיפו את פרטי הרכב כדי להמשיך.",
+  VEHICLE_NOT_VERIFIED:
+    "צריך לאמת את הרכב לפני שממשיכים. אפשר לעשות את זה בפרופיל.",
+  PLATE_NOT_FOUND: `לא מצאנו את מספר הרכב במאגר משרד התחבורה. בדקו את המספר. אם הוא נכון, כתבו לנו: ${SUPPORT_EMAIL}`,
+  VIN_MISMATCH:
+    "מספר השלדה לא תואם את מספר הרכב. בדקו את 4 התווים האחרונים ברישיון הרכב.",
+  PLATE_TAKEN: `מספר הרכב הזה כבר רשום בחשבון אחר. אם זה הרכב שלכם, כתבו לנו ונבדוק: ${SUPPORT_EMAIL}`,
+  VERIFY_RATE_LIMITED: "יותר מדי ניסיונות אימות. נסו שוב בעוד שעה.",
+  REGISTRY_UNAVAILABLE:
+    "מאגר משרד התחבורה לא זמין כרגע. נסו שוב בעוד כמה דקות.",
+  PAIR_LIMIT_REACHED:
+    "כבר הייתה ביניכם מסירה השבוע. אפשר לתפוס חניה מאותו נהג פעם בשבוע.",
+  SEEKER_NOT_NEARBY:
+    "הנהג שתפס את החניה עוד לא לידה. אפשר לאשר כשהוא מגיע.",
+  SEEKER_LOCATION_UNKNOWN:
+    "אין לנו מיקום עדכני של הנהג שתפס את החניה. בקשו ממנו לפתוח את Switch It ונסו שוב.",
   SPOT_UNAVAILABLE: "נהג אחר תפס עכשיו את החניה.",
   SPOT_NOT_FOUND: "החניה כבר לא זמינה.",
   SPOT_EXPIRED: "החניה כבר לא זמינה.",
@@ -58,6 +74,8 @@ export const INLINE_HANDOFF_ERROR_CODES: ReadonlySet<string> = new Set([
   "INVALID_PLATE_DIGITS",
   "INVALID_HANDOFF_CODE",
   "HANDOFF_TEMPORARILY_LOCKED",
+  "SEEKER_NOT_NEARBY",
+  "SEEKER_LOCATION_UNKNOWN",
 ]);
 
 const KNOWN_CODES = Object.keys(APP_ERROR_MESSAGES) as AppErrorCode[];

@@ -195,6 +195,29 @@ export async function completeClaim(
       }
 
       const row = Array.isArray(data) ? data[0] : data;
+      const outcome =
+        row && typeof row === "object"
+          ? (row as { outcome?: unknown }).outcome
+          : undefined;
+
+      // Wrong digits come back as a result so the attempt count persists.
+      if (outcome === "locked") {
+        return {
+          error: APP_ERROR_MESSAGES.HANDOFF_TEMPORARILY_LOCKED,
+          errorCode: "HANDOFF_TEMPORARILY_LOCKED",
+          lockout: true,
+        };
+      }
+      if (outcome === "invalid_digits") {
+        const remaining = (row as { attempts_remaining?: unknown })
+          .attempts_remaining;
+        return {
+          error: invalidPlateDigitsMessage(
+            typeof remaining === "number" ? remaining : null,
+          ),
+          errorCode: "INVALID_PLATE_DIGITS",
+        };
+      }
 
       if (
         !row ||
