@@ -14,6 +14,8 @@ vi.mock("@/lib/location/is-native-handoff-platform", () => ({
 
 import {
   acquireSharedForegroundLocation,
+  FALLBACK_FIX_GRACE_MS,
+  FALLBACK_FIX_MAX_AGE_MS,
   getSharedForegroundLocationSnapshot,
   peekTrustedSharedForegroundFix,
   resetSharedForegroundLocationForTests,
@@ -243,5 +245,86 @@ describe("shared foreground location session", () => {
         longitude: 34.89,
       }),
     );
+  });
+
+  describe("fallback when no fresh fix arrives", () => {
+    const haifa = () =>
+      fix({ latitude: 32.794, longitude: 34.989, timestamp: Date.now() - 120_000 });
+
+    it("uses the latest sample after the grace period and notifies subscribers", () => {
+      acquireSharedForegroundLocation("find-parking");
+      const seen: Array<DeviceLocationFix | null> = [];
+      subscribeSharedForegroundLocation((snap) => seen.push(snap.trustedFix));
+      const stale = haifa();
+      onUpdate?.(stale);
+
+      expect(peekTrustedSharedForegroundFix()).toBeNull();
+      expect(seen.at(-1)).toBeNull();
+
+      vi.advanceTimersByTime(FALLBACK_FIX_GRACE_MS);
+
+      expect(peekTrustedSharedForegroundFix()).toEqual(stale);
+      expect(seen.at(-1)).toEqual(stale);
+    });
+
+    it("lets a later fresh fix replace the fallback", () => {
+      acquireSharedForegroundLocation("find-parking");
+      onUpdate?.(haifa());
+      vi.advanceTimersByTime(FALLBACK_FIX_GRACE_MS);
+
+      const fresh = fix({ latitude: 32.8, longitude: 35.0 });
+      onUpdate?.(fresh);
+
+      expect(peekTrustedSharedForegroundFix()).toEqual(fresh);
+      expect(getSharedForegroundLocationSnapshot().trustedFix).toEqual(fresh);
+    });
+
+    it("never uses a sample that was already too old when it arrived", () => {
+      acquireSharedForegroundLocation("find-parking");
+      onUpdate?.(
+        fix({
+          latitude: 32.794,
+          longitude: 34.989,
+          timestamp: Date.now() - FALLBACK_FIX_MAX_AGE_MS - 1,
+        }),
+      );
+      vi.advanceTimersByTime(FALLBACK_FIX_GRACE_MS * 4);
+
+      expect(peekTrustedSharedForegroundFix()).toBeNull();
+      expect(getSharedForegroundLocationSnapshot().trustedFix).toBeNull();
+    });
+
+    it("keeps returning a still device's last fix after the freshness window", () => {
+      acquireSharedForegroundLocation("find-parking");
+      const still = fix({ latitude: 32.794, longitude: 34.989 });
+      onUpdate?.(still);
+      expect(peekTrustedSharedForegroundFix()).toEqual(still);
+
+      vi.advanceTimersByTime(60_000);
+
+      expect(peekTrustedSharedForegroundFix()).toEqual(still);
+    });
+
+    it("resolves waitForTrusted with the fallback instead of timing out", async () => {
+      acquireSharedForegroundLocation("find-parking");
+      const stale = haifa();
+      onUpdate?.(stale);
+
+      const pending = waitForTrustedSharedForegroundFix("claim", {
+        timeoutMs: 10_000,
+      });
+      vi.advanceTimersByTime(FALLBACK_FIX_GRACE_MS);
+
+      await expect(pending).resolves.toEqual({ ok: true, fix: stale });
+    });
+
+    it("reports ready instead of an error when a fallback exists", () => {
+      acquireSharedForegroundLocation("find-parking");
+      onUpdate?.(haifa());
+      vi.advanceTimersByTime(FALLBACK_FIX_GRACE_MS);
+      onError?.("timeout");
+
+      expect(getSharedForegroundLocationSnapshot().status).toBe("ready");
+    });
   });
 });
