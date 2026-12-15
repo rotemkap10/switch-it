@@ -3,12 +3,16 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { logRecoverableFailure } from "@/lib/feedback/log-recoverable-failure";
 import {
   isVehicleProfileComplete,
+  isVehicleVerified,
   type VehicleProfileFields,
 } from "@/lib/vehicle/profile-fields";
 
 export type AuthenticatedVehicleStatus = {
   vehicle: VehicleProfileFields | null;
+  /** Details filled in and the plate verified against the registry. */
   vehicleComplete: boolean;
+  /** Details filled in, whether or not the plate is verified yet. */
+  vehicleDetailsComplete: boolean;
   hasActiveSeekerClaim: boolean;
   hasActivePublisherSpot: boolean;
   hasActiveHandoff: boolean;
@@ -17,11 +21,12 @@ export type AuthenticatedVehicleStatus = {
 };
 
 const VEHICLE_SELECT =
-  "license_plate, vehicle_make, vehicle_model, vehicle_year, vehicle_color, vehicle_type";
+  "license_plate, vehicle_make, vehicle_model, vehicle_year, vehicle_color, vehicle_type, plate_verified_at";
 
 const FAILED_STATUS: AuthenticatedVehicleStatus = {
   vehicle: null,
   vehicleComplete: false,
+  vehicleDetailsComplete: false,
   hasActiveSeekerClaim: false,
   hasActivePublisherSpot: false,
   hasActiveHandoff: false,
@@ -56,13 +61,16 @@ export async function getAuthenticatedVehicleStatus(
     );
 
     const vehicle = profileResult.data ?? null;
-    const vehicleComplete = isVehicleProfileComplete(vehicle);
+    const vehicleDetailsComplete = isVehicleProfileComplete(vehicle);
+    const vehicleComplete =
+      vehicleDetailsComplete && isVehicleVerified(vehicle);
     const hasActiveSeekerClaim = Boolean(activeClaimResult.data?.id);
     const hasActivePublisherSpot = Boolean(openSpotResult.data?.id);
 
     return {
       vehicle,
       vehicleComplete,
+      vehicleDetailsComplete,
       hasActiveSeekerClaim,
       hasActivePublisherSpot,
       hasActiveHandoff: hasActiveSeekerClaim || hasActivePublisherSpot,

@@ -13,7 +13,15 @@ export type VehicleProfileFields = {
   vehicle_year?: number | null;
   vehicle_color: string | null;
   vehicle_type: string | null;
+  /** Set once verify-vehicle matched the plate in the Ministry of Transport registry. */
+  plate_verified_at?: string | null;
 };
+
+export function isVehicleVerified(
+  value: VehicleProfileFields | null | undefined,
+): boolean {
+  return Boolean(value?.plate_verified_at);
+}
 
 export function isVehicleProfileComplete(
   value: VehicleProfileFields | null | undefined,

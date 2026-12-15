@@ -15,7 +15,7 @@ export default async function ProfilePage() {
   const { data: profile, error } = await supabase
     .from("profiles")
     .select(
-      "display_name, credits, role, license_plate, vehicle_make, vehicle_model, vehicle_year, vehicle_color, vehicle_type",
+      "display_name, credits, role, license_plate, vehicle_make, vehicle_model, vehicle_year, vehicle_color, vehicle_type, plate_verified_at",
     )
     .eq("id", user.id)
     .maybeSingle();
@@ -40,6 +40,7 @@ export default async function ProfilePage() {
       typeof profile.vehicle_year === "number" ? profile.vehicle_year : null,
     vehicle_color: profile.vehicle_color,
     vehicle_type: profile.vehicle_type,
+    plate_verified_at: profile.plate_verified_at,
   };
 
   return (

@@ -81,3 +81,92 @@ from public.app_events
 where claim_id = '00000000-0000-0000-0000-000000000000'
 order by occurred_at;
 ```
+
+## Possible fake accounts
+
+Accounts that hand off mostly with one other account. A pair can complete at most one handoff a week, so look for pairs that come back every week, and for accounts that never deal with anyone else.
+
+<!-- query:pairs -->
+```sql
+with handoffs as (
+  select least(c.seeker_id, s.owner_id) as account_a,
+         greatest(c.seeker_id, s.owner_id) as account_b,
+         c.completed_at
+  from public.claims as c
+  join public.parking_spots as s on s.id = c.spot_id
+  where c.status = 'completed'
+),
+per_account as (
+  select account, count(*) as total
+  from (
+    select account_a as account from handoffs
+    union all
+    select account_b from handoffs
+  ) as sides
+  group by account
+)
+select h.account_a, h.account_b,
+       count(*) as together,
+       a.total as a_total,
+       b.total as b_total,
+       min(h.completed_at) as first_at,
+       max(h.completed_at) as last_at
+from handoffs as h
+join per_account as a on a.account = h.account_a
+join per_account as b on b.account = h.account_b
+group by h.account_a, h.account_b, a.total, b.total
+having count(*) >= 2
+order by count(*)::numeric / least(a.total, b.total) desc, count(*) desc;
+```
+
+Failed vehicle checks in the last day, per account. Many failures can mean someone is trying plates they do not own.
+
+<!-- query:vehicle-attempts -->
+```sql
+select user_id,
+       count(*) filter (where not succeeded) as failed,
+       count(*) filter (where succeeded) as succeeded,
+       max(attempted_at) as last_at
+from public.vehicle_verification_attempts
+where attempted_at > now() - interval '24 hours'
+group by user_id
+order by failed desc;
+```
+
+## Plate disputes
+
+When someone writes that their plate is "already registered to another account", ask for a photo of the vehicle license, check it matches, then find who holds the plate:
+
+<!-- query:plate-holder -->
+```sql
+select p.id, u.email, p.display_name, p.plate_verified_at
+from public.profiles as p
+join auth.users as u on u.id = p.id
+where p.license_plate = '1234567';
+```
+
+- **Someone else took their plate:** clear it on that account. They will be asked to verify again before their next handoff.
+
+  ```sql
+  update public.profiles
+  set license_plate = null, plate_verified_at = null
+  where id = '00000000-0000-0000-0000-000000000000';
+  ```
+
+- **Two people share the car** (for example a couple): let the second account use the plate too, then ask them to verify again.
+
+  ```sql
+  update public.profiles
+  set plate_shared_allowed = true
+  where id = '00000000-0000-0000-0000-000000000000';
+  ```
+
+If the registry does not have the plate (a very new car, a motorcycle), check the vehicle license and verify it by hand. Run this in the SQL Editor as the default `postgres` role:
+
+```sql
+select public.save_verified_vehicle(
+  '00000000-0000-0000-0000-000000000000', -- account id
+  '1234567',                             -- plate, digits only
+  'Toyota', 'Corolla', 2020, 'white', 'sedan'
+);
+```

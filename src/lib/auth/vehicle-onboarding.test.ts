@@ -18,6 +18,7 @@ function status(
   return {
     vehicle: null,
     vehicleComplete: false,
+    vehicleDetailsComplete: false,
     hasActiveSeekerClaim: false,
     hasActivePublisherSpot: false,
     hasActiveHandoff: false,

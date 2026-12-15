@@ -11,12 +11,19 @@ import { VehicleProfileSummary } from "@/components/profile/VehicleProfileSummar
 import { VehicleFields } from "@/components/vehicle/VehicleFields";
 import { Button } from "@/components/ui/Button";
 import { FEEDBACK_SUCCESS_KEYS } from "@/lib/feedback/success-keys";
-import { isVehicleProfileComplete } from "@/lib/vehicle/profile-fields";
-import type { VehicleProfileFields } from "@/lib/vehicle/profile-fields";
+import {
+  isVehicleProfileComplete,
+  isVehicleVerified,
+  type VehicleProfileFields,
+} from "@/lib/vehicle/profile-fields";
 
 const initialState: VehicleActionState = {};
 
 export type VehicleFormValues = VehicleProfileFields;
+
+function isReady(vehicle: VehicleProfileFields | null | undefined): boolean {
+  return isVehicleProfileComplete(vehicle) && isVehicleVerified(vehicle);
+}
 
 type VehicleFormProps = {
   initialVehicle: VehicleFormValues;
@@ -27,7 +34,7 @@ export function VehicleForm({
   initialVehicle,
   requiresSetup = false,
 }: VehicleFormProps) {
-  const hasVehicle = isVehicleProfileComplete(initialVehicle);
+  const hasVehicle = isReady(initialVehicle);
   const [editing, setEditing] = useState(
     () => requiresSetup || !hasVehicle,
   );
@@ -37,7 +44,7 @@ export function VehicleForm({
   const [state, dispatch, pending] = useActionState(
     async (prev: VehicleActionState, formData: FormData) => {
       const result = await updateVehicle(prev, formData);
-      if (result.success && isVehicleProfileComplete(result.vehicle)) {
+      if (result.success && isReady(result.vehicle)) {
         setEditing(false);
         queueMicrotask(() => editButtonRef.current?.focus());
       }
@@ -52,7 +59,8 @@ export function VehicleForm({
   });
 
   const saved = state.vehicle ?? initialVehicle;
-  const savedComplete = isVehicleProfileComplete(saved);
+  const savedComplete = isReady(saved);
+  const needsVerificationOnly = isVehicleProfileComplete(saved) && !savedComplete;
   const showEditor = editing || !savedComplete;
 
   function startEditing() {
@@ -76,7 +84,9 @@ export function VehicleForm({
           className="rounded-[var(--radius-card)] border border-dashed border-border bg-accent-soft/50 px-3.5 py-2.5 text-sm text-muted"
           data-testid="vehicle-setup-required"
         >
-          צריך להוסיף רכב לפני שאפשר לפרסם או לתפוס חניות.
+          {needsVerificationOnly
+            ? "צריך לאמת את הרכב מול רישיון הרכב לפני שאפשר לפרסם או לתפוס חניות."
+            : "צריך להוסיף רכב לפני שאפשר לפרסם או לתפוס חניות."}
         </div>
       ) : null}
 

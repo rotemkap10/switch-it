@@ -5,10 +5,10 @@ import { redirect } from "next/navigation";
 
 import { requireAuthenticatedVehicleAccess } from "@/lib/auth/vehicle-access";
 import { runHandoffAction } from "@/lib/feedback/action-recovery";
-import { mapAppError } from "@/lib/feedback/error-map";
 import { flattenFieldErrors } from "@/lib/feedback/flatten-field-errors";
 import { withFeedbackQuery } from "@/lib/feedback/success-keys";
 import { updateVehicleSchema } from "@/lib/validations/vehicle";
+import { saveVehicle } from "@/lib/vehicle/save-vehicle";
 
 export type OnboardingVehicleActionState = {
   error?: string;
@@ -41,23 +41,19 @@ export async function completeVehicleOnboarding(
       const { supabase, user } = await requireAuthenticatedVehicleAccess({
         mode: "onboarding-only",
       });
-      const vehicle = parsed.data;
+      const saved = await saveVehicle(
+        supabase,
+        user.id,
+        parsed.data,
+        String(formData.get("vin_suffix") ?? ""),
+      );
 
-      const { error } = await supabase
-        .from("profiles")
-        .update({
-          license_plate: vehicle.license_plate,
-          vehicle_make: vehicle.vehicle_make,
-          vehicle_model: vehicle.vehicle_model,
-          vehicle_year: vehicle.vehicle_year,
-          vehicle_color: vehicle.vehicle_color,
-          vehicle_type: vehicle.vehicle_type,
-        })
-        .eq("id", user.id);
-
-      if (error) {
-        const mapped = mapAppError(error, "לא הצלחנו לשמור את פרטי הרכב.");
-        return { error: mapped.message, errorCode: mapped.code };
+      if (!saved.ok) {
+        return {
+          error: saved.error,
+          errorCode: saved.errorCode,
+          fieldErrors: saved.fieldErrors,
+        };
       }
 
       revalidatePath("/onboarding/vehicle");

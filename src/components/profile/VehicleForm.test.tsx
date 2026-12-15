@@ -14,6 +14,10 @@ vi.mock("@/actions/profile", () => ({
   updateVehicle: updateVehicleMock,
 }));
 
+vi.mock("@/actions/vehicle-registry", () => ({
+  lookupVehicleRegistry: vi.fn(async () => ({ status: "unavailable" })),
+}));
+
 function fieldErrorsFromZod(error: import("zod").ZodError) {
   const fieldErrors: Record<string, string[]> = {};
   for (const issue of error.issues) {
@@ -42,7 +46,7 @@ function mockUpdateWithSchemaValidation() {
 
       return {
         success: true,
-        vehicle: parsed.data,
+        vehicle: { ...parsed.data, plate_verified_at: "2026-12-15T10:00:00Z" },
       };
     },
   );
@@ -62,6 +66,7 @@ const existingVehicle = {
   vehicle_model: "Tucson",
   vehicle_color: "white",
   vehicle_type: "suv",
+  plate_verified_at: "2026-12-15T10:00:00Z",
 };
 
 describe("VehicleForm", () => {
@@ -352,5 +357,45 @@ describe("VehicleForm", () => {
       screen.getByRole("button", { name: "עריכת פרטי הרכב" }),
     );
     expect(screen.getByLabelText("שנת הרכב")).toHaveValue("2025");
+  });
+
+  it("asks an unverified vehicle to verify, with the VIN field", () => {
+    render(
+      <FeedbackShell>
+        <VehicleForm
+          initialVehicle={{ ...existingVehicle, plate_verified_at: null }}
+          requiresSetup
+        />
+      </FeedbackShell>,
+    );
+
+    expect(screen.getByTestId("vehicle-setup-required")).toHaveTextContent(
+      "צריך לאמת את הרכב",
+    );
+    expect(
+      screen.getByLabelText("4 התווים האחרונים של מספר השלדה"),
+    ).toBeInTheDocument();
+  });
+
+  it("asks for the VIN only when the verified plate changes", async () => {
+    const user = userEvent.setup();
+    render(
+      <FeedbackShell>
+        <VehicleForm initialVehicle={existingVehicle} />
+      </FeedbackShell>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "עריכת פרטי הרכב" }));
+    expect(
+      screen.queryByLabelText("4 התווים האחרונים של מספר השלדה"),
+    ).not.toBeInTheDocument();
+
+    const plate = screen.getByLabelText("מספר רכב");
+    await user.clear(plate);
+    await user.type(plate, "7654321");
+
+    expect(
+      screen.getByLabelText("4 התווים האחרונים של מספר השלדה"),
+    ).toBeInTheDocument();
   });
 });
