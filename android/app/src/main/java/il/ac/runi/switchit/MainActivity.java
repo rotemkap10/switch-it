@@ -35,10 +35,10 @@ public class MainActivity extends BridgeActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     "switch_it_handoff",
-                    "Handoff alerts",
+                    "התראות מסירה",
                     NotificationManager.IMPORTANCE_HIGH
             );
-            channel.setDescription("Parking handoff updates while you navigate");
+            channel.setDescription("עדכונים על מסירת החניה, גם בזמן ניווט");
             NotificationManager manager = getSystemService(NotificationManager.class);
             if (manager != null) {
                 manager.createNotificationChannel(channel);

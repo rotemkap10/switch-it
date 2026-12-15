@@ -1,28 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Switch It native pilot</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Switch It</title>
     <style>
       body {
         font-family: system-ui, sans-serif;
         margin: 2rem;
         color: #0b1220;
+        background: #dff4ff;
       }
     </style>
   </head>
   <body>
-    <h1>Switch It native shell</h1>
-    <p>
-      This placeholder is not the production app. Switch It remains a Next.js
-      App Router product on Vercel. Native background location is implemented
-      as a Capacitor plugin and runs during an active parking handoff.
-    </p>
-    <p>
-      For device testing, temporarily point Capacitor <code>server.url</code> at
-      a running Next.js origin in a local override only — never in production
-      config. See <code>docs/TECHNICAL_DESIGN.md</code>.
-    </p>
+    <!--
+      Shown only when the app was synced without CAPACITOR_SERVER_URL.
+      Store builds use npm run native:release:ios / native:release:android,
+      which refuse to sync without the site URL.
+    -->
+    <h1>Switch It</h1>
+    <p>הגרסה הזו נבנתה בלי כתובת האתר. בנו אותה מחדש עם npm run native:release:ios או native:release:android.</p>
   </body>
 </html>

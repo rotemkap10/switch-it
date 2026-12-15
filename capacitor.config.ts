@@ -4,24 +4,26 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const NATIVE_SPLASH_BACKGROUND = "#dff4ff";
 
 /**
- * Native pilot shell. Production web remains the Vercel Next.js app.
+ * The iOS and Android apps load the hosted Next.js site (Vercel) in a
+ * WebView and add native background location and push. Server Actions need
+ * a server, so the site cannot be bundled into the app; UI changes ship with
+ * a web deploy, without a new store build.
  *
- * Do NOT hard-code `server.url` here. That option is live-reload / device
- * testing only and must never silently become the production architecture.
+ * The site URL comes from CAPACITOR_SERVER_URL at sync time. Use
+ * `npm run native:release:ios` / `native:release:android` for store builds:
+ * they refuse to sync without an https URL. Without the variable (plain
+ * `npx cap sync`) the app shows native/web-placeholder/index.html.
  *
- * Dev-only remote WebView (not committed):
- *   CAPACITOR_SERVER_URL=https://switch-it-wine.vercel.app npx cap sync ios
- *
- * If CAPACITOR_SERVER_URL is unset, no remote server.url is emitted.
- *
- * Next.js Server Actions cannot be bundled into Capacitor `webDir`.
- * `native/web-placeholder` is a non-production placeholder so `cap sync`
- * has a local directory. App Store production still needs a hosted Next
- * origin or a later packaging pass.
+ * native/web-placeholder/offline.html is shown when the site cannot load.
  */
 
-function developmentServerFromEnv():
-  | { url: string; cleartext: boolean; allowNavigation: string[] }
+function appServerFromEnv():
+  | {
+      url: string;
+      cleartext: boolean;
+      allowNavigation: string[];
+      errorPath: string;
+    }
   | undefined {
   const raw = process.env.CAPACITOR_SERVER_URL?.trim();
   if (!raw) {
@@ -45,16 +47,17 @@ function developmentServerFromEnv():
     url: parsed.toString().replace(/\/$/, ""),
     cleartext: parsed.protocol === "http:",
     allowNavigation: [parsed.hostname],
+    errorPath: "offline.html",
   };
 }
 
-const developmentServer = developmentServerFromEnv();
+const appServer = appServerFromEnv();
 
 const config: CapacitorConfig = {
   appId: "il.ac.runi.switchit",
   appName: "Switch It",
   webDir: "native/web-placeholder",
-  ...(developmentServer ? { server: developmentServer } : {}),
+  ...(appServer ? { server: appServer } : {}),
   plugins: {
     SplashScreen: {
       /**
@@ -90,7 +93,6 @@ const config: CapacitorConfig = {
   android: {
     backgroundColor: NATIVE_SPLASH_BACKGROUND,
     /**
-     * Device-testing note: CAPACITOR_SERVER_URL loads remote Next.js.
      * SplashScreen.launchAutoHide stays false for continuity with iOS; Android
      * MainActivity adds a 10s native failsafe hide if JS never boots.
      */

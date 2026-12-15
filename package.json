@@ -19,10 +19,13 @@
     "sync:maplibre-worker": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/maplibre/ && cp node_modules/@mapbox/mapbox-gl-rtl-text/dist/mapbox-gl-rtl-text.js public/maplibre/",
     "native:sync": "npx cap sync",
     "native:sync:ios": "npx cap sync ios",
+    "native:release:ios": "node scripts/native-sync.mjs ios --release",
+    "native:release:android": "node scripts/native-sync.mjs android --release",
+    "native:dev:ios": "node scripts/native-sync.mjs ios",
+    "native:dev:android": "node scripts/native-sync.mjs android",
     "native:open:ios": "npx cap open ios"
   },
   "dependencies": {
-    "@capacitor/camera": "^8.2.2",
     "@capacitor/geolocation": "^8.2.1",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/push-notifications": "^8.1.2",
