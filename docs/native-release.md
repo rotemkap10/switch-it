@@ -29,10 +29,10 @@ If the site cannot load (no internet), the app shows `native/web-placeholder/off
 
 ## Decisions before the first upload
 
-1. **App ID** (bundle ID / application ID). Today it is `il.ac.runi.switchit`. It cannot be changed after the first upload to either store.
+1. **App ID** (bundle ID / application ID): `com.getswitchit.app` (decided; matches the domain getswitchit.com). It cannot be changed after the first upload to either store.
 2. **Apple Developer Program**: individual (the seller name is your own) or organization (needs a D-U-N-S number).
 3. **Google Play account**: personal (needs a 14-day closed test with at least 12 testers before production) or organization (needs a D-U-N-S number).
-4. **Site address the apps load**: ideally your own domain, not the `vercel.app` address, so it never changes.
+4. **Site address the apps load**: `https://www.getswitchit.com` (decided). Never the `vercel.app` address.
 
 ## Tools
 
@@ -56,7 +56,7 @@ If the site cannot load (no internet), the app shows `native/web-placeholder/off
 4. Build:
 
    ```bash
-   CAPACITOR_SERVER_URL=https://<your domain> npm run native:release:ios
+   CAPACITOR_SERVER_URL=https://www.getswitchit.com npm run native:release:ios
    npm run native:open:ios
    ```
 
@@ -81,7 +81,7 @@ If the site cannot load (no internet), the app shows `native/web-placeholder/off
 3. Build:
 
    ```bash
-   CAPACITOR_SERVER_URL=https://<your domain> npm run native:release:android
+   CAPACITOR_SERVER_URL=https://www.getswitchit.com npm run native:release:android
    npx cap open android
    ```
 

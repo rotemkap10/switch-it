@@ -8,7 +8,7 @@ import { Capacitor } from "@capacitor/core";
  * in the paid Apple Developer Program.
  *
  * Future iOS activation (no architecture change):
- * 1. Enable Push Notifications on App ID `il.ac.runi.switchit`
+ * 1. Enable Push Notifications on App ID `com.getswitchit.app`
  * 2. Restore `aps-environment` in `ios/App/App/App.entitlements`
  *    (development for Xcode; production for TestFlight/App Store)
  * 3. Restore `remote-notification` in `ios/App/App/Info.plist` UIBackgroundModes

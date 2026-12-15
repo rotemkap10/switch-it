@@ -25,7 +25,7 @@ Required technologies:
 
 Canonical documents: `docs/final-submission/`. Submission copies: `submission/`.
 
-Production: https://switch-it-wine.vercel.app  
+Production: https://www.getswitchit.com  
 Repository: https://github.com/rotemkap10/switch-it
 
 ## MVP (as implemented)

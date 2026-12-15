@@ -1,4 +1,4 @@
-package il.ac.runi.switchit;
+package com.getswitchit.app;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;

@@ -1,4 +1,4 @@
-package il.ac.runi.switchit.handoff;
+package com.getswitchit.app.handoff;
 
 import android.Manifest;
 import android.app.Activity;

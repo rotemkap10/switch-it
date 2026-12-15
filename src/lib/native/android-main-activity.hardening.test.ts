@@ -7,7 +7,7 @@ describe("Android MainActivity hardening", () => {
   const source = readFileSync(
     resolve(
       process.cwd(),
-      "android/app/src/main/java/il/ac/runi/switchit/MainActivity.java",
+      "android/app/src/main/java/com/getswitchit/app/MainActivity.java",
     ),
     "utf8",
   );

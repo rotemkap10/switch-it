@@ -1,4 +1,4 @@
-package il.ac.runi.switchit.handoff;
+package com.getswitchit.app.handoff;
 
 /**
  * Pure start-parameter validation for Android handoff tracking.

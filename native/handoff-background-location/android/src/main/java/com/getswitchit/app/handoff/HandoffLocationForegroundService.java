@@ -1,4 +1,4 @@
-package il.ac.runi.switchit.handoff;
+package com.getswitchit.app.handoff;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -39,8 +39,8 @@ import java.util.concurrent.Executors;
  */
 public class HandoffLocationForegroundService extends Service implements LocationListener {
 
-    public static final String ACTION_START = "il.ac.runi.switchit.handoff.START";
-    public static final String ACTION_STOP = "il.ac.runi.switchit.handoff.STOP";
+    public static final String ACTION_START = "com.getswitchit.app.handoff.START";
+    public static final String ACTION_STOP = "com.getswitchit.app.handoff.STOP";
     public static final String EXTRA_CLAIM_ID = "claimId";
     public static final String EXTRA_EXPIRES_AT = "expiresAtEpochMs";
     public static final String EXTRA_ACCESS_TOKEN = "accessToken";

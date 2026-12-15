@@ -59,7 +59,7 @@ Migrations include `20260823110000_claim_live_location_atomic_rate_limit.sql` an
 
 ```bash
 # against production
-CAPACITOR_SERVER_URL=https://switch-it-wine.vercel.app npm run native:dev:ios
+CAPACITOR_SERVER_URL=https://www.getswitchit.com npm run native:dev:ios
 # against a dev server on your network
 CAPACITOR_SERVER_URL=http://192.168.1.20:3000 npm run native:dev:android
 ```

@@ -99,7 +99,7 @@ describe("handoff live-location pipeline contracts", () => {
     const android = readFileSync(
       resolve(
         root,
-        "native/handoff-background-location/android/src/main/java/il/ac/runi/switchit/handoff/HandoffLocationForegroundService.java",
+        "native/handoff-background-location/android/src/main/java/com/getswitchit/app/handoff/HandoffLocationForegroundService.java",
       ),
       "utf8",
     );
@@ -234,7 +234,7 @@ describe("handoff live-location pipeline contracts", () => {
     const android = readFileSync(
       resolve(
         root,
-        "native/handoff-background-location/android/src/main/java/il/ac/runi/switchit/handoff/HandoffLocationForegroundService.java",
+        "native/handoff-background-location/android/src/main/java/com/getswitchit/app/handoff/HandoffLocationForegroundService.java",
       ),
       "utf8",
     );

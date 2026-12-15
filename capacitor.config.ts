@@ -54,7 +54,7 @@ function appServerFromEnv():
 const appServer = appServerFromEnv();
 
 const config: CapacitorConfig = {
-  appId: "il.ac.runi.switchit",
+  appId: "com.getswitchit.app",
   appName: "Switch It",
   webDir: "native/web-placeholder",
   ...(appServer ? { server: appServer } : {}),

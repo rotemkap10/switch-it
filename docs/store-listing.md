@@ -12,9 +12,9 @@ Screenshots come last, after the new design is in.
 | Primary language | Hebrew | Hebrew (he-IL) |
 | Category | Navigation (secondary: Travel) | Maps & Navigation |
 | Price | Free | Free |
-| Privacy policy URL | `https://<domain>/privacy` | `https://<domain>/privacy` |
-| Support URL | `https://<domain>/support` | contact email: rotemkap10@gmail.com |
-| Account deletion URL (Play) | | `https://<domain>/support` (deletion is also in the app: Profile → מחיקת החשבון) |
+| Privacy policy URL | `https://www.getswitchit.com/privacy` | `https://www.getswitchit.com/privacy` |
+| Support URL | `https://www.getswitchit.com/support` | contact email: rotemkap10@gmail.com |
+| Account deletion URL (Play) | | `https://www.getswitchit.com/support` (deletion is also in the app: Profile → מחיקת החשבון) |
 
 ## Listing texts
 

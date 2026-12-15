@@ -1,6 +1,6 @@
 # Switch It
 
-**Production:** [https://switch-it-wine.vercel.app](https://switch-it-wine.vercel.app)  
+**Production:** [https://www.getswitchit.com](https://www.getswitchit.com)  
 **Repository:** [https://github.com/rotemkap10/switch-it](https://github.com/rotemkap10/switch-it)
 
 **Switch It** is a phone-first web app that helps drivers coordinate direct handoffs of **public street parking spots**.
@@ -414,7 +414,7 @@ npm run build
 
 ## Production
 
-Live web app: **[https://switch-it-wine.vercel.app](https://switch-it-wine.vercel.app)**
+Live web app: **[https://www.getswitchit.com](https://www.getswitchit.com)**
 
 The production web application is deployed on **Vercel**.
 
