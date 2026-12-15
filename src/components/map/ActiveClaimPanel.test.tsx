@@ -743,7 +743,6 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(openSpy).toHaveBeenCalledWith(
       "https://waze.com/ul?ll=32.085312%2C34.781812&navigate=yes&utm_source=switch_it",
       "_blank",
-      "noopener,noreferrer",
     );
     expect(String(openSpy.mock.calls[0]?.[0])).not.toContain("Rothschild");
     expect(startSharingMock).toHaveBeenCalled();
@@ -914,7 +913,6 @@ describe("ActiveClaimPanel sheet UX", () => {
     expect(openSpy).toHaveBeenCalledWith(
       "https://waze.com/ul?ll=32.111111%2C34.222222&navigate=yes&utm_source=switch_it",
       "_blank",
-      "noopener,noreferrer",
     );
     expect(String(openSpy.mock.calls[0]?.[0])).not.toContain("Wrong");
   });

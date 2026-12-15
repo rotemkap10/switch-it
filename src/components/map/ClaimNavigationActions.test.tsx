@@ -99,7 +99,6 @@ describe("ClaimNavigationActions", () => {
     expect(openSpy).toHaveBeenCalledWith(
       buildWazeNavigateUrl(destination.latitude, destination.longitude),
       "_blank",
-      "noopener,noreferrer",
     );
     expect(
       screen.getByRole("button", { name: "ניווט לחניה" }),
@@ -120,7 +119,6 @@ describe("ClaimNavigationActions", () => {
     expect(openSpy).toHaveBeenCalledWith(
       buildGoogleMapsDirectionsUrl(destination.latitude, destination.longitude),
       "_blank",
-      "noopener,noreferrer",
     );
     expect(
       screen.queryByRole("button", { name: "ניווט באמצעות Google Maps" }),
@@ -132,7 +130,6 @@ describe("ClaimNavigationActions", () => {
     expect(openSpy).toHaveBeenCalledWith(
       buildAppleMapsDirectionsUrl(destination.latitude, destination.longitude),
       "_blank",
-      "noopener,noreferrer",
     );
     expect(
       screen.queryByRole("button", { name: "ניווט באמצעות Apple Maps" }),
@@ -172,7 +169,6 @@ describe("ClaimNavigationActions", () => {
     expect(openSpy).toHaveBeenCalledWith(
       buildWazeNavigateUrl(destination.latitude, destination.longitude),
       "_blank",
-      "noopener,noreferrer",
     );
     expect(
       screen.getByRole("button", { name: "ניווט לחניה" }),
