@@ -1,4 +1,5 @@
 import { AuthenticatedShell } from "@/components/auth/AuthenticatedShell";
+import { DeleteAccountSection } from "@/components/profile/DeleteAccountSection";
 import { ProfileForm } from "@/components/profile/ProfileForm";
 import { ProfileSummaryRow } from "@/components/profile/ProfileSummaryRow";
 import { NotificationsStatus } from "@/components/profile/NotificationsStatus";
@@ -105,6 +106,22 @@ export default async function ProfilePage() {
             initialVehicle={vehicle}
             requiresSetup={!status.vehicleComplete}
           />
+        </section>
+
+        <section
+          className="mobile-form-section"
+          aria-labelledby="profile-delete-account-title"
+        >
+          <h2
+            id="profile-delete-account-title"
+            className="mobile-form-section-title"
+          >
+            מחיקת החשבון
+          </h2>
+          <p className="mobile-form-section-helper">
+            מוחקת את החשבון ואת פרטי הרכב לצמיתות.
+          </p>
+          <DeleteAccountSection />
         </section>
       </div>
     </AuthenticatedShell>

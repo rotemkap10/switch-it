@@ -56,6 +56,9 @@ export const APP_ERROR_MESSAGES = {
   INVALID_CANCEL_REASON: "בחרו סיבה כדי להמשיך.",
   ALREADY_RELEASED_THIS_SPOT: "כבר ויתרתם על החניה הזו.",
   NOT_AUTHENTICATED: "פג תוקף ההתחברות. התחברו שוב.",
+  ACCOUNT_HAS_OPEN_HANDOFF:
+    "יש לכם חניה פתוחה או מסירה פעילה. בטלו אותה ואז מחקו את החשבון.",
+  ACCOUNT_DELETE_FAILED: `לא הצלחנו למחוק את החשבון. נסו שוב, ואם זה לא עובד כתבו לנו: ${SUPPORT_EMAIL}`,
   PROFILE_NOT_FOUND: GENERIC_APP_ERROR,
   INCONSISTENT_COMPLETION_STATE: GENERIC_APP_ERROR,
   INCONSISTENT_STATE: GENERIC_APP_ERROR,

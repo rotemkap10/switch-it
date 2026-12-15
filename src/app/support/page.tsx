@@ -48,8 +48,10 @@ export default function SupportPage() {
 
       <LegalSection title="מחיקת החשבון">
         <p>
-          כתבו לנו מכתובת האימייל של החשבון, ונמחק אותו תוך 30 יום. פרטים
-          נוספים ב
+          אפשר למחוק את החשבון בעצמכם: במסך הפרופיל, בתחתית העמוד, בחרו
+          ״מחיקת החשבון״. אם יש לכם חניה פתוחה או מסירה פעילה, בטלו אותה
+          קודם. אם משהו לא עובד, כתבו לנו מכתובת האימייל של החשבון ונמחק אותו
+          תוך 30 יום. פרטים נוספים ב
           <Link
             href="/privacy"
             className="font-medium text-accent-hover underline-offset-2 hover:underline"

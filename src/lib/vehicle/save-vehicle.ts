@@ -43,7 +43,7 @@ export type SaveVehicleResult =
       fieldErrors?: Record<string, string[]>;
     };
 
-async function readFunctionErrorCode(error: unknown): Promise<string | null> {
+export async function readFunctionErrorCode(error: unknown): Promise<string | null> {
   const context = (error as { context?: unknown } | null)?.context;
   if (!context || typeof (context as Response).json !== "function") {
     return null;

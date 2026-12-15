@@ -358,10 +358,12 @@ Apply Supabase migrations using the project's linked workflow:
 npx supabase db push
 ```
 
-Web live location also requires the Edge Function:
+Deploy the Edge Functions: web live location, vehicle verification and account deletion:
 
 ```bash
 npx supabase functions deploy handoff-seeker-location
+npx supabase functions deploy verify-vehicle
+npx supabase functions deploy delete-account
 ```
 
 Then:

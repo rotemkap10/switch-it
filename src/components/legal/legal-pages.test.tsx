@@ -32,8 +32,17 @@ describe("privacy, terms and support pages", () => {
     }
   });
 
+  it("names the operator and the in-app deletion", () => {
+    render(<PrivacyPage />);
+    const privacy = screen.getByTestId("privacy-page").textContent ?? "";
+    expect(privacy).toContain("Rotem Kaplan");
+    expect(privacy).toContain("בתחתית מסך הפרופיל");
+    render(<TermsPage />);
+    expect(screen.getByTestId("terms-page").textContent).toContain("Rotem Kaplan");
+  });
+
   it("stays reachable without signing in", () => {
-    for (const path of ["/privacy", "/terms", "/support"]) {
+    for (const path of ["/privacy", "/terms", "/support", "/account-deleted"]) {
       expect(isProtectedPathForTests(path)).toBe(false);
     }
   });

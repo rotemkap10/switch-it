@@ -161,6 +161,14 @@ where p.license_plate = '1234567';
   where id = '00000000-0000-0000-0000-000000000000';
   ```
 
+- **Nobody holds it:** the plate may belong to an account deleted in the last 30 days. Deleted accounts keep their plate for 30 days so the same car cannot be reused for fresh starter credits. If the vehicle license matches, release it:
+
+  <!-- query:released-plate -->
+  ```sql
+  select released_at from public.released_vehicle_plates where license_plate = '1234567';
+  delete from public.released_vehicle_plates where license_plate = '1234567';
+  ```
+
 If the registry does not have the plate (a very new car, a motorcycle), check the vehicle license and verify it by hand. Run this in the SQL Editor as the default `postgres` role:
 
 ```sql
@@ -170,3 +178,22 @@ select public.save_verified_vehicle(
   'Toyota', 'Corolla', 2020, 'white', 'sedan'
 );
 ```
+
+## Deleted accounts
+
+Users delete their account in the app (bottom of the profile page). The delete-account function refuses while they have an open listing or active claim. It then clears name, vehicle, push devices and technical events, deletes listings nobody claimed, removes the address from the rest, and deletes the auth user. The profile row stays with `deleted_at` set, so the other drivers' history and credits stay right.
+
+<!-- query:deleted-accounts -->
+```sql
+select count(*) as deleted, max(deleted_at) as last_deleted
+from public.profiles
+where deleted_at is not null;
+```
+
+If someone asks by email instead, delete it for them with the service role (Dashboard → Authentication → the user → Delete is not enough on its own, because the profile still points at handoffs). Run in the SQL Editor:
+
+```sql
+select public.anonymize_account('00000000-0000-0000-0000-000000000000');
+```
+
+Then delete the user under Authentication → Users.

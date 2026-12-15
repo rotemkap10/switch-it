@@ -23,7 +23,8 @@ export default function TermsPage() {
       testId="terms-page"
       intro={
         <p>
-          השימוש ב-Switch It כפוף לתנאים האלה ול
+          Switch It מופעלת על ידי Rotem Kaplan. השימוש בשירות כפוף לתנאים
+          האלה ול
           <Link href="/privacy" className={linkClass}>
             מדיניות הפרטיות
           </Link>
@@ -54,6 +55,7 @@ export default function TermsPage() {
             מאמתים את הרכב מול מאגר משרד התחבורה.
           </li>
           <li>אתם אחראים לשמור על הסיסמה ועל מה שנעשה בחשבון שלכם.</li>
+          <li>אפשר למחוק את החשבון בכל עת במסך הפרופיל.</li>
         </ul>
       </LegalSection>
 
