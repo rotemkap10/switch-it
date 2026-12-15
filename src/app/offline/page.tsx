@@ -2,7 +2,7 @@ import { OfflineRetryButton } from "@/components/pwa/OfflineRetryButton";
 import { InitialShellReadyMarker } from "@/components/shell/InitialShellReadyMarker";
 
 export const metadata = {
-  title: "אין חיבור — Switch It",
+  title: "אין חיבור",
 };
 
 export default function OfflinePage() {
