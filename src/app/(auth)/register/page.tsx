@@ -19,6 +19,23 @@ export default function RegisterPage() {
       <div className="mobile-form-surface">
         <RegisterForm />
       </div>
+      <p className="auth-secondary-link" data-testid="register-legal-consent">
+        ביצירת חשבון אתם מסכימים ל
+        <Link
+          href="/terms"
+          className="font-medium text-accent-hover underline-offset-2 hover:underline"
+        >
+          תנאי השימוש
+        </Link>{" "}
+        ול
+        <Link
+          href="/privacy"
+          className="font-medium text-accent-hover underline-offset-2 hover:underline"
+        >
+          מדיניות הפרטיות
+        </Link>
+        .
+      </p>
       <p className="auth-secondary-link">
         כבר נרשמתם?{" "}
         <Link

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { LegalLinks } from "@/components/legal/LegalLinks";
+import { SupportEmailLink } from "@/components/legal/LegalPage";
 import { Card } from "@/components/ui/Card";
 
 const FLOW_STEPS = ["שיתוף", "תפיסה", "ניווט", "מפגש", "אישור"] as const;
@@ -119,6 +121,13 @@ export function HelpSafetyContent() {
           <li>פתחו מחדש את האפליקציה אם המידע נראה לא מעודכן</li>
           <li>ודאו שהסיכה במפה נמצאת במקום הנכון</li>
         </ul>
+      </HelpSection>
+      <HelpSection title="תמיכה ופרטיות" testId="help-section-support">
+        <p>
+          לשאלות, לדיווח על נהג או על תקלה, ולבקשות על המידע שלכם:{" "}
+          <SupportEmailLink />
+        </p>
+        <LegalLinks className="justify-start" />
       </HelpSection>
     </div>
   );

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import { Logo } from "@/components/branding/Logo";
+import { LegalLinks } from "@/components/legal/LegalLinks";
 import { InitialShellReadyMarker } from "@/components/shell/InitialShellReadyMarker";
 import { Button } from "@/components/ui/Button";
 
@@ -94,6 +95,13 @@ export default function HomePage() {
             יצירת חשבון
           </Button>
         </Link>
+      </div>
+
+      <div
+        className="absolute inset-x-0 px-4"
+        style={{ bottom: "max(1.25rem, var(--app-safe-bottom))" }}
+      >
+        <LegalLinks />
       </div>
     </main>
   );

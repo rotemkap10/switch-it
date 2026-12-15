@@ -1270,6 +1270,22 @@ html[data-native-status-bar="inset"] .app-shell-header {
   padding: var(--app-card-padding);
 }
 
+/* Public privacy / terms / support pages. */
+.legal-page {
+  display: flex;
+  width: 100%;
+  max-width: 36rem;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--app-card-gap);
+  margin-inline: auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.legal-page__brand {
+  align-self: center;
+}
+
 .help-flow {
   display: flex;
   flex-wrap: wrap;
