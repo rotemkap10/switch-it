@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>אישור כתובת האימייל</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#dff4ff;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#dff4ff;">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="rtl" style="max-width:480px;background-color:#ffffff;border:1px solid #b9e3f7;border-radius:14px;">
+            <tr>
+              <td dir="rtl" style="padding:28px 24px;font-family:Arial,Helvetica,sans-serif;color:#12324a;text-align:right;">
+                <p style="margin:0 0 20px;font-size:20px;font-weight:bold;color:#2fa9e6;" dir="ltr" align="right">Switch It</p>
+                <h1 style="margin:0 0 12px;font-size:20px;line-height:28px;">אישור כתובת האימייל</h1>
+                <p style="margin:0 0 24px;font-size:15px;line-height:24px;color:#4b687d;">תודה שנרשמתם ל-Switch It. כדי לסיים את ההרשמה, אשרו את כתובת האימייל שלכם.</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right">
+                  <tr>
+                    <td style="border-radius:14px;background-color:#55bff3;">
+                      <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:12px 28px;font-size:16px;font-weight:bold;color:#12324a;text-decoration:none;">אישור האימייל</a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="clear:both;margin:0;padding-top:24px;font-size:13px;line-height:20px;color:#4b687d;">פתחו את הקישור באותו מכשיר ובאותו דפדפן שבהם נרשמתם. אם לא נרשמתם ל-Switch It, אפשר להתעלם מהמייל הזה.</p>
+                <p style="margin:16px 0 0;font-size:13px;line-height:20px;color:#4b687d;">אם הכפתור לא עובד, העתיקו את הקישור הזה לדפדפן:</p>
+                <p style="margin:4px 0 0;font-size:12px;line-height:18px;word-break:break-all;text-align:left;" dir="ltr"><a href="{{ .ConfirmationURL }}" style="color:#2fa9e6;">{{ .ConfirmationURL }}</a></p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
