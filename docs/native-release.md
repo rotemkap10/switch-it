@@ -36,9 +36,22 @@ If the site cannot load (no internet), the app shows `native/web-placeholder/off
 
 ## Tools
 
-- Xcode, from the Mac App Store
-- Android Studio. Use its bundled JDK for Gradle (the system Java 25 is newer than Android builds support).
+- Xcode, from the Mac App Store. After installing, run once (asks for the Mac password):
+  `sudo xcodebuild -license accept && sudo xcodebuild -runFirstLaunch`.
+  Until then the simulator reports "CoreSimulator is out of date", although simulator builds already work.
+- Android: Android Studio, or only the command-line tools:
+  `brew install openjdk@21 && brew install --cask android-commandlinetools`, then
+  `sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"` and, for the emulator,
+  `"emulator" "system-images;android-36;google_apis;arm64-v8a"`.
+  Build with `JAVA_HOME=$(brew --prefix openjdk@21)/libexec/openjdk.jdk/Contents/Home` (the system Java 25 is newer than Android builds support) and `sdk.dir` in `android/local.properties`.
 - A real iPhone and a real Android phone. Background location and push cannot be tested in simulators.
+  The native background location service also refuses a Supabase URL that is not https, so it cannot run against a local `http://127.0.0.1` stack.
+
+### Checked on 2026-12-16
+
+- `./gradlew assembleDebug` builds; the app installs and runs on an Android 16 emulator, loads the site, shows the map and asks for location.
+- `xcodebuild -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build` succeeds.
+- With the app pointed at a local site (`adb reverse tcp:3000 tcp:3000`), an Android user can take a spot; the app starts the native tracker and asks for notification permission first.
 
 ## iOS
 
