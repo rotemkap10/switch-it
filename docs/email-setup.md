@@ -34,6 +34,8 @@ In the Supabase dashboard, open **Authentication → Emails → SMTP Settings**,
 
 ## 3. Paste the Hebrew templates
 
+Do this after step 2. On the free plan, Supabase refuses template changes while the project still uses its built-in email sender (error `entitlement_required`, feature `auth.email_templates`).
+
 Still under **Authentication → Emails**, in **Templates**:
 
 | Template | Subject | Body |
