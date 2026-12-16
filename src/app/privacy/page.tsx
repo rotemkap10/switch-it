@@ -125,7 +125,12 @@ export default function PrivacyPage() {
         <ul className="help-list">
           <li>
             <strong className="font-medium text-foreground">Supabase:</strong>{" "}
-            מסד הנתונים, ההזדהות ושליחת המיילים.
+            מסד הנתונים וההזדהות.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">Resend:</strong>{" "}
+            שליחת המיילים של החשבון, כמו אישור אימייל ואיפוס סיסמה. נשלחים
+            אליהם כתובת האימייל ותוכן המייל.
           </li>
           <li>
             <strong className="font-medium text-foreground">Vercel:</strong>{" "}
@@ -155,6 +160,14 @@ export default function PrivacyPage() {
           <li>
             <strong className="font-medium text-foreground">Apple ו-Google:</strong>{" "}
             שליחת התראות לאפליקציה בטלפון, אם אפשרתם אותן.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              שירות ההתראות של הדפדפן:
+            </strong>{" "}
+            אם אפשרתם התראות באתר, הן עוברות דרך שירות ההתראות של הדפדפן שלכם
+            (למשל Google ב-Chrome, Apple ב-Safari או Mozilla ב-Firefox). תוכן
+            ההתראה מוצפן בדרך.
           </li>
         </ul>
       </LegalSection>
