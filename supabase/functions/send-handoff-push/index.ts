@@ -5,6 +5,7 @@
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { HANDOFF_PUSH_COPY } from "../_shared/handoff-push-copy.ts";
+import { isStaleHandoffPushEvent } from "../_shared/handoff-push-staleness.ts";
 import { sendPushToDevice } from "../_shared/push-providers.ts";
 import { sendWebPush, type VapidKeys } from "../_shared/web-push.ts";
 
@@ -127,11 +128,19 @@ async function processEvent(
     .eq("id", eventId)
     .eq("status", "pending")
     .select(
-      "id, claim_id, spot_id, recipient_user_id, recipient_role, type, payload",
+      "id, claim_id, spot_id, recipient_user_id, recipient_role, type, payload, created_at",
     )
     .maybeSingle();
 
   if (error || !event) {
+    return "skipped";
+  }
+
+  if (isStaleHandoffPushEvent(event.created_at)) {
+    await service
+      .from("handoff_notification_events")
+      .update({ status: "skipped", error: "stale" })
+      .eq("id", eventId);
     return "skipped";
   }
 
