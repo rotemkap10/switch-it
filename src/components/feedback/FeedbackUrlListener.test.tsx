@@ -31,7 +31,7 @@ describe("FeedbackUrlListener", () => {
 
     await waitFor(() => {
       expect(screen.getByTestId("feedback-toast-success")).toHaveTextContent(
-        "Your parking spot is live.",
+        "החניה פורסמה.",
       );
     });
 

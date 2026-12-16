@@ -37,28 +37,28 @@ describe("HistoryList", () => {
   it("shows a lightweight empty state", () => {
     render(<HistoryList items={[]} />);
     expect(screen.getByTestId("history-empty")).toHaveTextContent(
-      "No activity yet",
+      "אין עדיין פעילות",
     );
     expect(screen.getByTestId("history-empty")).toHaveTextContent(
-      "Parking handoffs you share or find will show up here.",
+      "מסירות חניה שתשתפו או תמצאו יופיעו כאן.",
     );
     expect(screen.queryByTestId("history-load-more")).not.toBeInTheDocument();
   });
 
   it("renders friendly cards without raw ids, codes, or DB statuses", () => {
     render(<HistoryList items={[todayItem, yesterdayItem]} />);
-    expect(screen.getByText("You shared a spot")).toBeInTheDocument();
-    expect(screen.getByText("You found a spot")).toBeInTheDocument();
-    expect(screen.getByText("Parking location")).toBeInTheDocument();
-    expect(screen.getByText(/Completed/)).toBeInTheDocument();
-    expect(screen.getByText(/Cancelled/)).toBeInTheDocument();
-    expect(screen.getByText(/\+1 credit/)).toBeInTheDocument();
-    expect(screen.getByText(/No credit change/)).toBeInTheDocument();
+    expect(screen.getByText("שיתפתם חניה")).toBeInTheDocument();
+    expect(screen.getByText("מצאתם חניה")).toBeInTheDocument();
+    expect(screen.getByText("מיקום החניה")).toBeInTheDocument();
+    expect(screen.getByText(/הושלמה/)).toBeInTheDocument();
+    expect(screen.getByText(/בוטלה/)).toBeInTheDocument();
+    expect(screen.getByText(/\+1 קרדיט/)).toBeInTheDocument();
+    expect(screen.getByText(/ללא שינוי בקרדיטים/)).toBeInTheDocument();
     expect(screen.queryByText("completed")).not.toBeInTheDocument();
     expect(screen.queryByText("cancelled")).not.toBeInTheDocument();
     expect(screen.queryByText(/claim-uuid/)).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Load more" }),
+      screen.queryByRole("button", { name: "הצגת עוד" }),
     ).not.toBeInTheDocument();
   });
 
@@ -83,8 +83,8 @@ describe("HistoryList", () => {
     ];
 
     render(<HistoryList items={items} />);
-    expect(screen.getByText("You shared a spot")).toBeInTheDocument();
-    expect(screen.getByText("You found a spot")).toBeInTheDocument();
+    expect(screen.getByText("שיתפתם חניה")).toBeInTheDocument();
+    expect(screen.getByText("מצאתם חניה")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
   });
 
@@ -119,18 +119,18 @@ describe("HistoryList", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Load more" }));
+    await user.click(screen.getByRole("button", { name: "הצגת עוד" }));
 
     expect(loadMoreHistoryMock).toHaveBeenCalledWith({
       beforeAt: todayItem.atIso,
       beforeId: "claim-uuid-aaa",
     });
-    expect(screen.getAllByText("You found a spot")).toHaveLength(2);
+    expect(screen.getAllByText("מצאתם חניה")).toHaveLength(2);
     expect(screen.getByText("Rothschild Blvd")).toBeInTheDocument();
-    expect(screen.getByText(/Expired/)).toBeInTheDocument();
-    expect(screen.getAllByText("You shared a spot")).toHaveLength(1);
+    expect(screen.getByText(/הזמן נגמר/)).toBeInTheDocument();
+    expect(screen.getAllByText("שיתפתם חניה")).toHaveLength(1);
     expect(
-      screen.queryByRole("button", { name: "Load more" }),
+      screen.queryByRole("button", { name: "הצגת עוד" }),
     ).not.toBeInTheDocument();
   });
 
@@ -138,7 +138,7 @@ describe("HistoryList", () => {
     const user = userEvent.setup();
     loadMoreHistoryMock.mockResolvedValue({
       ok: false,
-      error: "Couldn’t load more handoffs. Please try again.",
+      error: "לא הצלחנו לטעון עוד מסירות. נסו שוב.",
     });
 
     render(
@@ -152,11 +152,11 @@ describe("HistoryList", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Load more" }));
+    await user.click(screen.getByRole("button", { name: "הצגת עוד" }));
 
-    expect(screen.getByText("You shared a spot")).toBeInTheDocument();
+    expect(screen.getByText("שיתפתם חניה")).toBeInTheDocument();
     expect(screen.getByText("Dizengoff St")).toBeInTheDocument();
-    expect(screen.getByText("Couldn’t load more")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Load more" })).toBeEnabled();
+    expect(screen.getByText("לא הצלחנו לטעון עוד")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "הצגת עוד" })).toBeEnabled();
   });
 });

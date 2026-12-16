@@ -138,8 +138,18 @@ export function openExternalNavigationUrl(url: string) {
     clickExternalAnchor(url);
     return;
   }
-  const opened = window.open(url, "_blank", "noopener,noreferrer");
-  if (!opened) {
-    clickExternalAnchor(url);
+  // No "noopener" feature here: with it, window.open always returns null, so
+  // the fallback below ran too and the navigation app opened twice. Cut the
+  // opener link by hand instead.
+  const opened = window.open(url, "_blank");
+  if (opened) {
+    try {
+      opened.opener = null;
+    } catch {
+      // Already cross-origin: nothing to cut.
+    }
+    return;
   }
+  // Popup blocked.
+  clickExternalAnchor(url);
 }

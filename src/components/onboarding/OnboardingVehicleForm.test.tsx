@@ -38,32 +38,32 @@ describe("OnboardingVehicleForm", () => {
     expect(screen.queryByRole("button", { name: "Change photo" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Remove photo" })).not.toBeInTheDocument();
     expect(screen.queryByTestId("vehicle-photo-controls")).not.toBeInTheDocument();
-    expect(screen.getByText("Start finding parking")).toBeInTheDocument();
-    expect(screen.getByLabelText("Manufacturer")).toHaveClass("app-form-control");
-    expect(screen.getByLabelText("Manufacturer")).toHaveAttribute("role", "combobox");
-    expect(screen.getByLabelText("Manufacturer")).toHaveAttribute(
+    expect(screen.getByText("מתחילים לחפש חניה")).toBeInTheDocument();
+    expect(screen.getByLabelText("יצרן")).toHaveClass("app-form-control");
+    expect(screen.getByLabelText("יצרן")).toHaveAttribute("role", "combobox");
+    expect(screen.getByLabelText("יצרן")).toHaveAttribute(
       "placeholder",
-      "Select manufacturer",
+      "בחירת יצרן",
     );
     expect(screen.queryByLabelText("Vehicle type")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Model")).toBeDisabled();
-    expect(screen.getByLabelText("Model")).toHaveAttribute(
+    expect(screen.getByLabelText("דגם")).toBeDisabled();
+    expect(screen.getByLabelText("דגם")).toHaveAttribute(
       "placeholder",
-      "Select manufacturer first",
+      "קודם בוחרים יצרן",
     );
     expect(
-      screen.getByRole("button", { name: "Can't find your manufacturer?" }),
+      screen.getByRole("button", { name: "היצרן לא ברשימה?" }),
     ).toBeInTheDocument();
-    expect(screen.getByLabelText("Vehicle year")).toHaveClass("app-form-control");
-    expect(screen.getByLabelText("License plate")).toHaveAttribute(
+    expect(screen.getByLabelText("שנת הרכב")).toHaveClass("app-form-control");
+    expect(screen.getByLabelText("מספר רכב")).toHaveAttribute(
       "inputmode",
       "numeric",
     );
-    expect(screen.getByLabelText("License plate")).toHaveAttribute(
+    expect(screen.getByLabelText("מספר רכב")).toHaveAttribute(
       "placeholder",
-      "e.g. 12-345-67",
+      "12-345-67",
     );
-    expect(screen.getByLabelText("License plate")).toHaveClass("app-form-control");
+    expect(screen.getByLabelText("מספר רכב")).toHaveClass("app-form-control");
     expect(screen.queryByRole("link", { name: /skip/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/Save vehicle/i)).not.toBeInTheDocument();
   });
@@ -76,7 +76,7 @@ describe("OnboardingVehicleForm", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByLabelText("Manufacturer"));
+    await user.click(screen.getByLabelText("יצרן"));
     expect(screen.getByRole("listbox")).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "Toyota" })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "Hyundai" })).toBeInTheDocument();

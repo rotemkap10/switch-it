@@ -9,26 +9,26 @@
  */
 
 export const EMAIL_VERIFICATION_REQUIRED_MESSAGE =
-  "Please verify your email before signing in.";
+  "צריך לאשר את האימייל לפני ההתחברות.";
 
 /** @deprecated Prefer EMAIL_VERIFICATION_RESEND_NEUTRAL_MESSAGE for resend UX. */
 export const EMAIL_VERIFICATION_SENT_MESSAGE =
-  "If this email is awaiting verification, a new verification email has been sent.";
+  "אם האימייל הזה ממתין לאימות, שלחנו אליו אימייל אימות חדש.";
 
 export const EMAIL_VERIFICATION_RESEND_NEUTRAL_MESSAGE =
-  "If this email is awaiting verification, a new verification email has been sent.";
+  "אם האימייל הזה ממתין לאימות, שלחנו אליו אימייל אימות חדש.";
 
 export const EMAIL_VERIFICATION_RATE_LIMIT_MESSAGE =
-  "Please wait a moment before requesting another email.";
+  "חכו רגע לפני שמבקשים אימייל נוסף.";
 
 export const EMAIL_VERIFICATION_FAILED_MESSAGE =
-  "Unable to send verification email. Try again.";
+  "לא הצלחנו לשלוח אימייל אימות. נסו שוב.";
 
 export const EMAIL_VERIFICATION_LINK_INVALID_MESSAGE =
-  "That verification link is invalid or has expired. Sign in to request a new one, or create an account again.";
+  "קישור האימות לא תקין או שפג תוקפו. התחברו כדי לבקש קישור חדש, או צרו חשבון מחדש.";
 
 export const ACCOUNT_ALREADY_EXISTS_MESSAGE =
-  "An account with this email already exists. Sign in instead.";
+  "כבר קיים חשבון עם האימייל הזה. אפשר פשוט להתחבר.";
 
 type AuthErrorLike = {
   code?: string | null;

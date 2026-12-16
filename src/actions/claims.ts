@@ -86,7 +86,7 @@ export async function claimSpot(
 
   return runHandoffAction(
     "claim_spot",
-    "Could not claim parking spot.",
+    "לא הצלחנו לתפוס את החניה.",
     { spotId: parsed.data.spot_id },
     async () => {
       const { supabase, user } = await requireUser();
@@ -109,7 +109,7 @@ export async function claimSpot(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not claim parking spot.");
+        const mapped = mapAppError(error, "לא הצלחנו לתפוס את החניה.");
         if (shouldRevalidateMapAfterClaimFailure(mapped.code)) {
           revalidatePath("/map");
         }
@@ -158,7 +158,7 @@ export async function completeClaim(
 
   return runHandoffAction(
     "complete_claim",
-    "Could not complete the handoff.",
+    "לא הצלחנו להשלים את המסירה.",
     { claimId: parsed.data.claim_id },
     async () => {
       const { supabase } = await requireUser();
@@ -168,7 +168,7 @@ export async function completeClaim(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not complete the handoff.");
+        const mapped = mapAppError(error, "לא הצלחנו להשלים את המסירה.");
 
         if (mapped.code === "HANDOFF_TEMPORARILY_LOCKED") {
           return {
@@ -195,6 +195,29 @@ export async function completeClaim(
       }
 
       const row = Array.isArray(data) ? data[0] : data;
+      const outcome =
+        row && typeof row === "object"
+          ? (row as { outcome?: unknown }).outcome
+          : undefined;
+
+      // Wrong digits come back as a result so the attempt count persists.
+      if (outcome === "locked") {
+        return {
+          error: APP_ERROR_MESSAGES.HANDOFF_TEMPORARILY_LOCKED,
+          errorCode: "HANDOFF_TEMPORARILY_LOCKED",
+          lockout: true,
+        };
+      }
+      if (outcome === "invalid_digits") {
+        const remaining = (row as { attempts_remaining?: unknown })
+          .attempts_remaining;
+        return {
+          error: invalidPlateDigitsMessage(
+            typeof remaining === "number" ? remaining : null,
+          ),
+          errorCode: "INVALID_PLATE_DIGITS",
+        };
+      }
 
       if (
         !row ||
@@ -241,7 +264,7 @@ export async function cancelClaim(
 
   return runHandoffAction(
     "cancel_claim",
-    "Could not cancel this claim.",
+    "לא הצלחנו לבטל את המסירה.",
     { claimId: parsed.data.claim_id },
     async () => {
       const { supabase } = await requireUser();
@@ -251,7 +274,7 @@ export async function cancelClaim(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not cancel this claim.");
+        const mapped = mapAppError(error, "לא הצלחנו לבטל את המסירה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 
@@ -287,7 +310,7 @@ export async function extendHandoffWait(
 
   return runHandoffAction(
     "extend_handoff_wait",
-    "Could not extend the handoff wait.",
+    "לא הצלחנו להאריך את ההמתנה.",
     { claimId: parsed.data.claim_id },
     async () => {
       const { supabase } = await requireUser();
@@ -296,7 +319,7 @@ export async function extendHandoffWait(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not extend the handoff wait.");
+        const mapped = mapAppError(error, "לא הצלחנו להאריך את ההמתנה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 

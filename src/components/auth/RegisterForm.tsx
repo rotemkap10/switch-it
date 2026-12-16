@@ -36,7 +36,7 @@ function SignInHint({
         href="/login"
         className="font-medium text-accent-hover underline-offset-2 hover:underline"
       >
-        Sign in
+        התחברו
       </Link>
       {trailing}
     </p>
@@ -84,7 +84,7 @@ function ResendVerificationButton({
         aria-busy={pending}
         className="!min-h-[var(--app-tap-min)]"
       >
-        {pending ? "Sending…" : "Resend email"}
+        {pending ? "שולחים…" : "שליחה חוזרת"}
       </Button>
       {state.resendSuccess ? (
         <div className="flex flex-col gap-1.5" data-testid="resend-verification-success">
@@ -93,7 +93,7 @@ function ResendVerificationButton({
           </p>
           <SignInHint
             testId="resend-sign-in-hint"
-            leading="Already have an account?"
+            leading="כבר יש לכם חשבון?"
           />
         </div>
       ) : null}
@@ -167,7 +167,7 @@ export function RegisterForm() {
         data-testid="register-account-exists"
         role="status"
       >
-        <h2 className="auth-check-email-title">Account already exists</h2>
+        <h2 className="auth-check-email-title">החשבון כבר קיים</h2>
         <p className="text-sm leading-6 text-muted">
           {state.error ?? ACCOUNT_ALREADY_EXISTS_MESSAGE}
         </p>
@@ -176,7 +176,7 @@ export function RegisterForm() {
           className="text-sm font-medium text-accent-hover underline-offset-2 hover:underline"
           data-testid="register-account-exists-sign-in"
         >
-          Sign in
+          התחברות
         </Link>
       </div>
     );
@@ -190,14 +190,15 @@ export function RegisterForm() {
         data-testid="register-check-email"
         role="status"
       >
-        <h2 className="auth-check-email-title">Check your email</h2>
+        <h2 className="auth-check-email-title">בדקו את האימייל</h2>
         <p className="text-sm leading-6 text-muted">
-          Check your inbox for a verification link
+          שלחנו קישור אימות
           {email ? (
             <>
               {" "}
-              to{" "}
+              אל{" "}
               <a
+                dir="ltr"
                 href={`mailto:${email}`}
                 className="font-medium text-foreground break-all"
                 data-testid="register-check-email-address"
@@ -209,12 +210,12 @@ export function RegisterForm() {
           .
         </p>
         <p className="text-sm leading-6 text-muted">
-          Confirm your email to finish creating your account.
+          אשרו את האימייל כדי לסיים את יצירת החשבון.
         </p>
         <SignInHint
           testId="register-already-registered-hint"
-          leading="Already registered with this email?"
-          trailing=" instead."
+          leading="כבר נרשמתם עם האימייל הזה?"
+          trailing="."
         />
         {email ? (
           <ResendVerificationButton email={email} checkEmail />
@@ -223,7 +224,7 @@ export function RegisterForm() {
           href="/login"
           className="text-sm font-medium text-accent-hover underline-offset-2 hover:underline"
         >
-          Return to Sign in
+          חזרה להתחברות
         </Link>
       </div>
     );
@@ -238,7 +239,7 @@ export function RegisterForm() {
       <Input
         id="display_name"
         name="display_name"
-        label="Display name"
+        label="שם תצוגה"
         type="text"
         autoComplete="name"
         autoCapitalize="words"
@@ -250,7 +251,7 @@ export function RegisterForm() {
       <Input
         id="email"
         name="email"
-        label="Email"
+        label="אימייל"
         type="email"
         autoComplete="email"
         autoCapitalize="none"
@@ -264,7 +265,7 @@ export function RegisterForm() {
         <Input
           id="password"
           name="password"
-          label="Password"
+          label="סיסמה"
           type="password"
           autoComplete="new-password"
           autoCapitalize="none"
@@ -292,7 +293,7 @@ export function RegisterForm() {
         aria-busy={pending}
         className="mobile-form-primary"
       >
-        {pending ? "Creating account…" : "Continue"}
+        {pending ? "יוצרים חשבון…" : "המשך"}
       </Button>
     </form>
   );

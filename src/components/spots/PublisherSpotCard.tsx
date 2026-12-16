@@ -29,6 +29,7 @@ import {
   resolveHandoffTimingPhase,
 } from "@/lib/spots/handoff-phase";
 import type { HandoffVehicle } from "@/lib/vehicle/handoff-vehicle";
+import { refreshWhenReachable } from "@/lib/realtime/refresh-when-reachable";
 
 export type PublisherSpotSummary = {
   id: string;
@@ -42,12 +43,12 @@ export type PublisherSpotSummary = {
   longitude: number;
 };
 
-export const PUBLISHER_WAITING_STATUS = "Waiting for a driver";
+export const PUBLISHER_WAITING_STATUS = "ממתינים לנהג";
 /** Compact claimed headline — map is the primary surface. */
-export const PUBLISHER_CLAIMED_STATUS = "Driver on the way";
-export const PUBLISHER_CLAIMED_STAY_INSTRUCTION = "Stay at your parking spot.";
+export const PUBLISHER_CLAIMED_STATUS = "הנהג בדרך";
+export const PUBLISHER_CLAIMED_STAY_INSTRUCTION = "הישארו בחניה.";
 export const PUBLISHER_CLAIMED_NEARBY_INSTRUCTION =
-  "Driver is approaching the parking spot";
+  "הנהג מתקרב לחניה";
 
 type PublisherSpotCardProps = {
   spot: PublisherSpotSummary;
@@ -120,7 +121,7 @@ export function PublisherSpotCard({
 
   const onExpired = useCallback(() => {
     clearLiveLocation();
-    router.refresh();
+    void refreshWhenReachable(() => router.refresh());
   }, [clearLiveLocation, router]);
 
   const onDepartureDue = useCallback(() => {

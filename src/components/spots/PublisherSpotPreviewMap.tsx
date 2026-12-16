@@ -52,7 +52,7 @@ export function PublisherSpotPreviewMap({
   latitude,
   longitude,
   variant = "available",
-  ariaLabel = "Map preview of your parking spot",
+  ariaLabel = "תצוגה של החניה במפה",
   testId = "publisher-spot-preview-map",
 }: PublisherSpotPreviewMapProps) {
   const styleUrl = useMemo(() => assertMapTilerStyleUrlOrNull(), []);

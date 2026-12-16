@@ -62,10 +62,10 @@ export function formatDistanceAway(meters: number): string {
   }
 
   if (meters < 1000) {
-    return `${Math.round(meters)} m away`;
+    return `במרחק ${Math.round(meters)} מ׳`;
   }
 
-  return `${(meters / 1000).toFixed(1)} km away`;
+  return `במרחק ${(meters / 1000).toFixed(1)} ק״מ`;
 }
 
 /**
@@ -78,7 +78,7 @@ export function formatClaimDistanceLabel(meters: number): string {
     return "";
   }
   if (meters > MAX_CLAIM_DISTANCE_METERS) {
-    return `${base} — Too far to claim`;
+    return `${base} — רחוק מדי`;
   }
   return base;
 }
@@ -109,10 +109,10 @@ export function formatPublisherDriverProgress(
     return null;
   }
   if (isCloseToSpot(meters)) {
-    return "Driver is nearby";
+    return "הנהג קרוב";
   }
   if (meters < 1000) {
-    return `Driver is about ${Math.round(meters)} m away`;
+    return `הנהג במרחק של כ-${Math.round(meters)} מ׳`;
   }
-  return `Driver is about ${(meters / 1000).toFixed(1)} km away`;
+  return `הנהג במרחק של כ-${(meters / 1000).toFixed(1)} ק״מ`;
 }

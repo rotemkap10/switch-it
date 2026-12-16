@@ -58,19 +58,19 @@ describe("ClaimNavigationActions", () => {
     renderActions();
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Open in" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "ניווט באמצעות" })).not.toBeInTheDocument();
   });
 
   it("opens the provider chooser with Waze, Google Maps, and Apple Maps", async () => {
     const user = userEvent.setup();
     renderActions();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
 
     const sheet = screen.getByTestId("navigation-provider-sheet");
-    expect(within(sheet).getByText("Open in")).toBeInTheDocument();
+    expect(within(sheet).getByText("ניווט באמצעות")).toBeInTheDocument();
     expect(
       within(sheet).getByText(WEB_HANDOFF_LOCATION_DISCLOSURE),
     ).toBeInTheDocument();
@@ -81,7 +81,7 @@ describe("ClaimNavigationActions", () => {
     expect(
       within(sheet).getByRole("button", { name: "Apple Maps" }),
     ).toBeInTheDocument();
-    expect(within(sheet).getByRole("button", { name: "Dismiss" })).toBeInTheDocument();
+    expect(within(sheet).getByRole("button", { name: "לא עכשיו" })).toBeInTheDocument();
 
     const labels = within(sheet)
       .getAllByRole("button")
@@ -94,25 +94,24 @@ describe("ClaimNavigationActions", () => {
     const openSpy = vi.mocked(window.open);
     renderActions();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     await user.click(screen.getByRole("button", { name: "Waze" }));
     expect(openSpy).toHaveBeenCalledWith(
       buildWazeNavigateUrl(destination.latitude, destination.longitude),
       "_blank",
-      "noopener,noreferrer",
     );
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Change navigation app" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Open in Waze" }),
+      screen.queryByRole("button", { name: "ניווט באמצעות Waze" }),
     ).not.toBeInTheDocument();
 
     openSpy.mockClear();
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     const afterWaze = screen.getByTestId("navigation-provider-sheet");
     expect(within(afterWaze).getByRole("button", { name: "Google Maps" })).toBeInTheDocument();
     expect(within(afterWaze).getByRole("button", { name: "Apple Maps" })).toBeInTheDocument();
@@ -120,22 +119,20 @@ describe("ClaimNavigationActions", () => {
     expect(openSpy).toHaveBeenCalledWith(
       buildGoogleMapsDirectionsUrl(destination.latitude, destination.longitude),
       "_blank",
-      "noopener,noreferrer",
     );
     expect(
-      screen.queryByRole("button", { name: "Open in Google Maps" }),
+      screen.queryByRole("button", { name: "ניווט באמצעות Google Maps" }),
     ).not.toBeInTheDocument();
 
     openSpy.mockClear();
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     await user.click(screen.getByRole("button", { name: "Apple Maps" }));
     expect(openSpy).toHaveBeenCalledWith(
       buildAppleMapsDirectionsUrl(destination.latitude, destination.longitude),
       "_blank",
-      "noopener,noreferrer",
     );
     expect(
-      screen.queryByRole("button", { name: "Open in Apple Maps" }),
+      screen.queryByRole("button", { name: "ניווט באמצעות Apple Maps" }),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Change navigation app" }),
@@ -146,15 +143,15 @@ describe("ClaimNavigationActions", () => {
     const user = userEvent.setup();
     renderActions();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
-    await user.click(screen.getByRole("button", { name: "Dismiss" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
+    await user.click(screen.getByRole("button", { name: "לא עכשיו" }));
 
     expect(screen.queryByTestId("navigation-provider-sheet")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     expect(screen.getByTestId("navigation-provider-sheet")).toBeInTheDocument();
   });
 
@@ -166,19 +163,18 @@ describe("ClaimNavigationActions", () => {
     });
     renderActions();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     await user.click(screen.getByRole("button", { name: "Waze" }));
 
     expect(openSpy).toHaveBeenCalledWith(
       buildWazeNavigateUrl(destination.latitude, destination.longitude),
       "_blank",
-      "noopener,noreferrer",
     );
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Open in Waze" }),
+      screen.queryByRole("button", { name: "ניווט באמצעות Waze" }),
     ).not.toBeInTheDocument();
   });
 
@@ -187,11 +183,11 @@ describe("ClaimNavigationActions", () => {
     const openSpy = vi.mocked(window.open);
     renderActions();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     await user.click(screen.getByRole("button", { name: "Waze" }));
     openSpy.mockClear();
 
-    await user.click(screen.getByRole("button", { name: "Navigate to spot" }));
+    await user.click(screen.getByRole("button", { name: "ניווט לחניה" }));
     expect(openSpy).not.toHaveBeenCalled();
     expect(screen.getByTestId("navigation-provider-sheet")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Waze" })).toBeInTheDocument();

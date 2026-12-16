@@ -358,15 +358,15 @@ describe("ParkingMapMapLibre geolocation", () => {
       render(<ParkingMapMapLibre spots={[spot]} destination={destination} />);
 
       expect(await screen.findByTestId("base-map")).toBeInTheDocument();
-      expect(screen.queryByText(/Map is unavailable/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/המפה לא זמינה/i)).not.toBeInTheDocument();
 
       const banner = await screen.findByTestId("location-unavailable-pill");
-      expect(banner).toHaveTextContent("Location unavailable");
-      expect(banner).toHaveTextContent("You can still browse the map.");
+      expect(banner).toHaveTextContent("המיקום לא זמין");
+      expect(banner).toHaveTextContent("אפשר להמשיך לעיין במפה.");
       expect(banner.className).toContain("rounded-full");
       expect(
         screen.queryByText(
-          "Location unavailable — you can still browse parking spots.",
+          "המיקום לא זמין — you can still browse parking spots.",
         ),
       ).not.toBeInTheDocument();
 
@@ -442,7 +442,7 @@ describe("ParkingMapMapLibre geolocation", () => {
     render(<ParkingMapMapLibre spots={[spot]} destination={destination} />);
 
     expect(
-      await screen.findByRole("button", { name: "Center on my location" }),
+      await screen.findByRole("button", { name: "מרכוז למיקום שלי" }),
     ).toBeInTheDocument();
   });
 
@@ -459,7 +459,7 @@ describe("ParkingMapMapLibre geolocation", () => {
     });
 
     await user.click(
-      await screen.findByRole("button", { name: "Center on my location" }),
+      await screen.findByRole("button", { name: "מרכוז למיקום שלי" }),
     );
 
     emitSharedTrusted({
@@ -494,14 +494,14 @@ describe("ParkingMapMapLibre geolocation", () => {
     });
 
     await user.click(
-      await screen.findByRole("button", { name: "Center on my location" }),
+      await screen.findByRole("button", { name: "מרכוז למיקום שלי" }),
     );
 
     emitSharedError("timeout");
 
     expect(
       await screen.findByTestId("current-location-unavailable-notice"),
-    ).toHaveTextContent("Current location is unavailable.");
+    ).toHaveTextContent("המיקום הנוכחי לא זמין.");
     expect(screen.getByTestId("base-map")).toBeInTheDocument();
   });
 
@@ -675,7 +675,7 @@ describe("ParkingMapMapLibre geolocation", () => {
 
     expect(applyErrorMock).toHaveBeenCalledWith("denied");
     expect(screen.getByTestId("base-map")).toBeInTheDocument();
-    expect(screen.queryByText(/Map is unavailable/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/המפה לא זמינה/i)).not.toBeInTheDocument();
     expect(mockMap.easeTo).not.toHaveBeenCalled();
     expect(mockBaseMapProps.center).toEqual([
       MAP_DEFAULT_CENTER_TEL_AVIV.lng,
@@ -754,7 +754,7 @@ describe("ParkingMapMapLibre geolocation", () => {
     mockMap.stop.mockClear();
 
     await user.click(
-      await screen.findByRole("button", { name: "Center on my location" }),
+      await screen.findByRole("button", { name: "מרכוז למיקום שלי" }),
     );
 
     expect(mockMap.easeTo).toHaveBeenCalledWith(
@@ -786,7 +786,7 @@ describe("ParkingMapMapLibre geolocation", () => {
     });
 
     const button = await screen.findByRole("button", {
-      name: "Center on my location",
+      name: "מרכוז למיקום שלי",
     });
 
     latestMapHandler("dragstart")?.({ originalEvent: { type: "pointerdown" } });
@@ -816,7 +816,7 @@ describe("ParkingMapMapLibre geolocation", () => {
     });
 
     await user.click(
-      await screen.findByRole("button", { name: "Center on my location" }),
+      await screen.findByRole("button", { name: "מרכוז למיקום שלי" }),
     );
     expect(() => {
       emitSharedTrusted(deviceFix(32.1, 34.8));
@@ -849,7 +849,7 @@ describe("ParkingMapMapLibre geolocation", () => {
     mockMap.easeTo.mockClear();
 
     await user.click(
-      await screen.findByRole("button", { name: "Center on my location" }),
+      await screen.findByRole("button", { name: "מרכוז למיקום שלי" }),
     );
     expect(mockMap.easeTo).toHaveBeenCalledWith(
       expect.objectContaining({ center: [34.782, 32.085] }),
@@ -858,7 +858,7 @@ describe("ParkingMapMapLibre geolocation", () => {
     emitSharedError("timeout");
 
     expect(screen.getByTestId("base-map")).toBeInTheDocument();
-    expect(screen.queryByText(/Map is unavailable/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/המפה לא זמינה/i)).not.toBeInTheDocument();
     expect(
       screen.queryByTestId("current-location-unavailable-notice"),
     ).not.toBeInTheDocument();

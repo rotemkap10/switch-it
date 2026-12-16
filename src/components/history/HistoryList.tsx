@@ -58,7 +58,7 @@ export function HistoryList({
       const result = await loadMoreHistory(cursor);
       if (!result.ok) {
         setLoadError(
-          result.error ?? "Couldn’t load more handoffs. Please try again.",
+          result.error ?? "לא הצלחנו לטעון עוד מסירות. נסו שוב.",
         );
         return;
       }
@@ -76,9 +76,9 @@ export function HistoryList({
         className="rounded-[var(--radius-card)] border border-border bg-surface px-4 py-8 text-center"
         data-testid="history-empty"
       >
-        <p className="text-base font-semibold text-foreground">No activity yet</p>
+        <p className="text-base font-semibold text-foreground">אין עדיין פעילות</p>
         <p className="mt-1 text-sm text-muted">
-          Parking handoffs you share or find will show up here.
+          מסירות חניה שתשתפו או תמצאו יופיעו כאן.
         </p>
       </div>
     );
@@ -104,7 +104,7 @@ export function HistoryList({
       ))}
 
       {loadError ? (
-        <Alert tone="error" title="Couldn’t load more">
+        <Alert tone="error" title="לא הצלחנו לטעון עוד">
           {loadError}
         </Alert>
       ) : null}
@@ -119,7 +119,7 @@ export function HistoryList({
           onClick={onLoadMore}
           data-testid="history-load-more"
         >
-          {pending ? "Loading…" : "Load more"}
+          {pending ? "טוענים…" : "הצגת עוד"}
         </Button>
       ) : null}
     </div>

@@ -16,9 +16,9 @@ export function AuthRouteLoadingChrome({
     <main className="auth-page" data-testid={testId} data-layout="auth">
       <AuthBrand />
       <BrandedLoadingState
-        label="Loading…"
+        label="טוענים…"
         variant="page"
-        ariaLabel="Loading page"
+        ariaLabel="הדף נטען"
         className="min-h-[12rem] flex-1"
       />
     </main>

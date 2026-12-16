@@ -33,9 +33,9 @@ vi.mock("@/components/spots/CancelSpotButton", () => ({
     >
       {claimed
         ? handoffStarted
-          ? "Leave without handoff"
-          : "Cancel handoff"
-        : "Cancel spot"}
+          ? "יציאה בלי מסירה"
+          : "ביטול המסירה"
+        : "ביטול החניה"}
     </button>
   ),
 }));
@@ -43,7 +43,7 @@ vi.mock("@/components/spots/CancelSpotButton", () => ({
 vi.mock("@/components/spots/StartHandoffNowButton", () => ({
   StartHandoffNowButton: ({ spotId }: { spotId: string }) => (
     <button type="button" data-testid="start-handoff-now" data-spot-id={spotId}>
-      I’m leaving now
+      יוצאים עכשיו
     </button>
   ),
 }));
@@ -51,7 +51,7 @@ vi.mock("@/components/spots/StartHandoffNowButton", () => ({
 vi.mock("@/components/spots/ExtendHandoffWaitButton", () => ({
   ExtendHandoffWaitButton: ({ claimId }: { claimId: string }) => (
     <button type="button" data-testid="extend-handoff-wait" data-claim-id={claimId}>
-      Wait 2 more min
+      להמתין עוד 2 דק׳
     </button>
   ),
 }));
@@ -59,15 +59,15 @@ vi.mock("@/components/spots/ExtendHandoffWaitButton", () => ({
 vi.mock("@/components/map/CompleteHandoffForm", () => ({
   CompleteHandoffForm: ({ claimId }: { claimId: string }) => (
     <form data-testid="complete-handoff-form" data-claim-id={claimId}>
-      <p>Confirm the arriving vehicle</p>
-      <label htmlFor={`plate_suffix_${claimId}`}>Last 2 digits</label>
+      <p>אימות הרכב שהגיע</p>
+      <label htmlFor={`plate_suffix_${claimId}`}>2 ספרות אחרונות</label>
       <input
         id={`plate_suffix_${claimId}`}
         data-testid="plate-suffix-input"
         maxLength={2}
         inputMode="numeric"
       />
-      <button type="button">Confirm handoff</button>
+      <button type="button">אישור המסירה</button>
     </form>
   ),
 }));
@@ -190,7 +190,7 @@ type LiveLocationMock = {
 const liveLocationState = vi.hoisted(
   (): LiveLocationMock => ({
     freshness: "waiting",
-    statusLabel: "Waiting for driver location",
+    statusLabel: "ממתינים למיקום הנהג",
     updatedLabel: "Waiting",
     pauseHint: null,
     location: null,
@@ -242,8 +242,8 @@ const seekerVehicle = {
 
 describe("publisherSpotTitleLabel", () => {
   it("falls back when address is missing", () => {
-    expect(publisherSpotTitleLabel(null)).toBe("Exact location marked on map");
-    expect(publisherSpotTitleLabel("  ")).toBe("Exact location marked on map");
+    expect(publisherSpotTitleLabel(null)).toBe("המיקום המדויק מסומן במפה");
+    expect(publisherSpotTitleLabel("  ")).toBe("המיקום המדויק מסומן במפה");
     expect(publisherSpotTitleLabel("Dizengoff 50")).toBe("Dizengoff 50");
   });
 });
@@ -255,7 +255,7 @@ describe("PublisherSpotCard", () => {
     sessionStore.clear();
     resetSessionHandoffAnimationForTests();
     liveLocationState.freshness = "waiting";
-    liveLocationState.statusLabel = "Waiting for driver location";
+    liveLocationState.statusLabel = "ממתינים למיקום הנהג";
     liveLocationState.updatedLabel = "Waiting";
     liveLocationState.pauseHint = null;
     liveLocationState.location = null;
@@ -357,7 +357,7 @@ describe("PublisherSpotCard", () => {
       "data-expires",
       baseSpot.expires_at,
     );
-    expect(screen.getByRole("button", { name: "Cancel spot" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ביטול החניה" })).toBeInTheDocument();
   });
 
   it("lets the publisher start the handoff before the estimated departure", () => {
@@ -383,11 +383,11 @@ describe("PublisherSpotCard", () => {
       "scheduled",
     );
     expect(screen.getByTestId("start-handoff-now")).toHaveTextContent(
-      "I’m leaving now",
+      "יוצאים עכשיו",
     );
     expect(screen.queryByTestId("extend-handoff-wait")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Cancel handoff" }),
+      screen.getByRole("button", { name: "ביטול המסירה" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "I’m leaving" }),
@@ -442,7 +442,7 @@ describe("PublisherSpotCard", () => {
     expect(screen.getByText(PUBLISHER_WAITING_STATUS)).toBeInTheDocument();
     expect(screen.queryByTestId("start-handoff-now")).not.toBeInTheDocument();
     expect(screen.queryByTestId("extend-handoff-wait")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Cancel spot" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ביטול החניה" })).toBeInTheDocument();
     expect(screen.getByTestId("handoff-window-countdown")).toHaveAttribute(
       "data-started",
       "2026-08-04T22:42:00.000Z",
@@ -528,11 +528,11 @@ describe("PublisherSpotCard", () => {
     );
 
     expect(screen.getByTestId("extend-handoff-wait")).toHaveTextContent(
-      "Wait 2 more min",
+      "להמתין עוד 2 דק׳",
     );
     expect(screen.queryByTestId("start-handoff-now")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Leave without handoff" }),
+      screen.getByRole("button", { name: "יציאה בלי מסירה" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "I’m leaving" }),
@@ -593,7 +593,7 @@ describe("PublisherSpotCard", () => {
       />,
     );
 
-    expect(screen.getByText("Exact location marked on map")).toBeInTheDocument();
+    expect(screen.getByText("המיקום המדויק מסומן במפה")).toBeInTheDocument();
   });
 
   it("orders claimed glanceable info before code and cancel", () => {
@@ -627,13 +627,13 @@ describe("PublisherSpotCard", () => {
       ),
     ).not.toBeInTheDocument();
     expect(screen.getByTestId("publisher-claimed-instruction")).toHaveTextContent(
-      "Waiting for driver location",
+      "ממתינים למיקום הנהג",
     );
     expect(screen.getByTestId("handoff-window-countdown")).toBeInTheDocument();
     expect(screen.queryByTestId("publisher-parking-context")).not.toBeInTheDocument();
     expect(screen.queryByTestId("publisher-spot-preview-map")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Confirm handoff" }),
+      screen.queryByRole("button", { name: "אישור המסירה" }),
     ).not.toBeInTheDocument();
   });
 
@@ -660,12 +660,12 @@ describe("PublisherSpotCard", () => {
       />,
     );
 
-    expect(screen.queryByText("Look for this vehicle")).not.toBeInTheDocument();
+    expect(screen.queryByText("חפשו את הרכב הזה")).not.toBeInTheDocument();
     expect(screen.getByTestId("handoff-vehicle-section")).toHaveAttribute(
       "data-compact",
       "false",
     );
-    expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent("Red");
+    expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent("אדום");
     expect(screen.getByText("Mazda 3")).toBeInTheDocument();
     const identity = screen.getByTestId("vehicle-identity-card");
     expect(identity).toHaveAttribute("data-compact", "false");
@@ -712,8 +712,8 @@ describe("PublisherSpotCard", () => {
       />,
     );
 
-    expect(screen.queryByText("Look for this vehicle")).not.toBeInTheDocument();
-    expect(screen.queryByText("Red")).not.toBeInTheDocument();
+    expect(screen.queryByText("חפשו את הרכב הזה")).not.toBeInTheDocument();
+    expect(screen.queryByText("אדום")).not.toBeInTheDocument();
     expect(screen.queryByText("Handoff code")).not.toBeInTheDocument();
     expect(screen.queryByTestId("publisher-plate-handoff-note")).not.toBeInTheDocument();
   });
@@ -728,7 +728,7 @@ describe("PublisherSpotCard", () => {
       />,
     );
 
-    expect(screen.queryByText("Look for this vehicle")).not.toBeInTheDocument();
+    expect(screen.queryByText("חפשו את הרכב הזה")).not.toBeInTheDocument();
     const identity = screen.getByTestId("vehicle-identity-card");
     expect(identity).toHaveAttribute("data-compact", "false");
     expect(identity).toHaveAttribute("data-layout", "stacked");
@@ -753,13 +753,13 @@ describe("PublisherSpotCard", () => {
       />,
     );
 
-    expect(screen.queryByText("Look for this vehicle")).not.toBeInTheDocument();
+    expect(screen.queryByText("חפשו את הרכב הזה")).not.toBeInTheDocument();
     expect(screen.getByTestId("handoff-vehicle-section")).toHaveAttribute(
       "data-compact",
       "false",
     );
     expect(
-      screen.getByText("Vehicle details not added yet"),
+      screen.getByText("עדיין לא נוספו פרטי רכב"),
     ).toBeInTheDocument();
   });
 
@@ -774,7 +774,7 @@ describe("PublisherSpotCard", () => {
 
     expect(screen.queryByTestId("publisher-parking-context")).not.toBeInTheDocument();
     expect(screen.getByTestId("publisher-live-progress")).toBeInTheDocument();
-    expect(screen.queryByText("Exact location marked on map")).not.toBeInTheDocument();
+    expect(screen.queryByText("המיקום המדויק מסומן במפה")).not.toBeInTheDocument();
   });
 
   it("does not show plate verification before the publisher starts the handoff", () => {
@@ -798,7 +798,7 @@ describe("PublisherSpotCard", () => {
 
     expect(screen.queryByTestId("complete-handoff-form")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Confirm handoff" }),
+      screen.queryByRole("button", { name: "אישור המסירה" }),
     ).not.toBeInTheDocument();
     expect(screen.getByTestId("start-handoff-now")).toBeInTheDocument();
     expect(screen.getByText("76-543-**")).toBeInTheDocument();
@@ -824,8 +824,8 @@ describe("PublisherSpotCard", () => {
       />,
     );
 
-    expect(screen.getByText("Confirm the arriving vehicle")).toBeInTheDocument();
-    expect(screen.getByText("Last 2 digits")).toBeInTheDocument();
+    expect(screen.getByText("אימות הרכב שהגיע")).toBeInTheDocument();
+    expect(screen.getByText("2 ספרות אחרונות")).toBeInTheDocument();
     expect(screen.getByTestId("plate-suffix-input")).toHaveAttribute(
       "maxLength",
       "2",
@@ -835,7 +835,7 @@ describe("PublisherSpotCard", () => {
       "numeric",
     );
     expect(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /Complete handoff/i }),
@@ -843,7 +843,7 @@ describe("PublisherSpotCard", () => {
     expect(screen.queryByLabelText("Handoff code")).not.toBeInTheDocument();
     expect(screen.getByText("76-543-**")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Leave without handoff" }),
+      screen.getByRole("button", { name: "יציאה בלי מסירה" }),
     ).toBeInTheDocument();
   });
 
@@ -875,8 +875,8 @@ describe("PublisherSpotCard", () => {
 
   it("renders live freshness and keeps last-known progress during pause", () => {
     liveLocationState.freshness = "paused";
-    liveLocationState.statusLabel = "Live location paused";
-    liveLocationState.updatedLabel = "Last update 28 seconds ago";
+    liveLocationState.statusLabel = "שיתוף המיקום מושהה";
+    liveLocationState.updatedLabel = "עדכון אחרון לפני 28 שניות";
     liveLocationState.pauseHint = LIVE_LOCATION_PAUSE_WHILE_NAVIGATING;
     liveLocationState.location = {
       latitude: 32.09114,
@@ -896,27 +896,27 @@ describe("PublisherSpotCard", () => {
     );
 
     expect(screen.getByTestId("publisher-live-status")).toHaveTextContent(
-      "Live location paused",
+      "שיתוף המיקום מושהה",
     );
     expect(screen.getByTestId("publisher-live-pause-hint")).toHaveTextContent(
       LIVE_LOCATION_PAUSE_WHILE_NAVIGATING,
     );
     expect(screen.getByTestId("publisher-live-updated")).toHaveTextContent(
-      "Last update 28 seconds ago",
+      "עדכון אחרון לפני 28 שניות",
     );
     expect(screen.getByTestId("publisher-live-progress-map")).toHaveAttribute(
       "data-has-seeker",
       "true",
     );
     expect(screen.getByTestId("publisher-driver-distance")).toHaveTextContent(
-      /Driver is about \d+ m away/,
+      /הנהג במרחק של כ-\d+ מ׳/,
     );
   });
 
   it("renders delayed and unavailable live-location copy", () => {
     liveLocationState.freshness = "delayed";
-    liveLocationState.statusLabel = "Location update delayed";
-    liveLocationState.updatedLabel = "Updated 14 seconds ago";
+    liveLocationState.statusLabel = "עדכון המיקום מתעכב";
+    liveLocationState.updatedLabel = "עודכן לפני 14 שניות";
     liveLocationState.location = {
       latitude: 32.09114,
       longitude: 34.7818,
@@ -935,15 +935,15 @@ describe("PublisherSpotCard", () => {
     );
 
     expect(screen.getByTestId("publisher-live-status")).toHaveTextContent(
-      "Location update delayed",
+      "עדכון המיקום מתעכב",
     );
     expect(screen.getByTestId("publisher-live-updated")).toHaveTextContent(
-      "Updated 14 seconds ago",
+      "עודכן לפני 14 שניות",
     );
 
     liveLocationState.freshness = "unavailable";
-    liveLocationState.statusLabel = "Live location temporarily unavailable";
-    liveLocationState.updatedLabel = "Last update 28 seconds ago";
+    liveLocationState.statusLabel = "מיקום הנהג לא זמין כרגע";
+    liveLocationState.updatedLabel = "עדכון אחרון לפני 28 שניות";
     rerender(
       <PublisherSpotCard
         spot={{ ...baseSpot, status: "claimed" }}
@@ -953,7 +953,7 @@ describe("PublisherSpotCard", () => {
     );
 
     expect(screen.getByTestId("publisher-live-status")).toHaveTextContent(
-      "Live location temporarily unavailable",
+      "מיקום הנהג לא זמין כרגע",
     );
     expect(screen.getByTestId("publisher-live-progress-map")).toHaveAttribute(
       "data-has-seeker",
@@ -966,8 +966,8 @@ describe("PublisherSpotCard", () => {
       now: new Date("2026-08-04T22:46:00.000Z"),
     });
     liveLocationState.freshness = "live";
-    liveLocationState.statusLabel = "Live location";
-    liveLocationState.updatedLabel = "Updated just now";
+    liveLocationState.statusLabel = "מיקום בזמן אמת";
+    liveLocationState.updatedLabel = "עודכן עכשיו";
     liveLocationState.location = {
       latitude: 32.0856,
       longitude: 34.7818,
@@ -1000,10 +1000,10 @@ describe("PublisherSpotCard", () => {
       screen.getByText(PUBLISHER_CLAIMED_NEARBY_INSTRUCTION),
     ).toBeInTheDocument();
     expect(screen.getByTestId("publisher-driver-distance")).toHaveTextContent(
-      "Driver is nearby",
+      "הנהג קרוב",
     );
     expect(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /Complete handoff/i }),

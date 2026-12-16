@@ -9,8 +9,8 @@ import {
   isStaleClientBuildError,
   recoverFromStaleClientBuildOnce,
   resetStaleClientBuildRecoveryForTests,
-  sanitizeClientErrorText,
   setStaleClientBuildReloadForTests,
+  STALE_CLIENT_BUILD_RECOVERY_COOLDOWN_MS,
   STALE_CLIENT_BUILD_RECOVERY_KEY,
 } from "@/lib/navigation/stale-client-build";
 
@@ -66,13 +66,31 @@ describe("stale client build recovery", () => {
 
     expect(recoverFromStaleClientBuildOnce()).toBe(true);
     expect(reload).toHaveBeenCalledTimes(1);
-    expect(sessionStorage.getItem(STALE_CLIENT_BUILD_RECOVERY_KEY)).toBe(
-      "attempted",
-    );
 
     expect(canRecoverFromStaleClientBuild()).toBe(false);
     expect(recoverFromStaleClientBuildOnce()).toBe(false);
     expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it("recovers again from a later deploy once the cooldown has passed", () => {
+    expect(recoverFromStaleClientBuildOnce()).toBe(true);
+    sessionStorage.setItem(
+      STALE_CLIENT_BUILD_RECOVERY_KEY,
+      String(Date.now() - STALE_CLIENT_BUILD_RECOVERY_COOLDOWN_MS),
+    );
+
+    expect(recoverFromStaleClientBuildOnce()).toBe(true);
+    expect(reload).toHaveBeenCalledTimes(2);
+  });
+
+  it("detects a Server Action that no longer exists after a deploy", () => {
+    expect(
+      isStaleClientBuildError(
+        new Error(
+          'Server Action "40ab12" was not found on the server. \nRead more: https://nextjs.org/docs/messages/failed-to-find-server-action',
+        ),
+      ),
+    ).toBe(true);
   });
 
   it("does not auto-reload an unrelated exception", () => {
@@ -102,14 +120,6 @@ describe("stale client build recovery", () => {
     );
     expect(reload).toHaveBeenCalledTimes(1);
     unsub();
-  });
-
-  it("strips query strings from diagnostic URLs", () => {
-    expect(
-      sanitizeClientErrorText(
-        "Failed https://app.example/_next/static/chunk.js?token=secret-value",
-      ),
-    ).toBe("Failed https://app.example/_next/static/chunk.js");
   });
 });
 

@@ -35,7 +35,7 @@ export function LeaveTimeSlider({
           id="leave-time-label"
           className="text-sm font-semibold text-foreground"
         >
-          When will you leave?
+          מתי יוצאים?
         </p>
         <p
           className="text-lg font-semibold tabular-nums text-foreground"
@@ -73,8 +73,8 @@ export function LeaveTimeSlider({
       </div>
 
       <div className="flex justify-between text-xs text-muted">
-        <span>Now</span>
-        <span>10 min</span>
+        <span>עכשיו</span>
+        <span>10 דק׳</span>
       </div>
 
       {error ? (

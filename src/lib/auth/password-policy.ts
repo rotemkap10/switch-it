@@ -8,14 +8,14 @@ export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 72;
 
 export const PASSWORD_POLICY_SUMMARY =
-  "Password must contain at least 8 characters, including uppercase, lowercase, a number, and a special character.";
+  "הסיסמה צריכה לכלול לפחות 8 תווים, ובהם אות גדולה ואות קטנה באנגלית, ספרה ותו מיוחד.";
 
 /** Concise hint for set-new-password (no live checklist). */
 export const PASSWORD_POLICY_HINT =
-  "8+ characters with uppercase, lowercase, a number, and a special character.";
+  "לפחות 8 תווים, עם אות גדולה ואות קטנה באנגלית, ספרה ותו מיוחד.";
 
 export const WEAK_PASSWORD_GENERIC_MESSAGE =
-  "Your password does not meet the security requirements.";
+  "הסיסמה לא עומדת בדרישות האבטחה.";
 
 export type PasswordRequirementId =
   | "length"
@@ -41,27 +41,27 @@ export function evaluatePasswordRequirements(
   return [
     {
       id: "length",
-      label: "8+ characters",
+      label: "לפחות 8 תווים",
       met: password.length >= PASSWORD_MIN_LENGTH,
     },
     {
       id: "lowercase",
-      label: "Lowercase letter",
+      label: "אות קטנה באנגלית",
       met: /[a-z]/.test(password),
     },
     {
       id: "uppercase",
-      label: "Uppercase letter",
+      label: "אות גדולה באנגלית",
       met: /[A-Z]/.test(password),
     },
     {
       id: "digit",
-      label: "Number",
+      label: "ספרה",
       met: /\d/.test(password),
     },
     {
       id: "special",
-      label: "Special character",
+      label: "תו מיוחד",
       met: hasSpecialCharacter(password),
     },
   ];
@@ -80,7 +80,7 @@ export function isPasswordPolicySatisfied(password: string): boolean {
  */
 export function describePasswordPolicyFailure(password: string): string | null {
   if (password.length > PASSWORD_MAX_LENGTH) {
-    return `Password must be at most ${PASSWORD_MAX_LENGTH} characters.`;
+    return `הסיסמה יכולה לכלול עד ${PASSWORD_MAX_LENGTH} תווים.`;
   }
 
   const unmet = evaluatePasswordRequirements(password).filter(
@@ -96,11 +96,11 @@ export function describePasswordPolicyFailure(password: string): string | null {
 
   const labels = unmet.map((item) => item.label.toLowerCase());
   if (labels.length === 1) {
-    return `Password needs: ${labels[0]}.`;
+    return `חסר בסיסמה: ${labels[0]}.`;
   }
   const head = labels.slice(0, -1).join(", ");
   const tail = labels[labels.length - 1];
-  return `Password needs: ${head}, and ${tail}.`;
+  return `חסרים בסיסמה: ${head} ו${tail}.`;
 }
 
 type AuthErrorLike = {
@@ -152,22 +152,22 @@ export function mapWeakPasswordError(
     : [];
 
   if (reasons.includes("pwned")) {
-    return "That password appears in known data breaches. Choose a different password.";
+    return "הסיסמה הזו הופיעה בדליפות מידע מוכרות. בחרו סיסמה אחרת.";
   }
 
   const parts: string[] = [];
   if (reasons.includes("length")) {
-    parts.push("at least 8 characters");
+    parts.push("לפחות 8 תווים");
   }
   if (reasons.includes("characters")) {
-    parts.push("uppercase, lowercase, a number, and a special character");
+    parts.push("אות גדולה ואות קטנה באנגלית, ספרה ותו מיוחד");
   }
 
   if (parts.length === 1) {
-    return `Your password does not meet the security requirements. It needs ${parts[0]}.`;
+    return `הסיסמה לא עומדת בדרישות האבטחה. היא צריכה לכלול ${parts[0]}.`;
   }
   if (parts.length > 1) {
-    return `Your password does not meet the security requirements. It needs ${parts.join(", and ")}.`;
+    return `הסיסמה לא עומדת בדרישות האבטחה. היא צריכה לכלול ${parts.join(", וגם ")}.`;
   }
 
   return WEAK_PASSWORD_GENERIC_MESSAGE;

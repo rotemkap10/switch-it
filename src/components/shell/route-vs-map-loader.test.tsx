@@ -19,10 +19,10 @@ describe("route vs embedded map loaders", () => {
     // full-page route overlay exists in production (separate provider).
     expect(screen.getByTestId("arrived-shell")).toBeInTheDocument();
     expect(screen.getAllByTestId("branded-loading-car")).toHaveLength(2);
-    expect(screen.getByText("Loading the map…")).toBeInTheDocument();
-    expect(screen.getAllByText("Loading…").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("טוענים את המפה…")).toBeInTheDocument();
+    expect(screen.getAllByText("טוענים…").length).toBeGreaterThanOrEqual(1);
 
-    const mapStatus = screen.getByLabelText("Loading map");
+    const mapStatus = screen.getByLabelText("המפה נטענת");
     expect(mapStatus).toHaveAttribute("data-variant", "compact");
   });
 });

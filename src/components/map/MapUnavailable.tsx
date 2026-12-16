@@ -25,13 +25,13 @@ export function MapUnavailable({
         <div className="flex flex-col gap-2">
           <p className="text-sm font-semibold text-foreground">
             {isConfig
-              ? "Map is unavailable"
-              : "Map is temporarily unavailable"}
+              ? "המפה לא זמינה"
+              : "המפה לא זמינה כרגע"}
           </p>
           <p className="text-sm text-muted">
             {isConfig
-              ? "We couldn’t load the map tiles. Please check your configuration and try again."
-              : "We couldn’t load the map right now. Check your connection and try again."}
+              ? "לא הצלחנו לטעון את המפה. בדקו את ההגדרות ונסו שוב."
+              : "לא הצלחנו לטעון את המפה. בדקו את החיבור ונסו שוב."}
           </p>
         </div>
         {onRetry && !isConfig ? (
@@ -41,7 +41,7 @@ export function MapUnavailable({
             onClick={onRetry}
             data-testid="map-unavailable-retry"
           >
-            Try again
+            לנסות שוב
           </button>
         ) : null}
       </div>

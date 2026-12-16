@@ -70,11 +70,11 @@ describe("SeekerHandoffTerminalController", () => {
       "data-kind",
       "publisher_cancelled",
     );
-    expect(screen.getByText("Handoff cancelled")).toBeInTheDocument();
+    expect(screen.getByText("המסירה בוטלה")).toBeInTheDocument();
     expect(
-      screen.getByText("The publisher cancelled the spot."),
+      screen.getByText("מי שפרסם את החניה ביטל אותה."),
     ).toBeInTheDocument();
-    expect(screen.getByText("No credits were transferred.")).toBeInTheDocument();
+    expect(screen.getByText("לא עברו קרדיטים.")).toBeInTheDocument();
     expect(navigation.replace).toHaveBeenCalledWith("/map");
   });
 
@@ -112,8 +112,8 @@ describe("SeekerHandoffTerminalController", () => {
       "data-kind",
       "expired",
     );
-    expect(screen.getByText("Handoff expired")).toBeInTheDocument();
-    expect(screen.getByText("The handoff window ended.")).toBeInTheDocument();
+    expect(screen.getByText("זמן המסירה נגמר")).toBeInTheDocument();
+    expect(screen.getByText("המסירה לא הושלמה בזמן.")).toBeInTheDocument();
     expect(navigation.replace).toHaveBeenCalledWith("/map");
   });
 });

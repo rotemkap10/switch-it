@@ -11,7 +11,7 @@ function LogoutSubmitButton() {
 
   return (
     <Button type="submit" variant="secondary" loading={pending} disabled={pending}>
-      {pending ? "Signing out…" : "Log out"}
+      {pending ? "מתנתקים…" : "התנתקות"}
     </Button>
   );
 }

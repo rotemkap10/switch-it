@@ -1,11 +1,4 @@
-const TOKEN_KEYS = new Set([
-  "token",
-  "accessToken",
-  "authorization",
-  "jwt",
-  "apikey",
-  "publishableKey",
-]);
+import { REDACTED_LOG_KEYS } from "@/lib/location/redacted-log-keys";
 
 /**
  * Publisher-side live location receive diagnostics.
@@ -16,7 +9,7 @@ export function logHandoffLiveReceiver(
   fields: Record<string, unknown> = {},
 ): void {
   const parts = Object.entries(fields)
-    .filter(([key, value]) => !TOKEN_KEYS.has(key) && value != null && value !== "")
+    .filter(([key, value]) => !REDACTED_LOG_KEYS.has(key) && value != null && value !== "")
     .map(([key, value]) => `${key}=${String(value)}`);
   const message = parts.length
     ? `[switch-it:handoff-live-receiver] ${stage} ${parts.join(" ")}`

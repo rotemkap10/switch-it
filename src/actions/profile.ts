@@ -10,6 +10,10 @@ import { flattenFieldErrors } from "@/lib/feedback/flatten-field-errors";
 import { withFeedbackQuery } from "@/lib/feedback/success-keys";
 import { updateDisplayNameSchema } from "@/lib/validations/profile";
 import { updateVehicleSchema } from "@/lib/validations/vehicle";
+import {
+  saveVehicle,
+  VEHICLE_SELECT_WITH_VERIFICATION,
+} from "@/lib/vehicle/save-vehicle";
 
 export type ProfileActionState = {
   error?: string;
@@ -31,6 +35,7 @@ export type VehicleActionState = {
     vehicle_year?: number | null;
     vehicle_color: string | null;
     vehicle_type: string | null;
+    plate_verified_at?: string | null;
   } | null;
 };
 
@@ -48,7 +53,7 @@ export async function updateDisplayName(
 
   return runHandoffAction(
     "update_display_name",
-    "Could not update display name.",
+    "לא הצלחנו לעדכן את שם התצוגה.",
     {},
     async () => {
       const { display_name } = parsed.data;
@@ -62,7 +67,7 @@ export async function updateDisplayName(
         .single();
 
       if (error || !data) {
-        const mapped = mapAppError(error, "Could not update display name.");
+        const mapped = mapAppError(error, "לא הצלחנו לעדכן את שם התצוגה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 
@@ -95,31 +100,35 @@ export async function updateVehicle(
 
   return runHandoffAction(
     "update_vehicle",
-    "Could not update vehicle details.",
+    "לא הצלחנו לעדכן את פרטי הרכב.",
     {},
     async () => {
       const { supabase, user } = await requireUser();
-      const vehicle = parsed.data;
       const completeSetup = formData.get("complete_setup") === "1";
+
+      const saved = await saveVehicle(
+        supabase,
+        user.id,
+        parsed.data,
+        String(formData.get("vin_suffix") ?? ""),
+      );
+
+      if (!saved.ok) {
+        return {
+          error: saved.error,
+          errorCode: saved.errorCode,
+          fieldErrors: saved.fieldErrors,
+        };
+      }
 
       const { data, error } = await supabase
         .from("profiles")
-        .update({
-          license_plate: vehicle.license_plate,
-          vehicle_make: vehicle.vehicle_make,
-          vehicle_model: vehicle.vehicle_model,
-          vehicle_year: vehicle.vehicle_year,
-          vehicle_color: vehicle.vehicle_color,
-          vehicle_type: vehicle.vehicle_type,
-        })
+        .select(VEHICLE_SELECT_WITH_VERIFICATION)
         .eq("id", user.id)
-        .select(
-          "license_plate, vehicle_make, vehicle_model, vehicle_year, vehicle_color, vehicle_type",
-        )
         .single();
 
       if (error || !data) {
-        const mapped = mapAppError(error, "Could not update vehicle details.");
+        const mapped = mapAppError(error, "לא הצלחנו לעדכן את פרטי הרכב.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 

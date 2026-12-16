@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Switch It</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #dff4ff;
+        color: #0b1220;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Noto Sans Hebrew", Arial, sans-serif;
+        padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+      }
+      main {
+        max-width: 22rem;
+        text-align: center;
+      }
+      h1 {
+        font-size: 1.35rem;
+        margin: 0 0 0.5rem;
+      }
+      p {
+        margin: 0 0 1.5rem;
+        line-height: 1.6;
+        color: #3b4a5f;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.8rem 2rem;
+        background: #1597e5;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>אין חיבור לאינטרנט</h1>
+      <p>Switch It צריכה חיבור כדי להציג חניות ומסירות. בדקו את החיבור ונסו שוב.</p>
+      <button type="button" id="retry">ניסיון חוזר</button>
+    </main>
+    <script src="app-url.js"></script>
+    <script>
+      document.getElementById("retry").addEventListener("click", function () {
+        var url = window.SWITCH_IT_APP_URL;
+        if (url) {
+          window.location.href = url;
+        } else {
+          window.location.reload();
+        }
+      });
+    </script>
+  </body>
+</html>

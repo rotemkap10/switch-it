@@ -1,3 +1,4 @@
+import { isolateLtr } from "@/lib/format/bidi";
 import { VEHICLE_COLOR_LABELS } from "@/lib/vehicle/colors";
 import {
   isCompleteHandoffVehicle,
@@ -22,5 +23,5 @@ export function formatOwnVehicleReciprocalLine(
   if (!plate) {
     return null;
   }
-  return `They are looking for your ${color} ${identity}, plate ${plate}.`;
+  return `הנהג מחפש את הרכב שלכם: ${identity}, צבע ${color}, מספר רכב ${isolateLtr(plate)}.`;
 }

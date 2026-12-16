@@ -20,10 +20,10 @@ describe("claim action confirmations", () => {
   it("shows plate-digit verification without revealing expected digits", async () => {
     render(<FeedbackShell><CompleteHandoffForm claimId={claimId} /></FeedbackShell>);
 
-    expect(screen.getByText("Confirm the arriving vehicle")).toBeInTheDocument();
+    expect(screen.getByText("אימות הרכב שהגיע")).toBeInTheDocument();
     expect(screen.queryByText("Handoff code")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Confirm handoff" }),
+      screen.getByRole("button", { name: "אישור המסירה" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("Complete the handoff")).not.toBeInTheDocument();
     expect(screen.queryByText(/^\d{5}$/)).not.toBeInTheDocument();
@@ -40,34 +40,34 @@ describe("claim action confirmations", () => {
     render(<FeedbackShell><CancelClaimButton claimId={claimId} /></FeedbackShell>);
 
     const release = screen.getByTestId("cancel-claim-trigger");
-    expect(release).toHaveTextContent("Release spot");
+    expect(release).toHaveTextContent("ויתור על החניה");
     expect(screen.queryByTestId("cancel-claim-confirm")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Release spot" }));
+    await user.click(screen.getByRole("button", { name: "ויתור על החניה" }));
 
     const dialog = await screen.findByTestId("cancel-claim-confirm");
     expect(dialog).toHaveAttribute("role", "dialog");
     expect(dialog.parentElement?.parentElement).toBe(document.body);
     expect(
-      screen.getByRole("heading", { name: "Why are you releasing the spot?" }),
+      screen.getByRole("heading", { name: "למה מוותרים על החניה?" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "Found another spot" })).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "Can't make it" })).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "Too far" })).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "Other" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "מצאתי חניה אחרת" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "לא אספיק להגיע" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "רחוק מדי" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "סיבה אחרת" })).toBeInTheDocument();
     expect(
-      screen.queryByRole("radio", { name: "Someone else took the spot" }),
+      screen.queryByRole("radio", { name: "מישהו אחר תפס את החניה" }),
     ).not.toBeInTheDocument();
 
-    const confirm = within(dialog).getByRole("button", { name: "Release spot" });
+    const confirm = within(dialog).getByRole("button", { name: "ויתור על החניה" });
     expect(confirm).toBeDisabled();
     expect(dialog.querySelector('input[name="claim_id"]')).toHaveValue(claimId);
     expect(cancelClaimMock).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole("radio", { name: "Too far" }));
-    expect(within(dialog).getByRole("button", { name: "Release spot" })).toBeEnabled();
+    await user.click(screen.getByRole("radio", { name: "רחוק מדי" }));
+    expect(within(dialog).getByRole("button", { name: "ויתור על החניה" })).toBeEnabled();
 
-    await user.click(screen.getByRole("button", { name: "Keep handoff" }));
+    await user.click(screen.getByRole("button", { name: "להמשיך במסירה" }));
     expect(screen.queryByTestId("cancel-claim-confirm")).not.toBeInTheDocument();
     expect(cancelClaimMock).not.toHaveBeenCalled();
   });

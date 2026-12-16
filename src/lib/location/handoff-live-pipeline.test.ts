@@ -99,7 +99,7 @@ describe("handoff live-location pipeline contracts", () => {
     const android = readFileSync(
       resolve(
         root,
-        "native/handoff-background-location/android/src/main/java/il/ac/runi/switchit/handoff/HandoffLocationForegroundService.java",
+        "native/handoff-background-location/android/src/main/java/com/getswitchit/app/handoff/HandoffLocationForegroundService.java",
       ),
       "utf8",
     );
@@ -234,7 +234,7 @@ describe("handoff live-location pipeline contracts", () => {
     const android = readFileSync(
       resolve(
         root,
-        "native/handoff-background-location/android/src/main/java/il/ac/runi/switchit/handoff/HandoffLocationForegroundService.java",
+        "native/handoff-background-location/android/src/main/java/com/getswitchit/app/handoff/HandoffLocationForegroundService.java",
       ),
       "utf8",
     );
@@ -284,7 +284,7 @@ describe("handoff live-location pipeline contracts", () => {
       resolve(root, "src/lib/map/publisher-live-map-sources.ts"),
       "utf8",
     );
-    expect(map).toContain("Recenter");
+    expect(map).toContain("מרכוז");
     expect(map).toContain("CurrentLocationControl");
     expect(map).not.toContain(">Follow<");
     expect(sources).toContain("SEEKER_MARKER_IMAGE_IDS.seekerLive");

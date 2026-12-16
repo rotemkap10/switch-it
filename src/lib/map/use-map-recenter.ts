@@ -9,9 +9,9 @@ import { isMateriallyDifferentFix } from "@/lib/map/trusted-foreground-fix";
 import type { GeolocationReason } from "@/lib/map/use-user-location";
 
 export const MAP_RECENTER_UNAVAILABLE_MESSAGE =
-  "Current location is unavailable.";
+  "המיקום הנוכחי לא זמין.";
 export const MAP_RECENTER_UNAVAILABLE_HINT =
-  "You can still move the map manually.";
+  "אפשר להזיז את המפה ידנית.";
 
 type UseMapRecenterOptions = {
   onFix?: (fix: DeviceLocationFix) => void;

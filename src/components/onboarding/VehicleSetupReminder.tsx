@@ -23,13 +23,12 @@ export async function VehicleSetupReminder() {
   return (
     <div className="px-4 pt-3 md:px-0">
       <Alert tone="info">
-        Add your vehicle details after this handoff so future exchanges are
-        easier.{" "}
+        הוסיפו את פרטי הרכב אחרי המסירה, כדי שיהיה קל יותר לזהות אתכם בפעם הבאה.{" "}
         <Link
           href="/profile"
           className="font-medium text-accent-hover underline-offset-2 hover:underline"
         >
-          Complete vehicle setup
+          השלמת פרטי הרכב
         </Link>
       </Alert>
     </div>

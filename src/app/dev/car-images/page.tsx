@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { CarImagesDevGrid } from "@/app/dev/car-images/CarImagesDevGrid";
 
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function CarImagesDevPage() {
+  // Development harness only: it spends CarImages quota without sign-in.
+  if (process.env.NODE_ENV === "production") {
+    notFound();
+  }
+
   return <CarImagesDevGrid />;
 }

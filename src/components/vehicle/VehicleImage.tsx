@@ -54,7 +54,7 @@ export function VehicleImage({
       make={identity.make}
       model={identity.model}
       year={year}
-      alt={label || "Vehicle"}
+      alt={label || "רכב"}
       className={className}
       size={size}
     >
@@ -104,7 +104,7 @@ function vehicleFallback({
           vehicleColor="silver"
           size={size}
           animate={false}
-          label={label ?? "Vehicle preview"}
+          label={label ?? "תצוגה מקדימה של הרכב"}
           className={["opacity-80", className].filter(Boolean).join(" ")}
         />
       </div>

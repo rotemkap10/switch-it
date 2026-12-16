@@ -188,7 +188,7 @@ describe("AppLaunchShell", () => {
     expect(screen.getByTestId("app-launch-splash")).toBeInTheDocument();
     expect(screen.getByTestId("app-launch-splash")).toHaveAttribute(
       "aria-label",
-      "Loading Switch It",
+      "Switch It נטענת",
     );
     expect(
       screen.getByTestId("app-launch-splash").querySelector("img"),

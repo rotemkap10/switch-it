@@ -45,3 +45,15 @@ next-env.d.ts
 capacitor.config.local.ts
 capacitor.config.local.json
 .env.capacitor
+
+# Native plugin build output and Xcode per-user state
+native/handoff-background-location/android/build/
+native/handoff-background-location/.swiftpm/
+xcuserdata/
+.DS_Store
+
+# Android release signing (never commit)
+android/keystore.properties
+*.jks
+*.keystore
+native/web-placeholder/app-url.js

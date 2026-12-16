@@ -84,8 +84,8 @@ describe("handoff terminal ended overlay", () => {
       "data-kind",
       "publisher_cancelled",
     );
-    expect(screen.getByText("Spot cancelled")).toBeInTheDocument();
-    expect(screen.getByText("This handoff has ended.")).toBeInTheDocument();
+    expect(screen.getByText("החניה בוטלה")).toBeInTheDocument();
+    expect(screen.getByText("המסירה הסתיימה.")).toBeInTheDocument();
     expect(screen.getByTestId("handoff-terminal-credit")).toHaveTextContent(
       HANDOFF_TERMINAL_ENDED_CREDIT_LINE,
     );
@@ -101,9 +101,9 @@ describe("handoff terminal ended overlay", () => {
         kind: "publisher_cancelled",
       });
     });
-    expect(screen.getByText("Handoff cancelled")).toBeInTheDocument();
+    expect(screen.getByText("המסירה בוטלה")).toBeInTheDocument();
     expect(
-      screen.getByText("The publisher cancelled the spot."),
+      screen.getByText("מי שפרסם את החניה ביטל אותה."),
     ).toBeInTheDocument();
   });
 
@@ -116,8 +116,8 @@ describe("handoff terminal ended overlay", () => {
         kind: "seeker_released",
       });
     });
-    expect(screen.getByText("Spot released")).toBeInTheDocument();
-    expect(screen.getByText("You released this handoff.")).toBeInTheDocument();
+    expect(screen.getByText("ויתרתם על החניה")).toBeInTheDocument();
+    expect(screen.getByText("המסירה הסתיימה.")).toBeInTheDocument();
     expect(screen.getByTestId("handoff-terminal-credit")).toHaveTextContent(
       HANDOFF_TERMINAL_ENDED_CREDIT_LINE,
     );
@@ -132,8 +132,8 @@ describe("handoff terminal ended overlay", () => {
         kind: "seeker_released",
       });
     });
-    expect(screen.getByText("Seeker released the spot")).toBeInTheDocument();
-    expect(screen.getByText("This handoff has ended.")).toBeInTheDocument();
+    expect(screen.getByText("הנהג ויתר על החניה")).toBeInTheDocument();
+    expect(screen.getByText("המסירה הסתיימה.")).toBeInTheDocument();
   });
 
   it("shows expired copy for both roles", () => {
@@ -145,8 +145,8 @@ describe("handoff terminal ended overlay", () => {
         kind: "expired",
       });
     });
-    expect(screen.getByText("Handoff expired")).toBeInTheDocument();
-    expect(screen.getByText("The handoff window ended.")).toBeInTheDocument();
+    expect(screen.getByText("זמן המסירה נגמר")).toBeInTheDocument();
+    expect(screen.getByText("המסירה לא הושלמה בזמן.")).toBeInTheDocument();
   });
 
   it("does not change header credits", () => {

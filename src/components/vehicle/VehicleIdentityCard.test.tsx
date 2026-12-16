@@ -53,7 +53,7 @@ describe("VehicleIdentityCard", () => {
       "data-presentation",
       "float",
     );
-    expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent("White");
+    expect(screen.getByTestId("vehicle-identity-color")).toHaveTextContent("לבן");
     expect(screen.getByText("Hyundai Tucson")).toBeInTheDocument();
     expect(screen.getByText("123-45-6**")).toBeInTheDocument();
     expect(screen.queryByText("123-45-678")).not.toBeInTheDocument();
@@ -98,7 +98,7 @@ describe("VehicleIdentityCard", () => {
     render(<VehicleIdentityCard vehicle={completeVehicle} />);
 
     expect(
-      screen.getByText("White Hyundai Tucson, license plate 123-45-6**"),
+      screen.getByText("Hyundai Tucson, צבע לבן, מספר רכב 123-45-6**"),
     ).toHaveClass("sr-only");
   });
 
@@ -156,7 +156,7 @@ describe("VehicleIdentityCard", () => {
       "Hyundai Tucson · 2025",
     );
     expect(
-      screen.getByText("White Hyundai Tucson 2025, license plate 123-45-6**"),
+      screen.getByText("Hyundai Tucson 2025, צבע לבן, מספר רכב 123-45-6**"),
     ).toHaveClass("sr-only");
   });
 

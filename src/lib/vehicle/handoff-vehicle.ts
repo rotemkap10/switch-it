@@ -108,9 +108,9 @@ export function formatVehicleIdentityTitle(
 
 export function handoffVehicleAccessibleLabel(vehicle: HandoffVehicle): string {
   if (!isCompleteHandoffVehicle(vehicle)) {
-    return "Vehicle details not added yet";
+    return "עדיין לא נוספו פרטי רכב";
   }
 
   const yearSuffix = vehicle.year != null ? ` ${vehicle.year}` : "";
-  return `${VEHICLE_COLOR_LABELS[vehicle.color!]} ${vehicle.make} ${vehicle.model}${yearSuffix}, license plate ${vehicle.licensePlateMasked}`;
+  return `${vehicle.make} ${vehicle.model}${yearSuffix}, צבע ${VEHICLE_COLOR_LABELS[vehicle.color!]}, מספר רכב ${vehicle.licensePlateMasked}`;
 }

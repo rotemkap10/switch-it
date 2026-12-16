@@ -14,7 +14,7 @@ const complete: HandoffVehicle = {
 describe("formatOwnVehicleReciprocalLine", () => {
   it("builds the reciprocal recognition line with a masked plate", () => {
     expect(formatOwnVehicleReciprocalLine(complete)).toBe(
-      "They are looking for your White Hyundai Tucson, plate 12-345-**.",
+      "הנהג מחפש את הרכב שלכם: Hyundai Tucson, צבע לבן, מספר רכב \u206612-345-**\u2069.",
     );
   });
 

@@ -62,7 +62,7 @@ describe("FeedbackProvider", () => {
     );
 
     await user.click(screen.getByRole("button", { name: "Push success" }));
-    await user.click(screen.getByRole("button", { name: "Dismiss notification" }));
+    await user.click(screen.getByRole("button", { name: "סגירת ההודעה" }));
     expect(screen.queryByTestId("feedback-toast-success")).not.toBeInTheDocument();
   });
 

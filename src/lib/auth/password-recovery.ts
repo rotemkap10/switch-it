@@ -9,21 +9,21 @@ export const PASSWORD_RESET_PATH = "/auth/reset-password";
 export const PASSWORD_RECOVERY_CALLBACK_PATH = "/auth/callback/recovery";
 
 export const PASSWORD_RESET_CHECK_EMAIL_MESSAGE =
-  "If an account exists for this email, you'll receive a password reset link.";
+  "אם קיים חשבון עם האימייל הזה, יישלח אליו קישור לאיפוס הסיסמה.";
 
 export const PASSWORD_RESET_RATE_LIMIT_MESSAGE =
-  "Too many attempts. Please wait a moment and try again.";
+  "יותר מדי ניסיונות. חכו רגע ונסו שוב.";
 
 export const PASSWORD_RESET_GENERIC_FAILURE_MESSAGE =
-  "We couldn't reset your password right now. Please try again.";
+  "לא הצלחנו לאפס את הסיסמה כרגע. נסו שוב.";
 
 export const PASSWORD_RESET_LINK_INVALID_MESSAGE =
-  "This password reset link is invalid or has expired.";
+  "הקישור לאיפוס הסיסמה לא תקין או שפג תוקפו.";
 
-export const PASSWORD_MISMATCH_MESSAGE = "Passwords do not match.";
+export const PASSWORD_MISMATCH_MESSAGE = "הסיסמאות לא תואמות.";
 
 export const PASSWORD_UPDATED_MESSAGE =
-  "Your password has been changed successfully.";
+  "הסיסמה שונתה בהצלחה.";
 
 type AuthErrorLike = {
   code?: string | null;

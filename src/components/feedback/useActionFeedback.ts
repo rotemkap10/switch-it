@@ -41,7 +41,7 @@ export function useActionFeedback(
 ) {
   const { success, error } = useFeedback();
   const seenSuccessRef = useRef(false);
-  const seenErrorRef = useRef<string | null>(null);
+  const seenErrorRef = useRef<ActionFeedbackState | null>(null);
 
   useEffect(() => {
     if (!state.success) {
@@ -73,13 +73,14 @@ export function useActionFeedback(
       return;
     }
 
-    const token = `${state.errorCode ?? ""}:${state.error}`;
-    if (seenErrorRef.current === token) {
+    // Each action result is a new object, so a retry that fails the same way
+    // is announced again instead of looking like nothing happened.
+    if (seenErrorRef.current === state) {
       return;
     }
-    seenErrorRef.current = token;
+    seenErrorRef.current = state;
     error(state.error);
-  }, [toastErrors, state.error, state.errorCode, inlineErrorCodes, error]);
+  }, [toastErrors, state, inlineErrorCodes, error]);
 }
 
 export type { AppErrorCode };

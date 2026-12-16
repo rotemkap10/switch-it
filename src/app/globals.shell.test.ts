@@ -63,7 +63,7 @@ describe("mobile shell CSS foundation", () => {
       /\.map-bottom-sheet--claim-collapsed\s*\{[^}]*max-height:\s*4\.25rem/s,
     );
     expect(css).toMatch(
-      /\.map-bottom-sheet--claim-collapsed\s*\{[^}]*padding:\s*0\.375rem 0\.5rem 0\.375rem 0\.75rem/s,
+      /\.map-bottom-sheet--claim-collapsed\s*\{[^}]*padding-block:\s*0\.375rem;\s*padding-inline:\s*0\.75rem 0\.5rem/s,
     );
     expect(css).toContain(
       ".map-bottom-sheet-host--claim:has(.map-bottom-sheet--claim-collapsed)",

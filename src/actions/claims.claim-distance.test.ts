@@ -71,7 +71,7 @@ describe("claimSpot server action distance enforcement", () => {
       errorCode: "CLAIM_TOO_FAR",
     });
     expect(result.error).toBe(
-      "You need to be within 1.5 km of the parking spot to claim it.",
+      "אפשר לתפוס חניה רק במרחק של עד 1.5 ק״מ ממנה.",
     );
   });
 

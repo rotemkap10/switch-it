@@ -1,8 +1,8 @@
 import { sanitizeLocationLabel } from "@/lib/geocoding/sanitize-location-label";
 
-export const SEEKER_SPOT_ADDRESS_FALLBACK = "Parking spot on the map";
+export const SEEKER_SPOT_ADDRESS_FALLBACK = "חניה המסומנת במפה";
 
-export const PUBLISHER_SPOT_ADDRESS_FALLBACK = "Exact location marked on map";
+export const PUBLISHER_SPOT_ADDRESS_FALLBACK = "המיקום המדויק מסומן במפה";
 
 export function seekerSpotAddressLabel(
   address: string | null | undefined,

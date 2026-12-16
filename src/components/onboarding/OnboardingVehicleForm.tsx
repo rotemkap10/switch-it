@@ -51,7 +51,7 @@ export function OnboardingVehicleForm({
         aria-busy={pending}
         className="mobile-form-primary"
       >
-        {pending ? "Saving…" : "Start finding parking"}
+        {pending ? "שומרים…" : "מתחילים לחפש חניה"}
       </Button>
     </form>
   );

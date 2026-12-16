@@ -42,7 +42,7 @@ function PreferenceSwitch({
         <span
           className={[
             "absolute top-0.5 h-5 w-5 rounded-full bg-foreground shadow-sm transition-transform",
-            checked ? "left-5" : "left-0.5",
+            checked ? "start-5" : "start-0.5",
           ].join(" ")}
           aria-hidden="true"
         />
@@ -69,14 +69,14 @@ export function SensoryPreferences() {
   return (
     <div className="flex flex-col gap-4" data-testid="sensory-preferences">
       <PreferenceSwitch
-        label="Sounds"
-        description="Short cues for publish, claim, and handoff"
+        label="צלילים"
+        description="צלילים קצרים בפרסום, בתפיסה ובמסירה"
         checked={prefs.sounds}
         onCheckedChange={(sounds) => update({ sounds })}
       />
       <PreferenceSwitch
-        label="Haptics"
-        description="Light vibration on important handoff events"
+        label="רטט"
+        description="רטט קל באירועים חשובים במסירה"
         checked={prefs.haptics}
         onCheckedChange={(haptics) => update({ haptics })}
       />

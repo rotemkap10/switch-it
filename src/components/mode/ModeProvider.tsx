@@ -4,13 +4,12 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
-import { MODE_HOME, modeStorageKey, type AppMode } from "@/lib/mode/constants";
+import { MODE_HOME, type AppMode } from "@/lib/mode/constants";
 import {
   MODE_CHANGE_EVENT,
   readMode,
@@ -27,22 +26,28 @@ type ModeContextValue = {
 
 const ModeContext = createContext<ModeContextValue | null>(null);
 
-/** Module cache so soft-nav remounts hydrate synchronously (no ModeGate flash). */
-const modeReadyCache = new Map<string, AppMode | null>();
+/**
+ * Choices made this session, so the UI follows them even when localStorage
+ * refuses the write (private mode, quota). Cleared when another tab changes
+ * storage.
+ */
+const sessionModes = new Map<string, AppMode | null>();
 
-function readInitialMode(userId: string): {
-  mode: AppMode | null;
-  ready: boolean;
-} {
-  if (typeof window === "undefined") {
-    return { mode: null, ready: false };
+function subscribeToModeChanges(onChange: () => void): () => void {
+  function onStorage() {
+    sessionModes.clear();
+    onChange();
   }
-  if (modeReadyCache.has(userId)) {
-    return { mode: modeReadyCache.get(userId) ?? null, ready: true };
-  }
-  const mode = readMode(userId);
-  modeReadyCache.set(userId, mode);
-  return { mode, ready: true };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(MODE_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(MODE_CHANGE_EVENT, onChange);
+  };
+}
+
+function subscribeToNothing(): () => void {
+  return () => {};
 }
 
 type ModeProviderProps = {
@@ -51,39 +56,29 @@ type ModeProviderProps = {
 };
 
 export function ModeProvider({ userId, children }: ModeProviderProps) {
-  const initial = readInitialMode(userId);
-  const [mode, setModeState] = useState<AppMode | null>(initial.mode);
-  const [ready, setReady] = useState(initial.ready);
-
-  useEffect(() => {
-    function sync() {
-      const next = readMode(userId);
-      modeReadyCache.set(userId, next);
-      setModeState(next);
-      setReady(true);
-    }
-
-    sync();
-
-    function onStorage(event: StorageEvent) {
-      if (event.key === null || event.key === modeStorageKey(userId)) {
-        sync();
-      }
-    }
-
-    window.addEventListener("storage", onStorage);
-    window.addEventListener(MODE_CHANGE_EVENT, sync);
-    return () => {
-      window.removeEventListener("storage", onStorage);
-      window.removeEventListener(MODE_CHANGE_EVENT, sync);
-    };
-  }, [userId]);
+  // The server cannot read localStorage, so while React hydrates the server
+  // HTML both values use their server snapshot (not ready, no mode) and the
+  // stored mode is applied right after. Later client-side mounts read the
+  // stored mode synchronously, so soft navigations do not flash ModeGate.
+  const mode = useSyncExternalStore(
+    subscribeToModeChanges,
+    () =>
+      sessionModes.has(userId)
+        ? (sessionModes.get(userId) ?? null)
+        : readMode(userId),
+    () => null,
+  );
+  const ready = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
 
   const setMode = useCallback(
     (next: AppMode) => {
+      sessionModes.set(userId, next);
       writeMode(userId, next);
-      modeReadyCache.set(userId, next);
-      setModeState(next);
+      window.dispatchEvent(new Event(MODE_CHANGE_EVENT));
     },
     [userId],
   );
@@ -114,5 +109,5 @@ export function useMode(): ModeContextValue {
 
 /** Test helper */
 export function resetModeReadyCache(): void {
-  modeReadyCache.clear();
+  sessionModes.clear();
 }

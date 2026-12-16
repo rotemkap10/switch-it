@@ -11,10 +11,15 @@ import {
   subscribeSeekerMapPresentation,
 } from "@/lib/map/seeker-map-presentation";
 
+function isDocumentHidden(): boolean {
+  return document.visibilityState === "hidden";
+}
+
 /**
  * Shared post-handoff return: prepare `/map` under the overlay, wait for a
  * real map-ready signal, then fade. Continue skips the minimum readable time
- * but still waits for readiness.
+ * but still waits for readiness. Time spent in the background does not count:
+ * a handoff usually ends while the seeker is looking at the navigation app.
  */
 export function useHandoffOverlayReturnToMap({
   activeId,
@@ -71,7 +76,7 @@ export function useHandoffOverlayReturnToMap({
 
   const tryFinish = useCallback(() => {
     const currentId = activeIdRef.current;
-    if (!currentId || exitingRef.current) {
+    if (!currentId || exitingRef.current || isDocumentHidden()) {
       return;
     }
     const minElapsed =
@@ -98,21 +103,37 @@ export function useHandoffOverlayReturnToMap({
     }
 
     activeIdRef.current = activeId;
-    shownAtRef.current = Date.now();
 
+    let minTimer: number | undefined;
+    let fallbackTimer: number | undefined;
+    const clearTimers = () => {
+      window.clearTimeout(minTimer);
+      window.clearTimeout(fallbackTimer);
+    };
+    const startTimers = () => {
+      clearTimers();
+      if (isDocumentHidden()) {
+        return;
+      }
+      shownAtRef.current = Date.now();
+      minTimer = window.setTimeout(tryFinish, minVisibleMsRef.current);
+      fallbackTimer = window.setTimeout(
+        beginExit,
+        HANDOFF_COMPLETION_MAP_READY_FALLBACK_MS,
+      );
+    };
+
+    startTimers();
+    document.addEventListener("visibilitychange", startTimers);
+    // After startTimers: subscribing can report an already-ready map at once.
     const unsubPresentation = subscribeSeekerMapPresentation(() => {
       tryFinish();
     });
-    const minTimer = window.setTimeout(tryFinish, minVisibleMsRef.current);
-    const fallbackTimer = window.setTimeout(() => {
-      beginExit();
-    }, HANDOFF_COMPLETION_MAP_READY_FALLBACK_MS);
-
     tryFinish();
 
     return () => {
-      window.clearTimeout(minTimer);
-      window.clearTimeout(fallbackTimer);
+      document.removeEventListener("visibilitychange", startTimers);
+      clearTimers();
       unsubPresentation();
     };
   }, [activeId, tryFinish, beginExit]);

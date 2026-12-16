@@ -247,7 +247,12 @@ export function PublisherRealtimeSync({
           presentHandoffTerminalEnded({
             id,
             role: "publisher",
-            kind: "seeker_released",
+            // The event can beat the publisher's own cancel response back here.
+            kind:
+              (payload.new as Record<string, unknown>).cancelled_by ===
+              "publisher"
+                ? "publisher_cancelled"
+                : "seeker_released",
           });
           suppressRealtimeFeedback(claimKey);
           if (spotKey) {

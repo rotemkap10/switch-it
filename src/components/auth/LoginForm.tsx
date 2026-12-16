@@ -54,7 +54,7 @@ function ResendVerificationButton({
         aria-busy={pending}
         className="!min-h-[var(--app-tap-min)] w-full"
       >
-        {pending ? "Sending…" : "Resend verification email"}
+        {pending ? "שולחים…" : "שליחה חוזרת של אימייל האימות"}
       </Button>
       {state.resendSuccess ? (
         <p
@@ -112,16 +112,14 @@ export function LoginForm({
             role="alert"
             data-testid="login-verification-link-error"
           >
-            That verification link is invalid or has expired. Sign in if you
-            already confirmed, or request a new email after entering your
-            address below.
+            קישור האימות לא תקין או שפג תוקפו. אם כבר אישרתם את האימייל, התחברו. אחרת, הזינו את הכתובת למטה ובקשו אימייל חדש.
           </p>
         ) : null}
 
         <Input
           id="email"
           name="email"
-          label="Email"
+          label="אימייל"
           type="email"
           autoComplete="email"
           autoCapitalize="none"
@@ -138,7 +136,7 @@ export function LoginForm({
           <Input
             id="password"
             name="password"
-            label="Password"
+            label="סיסמה"
             type="password"
             autoComplete="current-password"
             autoCapitalize="none"
@@ -153,7 +151,7 @@ export function LoginForm({
               className="font-medium text-accent-hover underline-offset-2 hover:underline"
               data-testid="forgot-password-link"
             >
-              Forgot password?
+              שכחתם את הסיסמה?
             </Link>
           </p>
         </div>
@@ -179,7 +177,7 @@ export function LoginForm({
           aria-busy={pending}
           className="mobile-form-primary"
         >
-          {pending ? "Signing in…" : "Sign in"}
+          {pending ? "מתחברים…" : "התחברות"}
         </Button>
       </form>
 

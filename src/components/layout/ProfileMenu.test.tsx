@@ -36,7 +36,7 @@ describe("ProfileMenu", () => {
     render(<ProfileMenu displayName="Alex" />);
 
     const trigger = screen.getByRole("button", {
-      name: "Profile menu for Alex",
+      name: "תפריט הפרופיל של Alex",
     });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByTestId("user-initial-avatar")).toHaveAttribute(
@@ -46,12 +46,12 @@ describe("ProfileMenu", () => {
 
     await user.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("menuitem", { name: "Profile" })).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "פרופיל" })).toBeInTheDocument();
     expect(
-      screen.getByRole("menuitem", { name: "Help & Safety" }),
+      screen.getByRole("menuitem", { name: "עזרה ובטיחות" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("menuitem", { name: "History" })).toBeInTheDocument();
-    expect(screen.getByRole("menuitem", { name: "Log out" })).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "היסטוריה" })).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "התנתקות" })).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -67,13 +67,13 @@ describe("ProfileMenu", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Profile menu for Alex" }),
+      screen.getByRole("button", { name: "תפריט הפרופיל של Alex" }),
     );
-    expect(screen.getByRole("menu", { name: "Account" })).toBeInTheDocument();
+    expect(screen.getByRole("menu", { name: "חשבון" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Outside" }));
     expect(
-      screen.getByRole("button", { name: "Profile menu for Alex" }),
+      screen.getByRole("button", { name: "תפריט הפרופיל של Alex" }),
     ).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -82,9 +82,9 @@ describe("ProfileMenu", () => {
     installState.showInstallEntry = true;
 
     render(<ProfileMenu displayName="Alex" />);
-    await user.click(screen.getByRole("button", { name: "Profile menu for Alex" }));
+    await user.click(screen.getByRole("button", { name: "תפריט הפרופיל של Alex" }));
 
-    const installItem = screen.getByRole("menuitem", { name: "Install app" });
+    const installItem = screen.getByRole("menuitem", { name: "התקנת האפליקציה" });
     await user.click(installItem);
     expect(installState.requestInstallUi).toHaveBeenCalledTimes(1);
   });
@@ -92,10 +92,10 @@ describe("ProfileMenu", () => {
   it("hides Install app when not eligible", async () => {
     const user = userEvent.setup();
     render(<ProfileMenu displayName="Alex" />);
-    await user.click(screen.getByRole("button", { name: "Profile menu for Alex" }));
+    await user.click(screen.getByRole("button", { name: "תפריט הפרופיל של Alex" }));
 
     expect(
-      screen.queryByRole("menuitem", { name: "Install app" }),
+      screen.queryByRole("menuitem", { name: "התקנת האפליקציה" }),
     ).not.toBeInTheDocument();
   });
 
@@ -104,15 +104,15 @@ describe("ProfileMenu", () => {
     render(<ProfileMenu displayName="Alex" />);
 
     const trigger = screen.getByRole("button", {
-      name: "Profile menu for Alex",
+      name: "תפריט הפרופיל של Alex",
     });
     await user.click(trigger);
 
-    const profile = screen.getByRole("menuitem", { name: "Profile" });
+    const profile = screen.getByRole("menuitem", { name: "פרופיל" });
     expect(profile).toHaveAttribute("href", "/profile");
-    const history = screen.getByRole("menuitem", { name: "History" });
+    const history = screen.getByRole("menuitem", { name: "היסטוריה" });
     expect(history).toHaveAttribute("href", "/history");
-    const help = screen.getByRole("menuitem", { name: "Help & Safety" });
+    const help = screen.getByRole("menuitem", { name: "עזרה ובטיחות" });
     expect(help).toHaveAttribute("href", "/help");
     expect(help.className).toBe(history.className);
     expect(help.className).toBe(profile.className);
@@ -122,10 +122,10 @@ describe("ProfileMenu", () => {
     expect(screen.queryByTestId("help-info-icon")).not.toBeInTheDocument();
 
     const items = screen.getAllByRole("menuitem").map((item) => item.textContent);
-    expect(items.slice(0, 3)).toEqual(["Profile", "History", "Help & Safety"]);
+    expect(items.slice(0, 3)).toEqual(["פרופיל", "היסטוריה", "עזרה ובטיחות"]);
 
     await user.click(help);
     expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("menu", { name: "Account" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("menu", { name: "חשבון" })).not.toBeInTheDocument();
   });
 });

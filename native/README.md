@@ -5,12 +5,12 @@ Background seeker location during an **active parking handoff**.
 Web/PWA seekers also POST the same Edge Function (`handoff-seeker-location`);
 the native plugin adds **background GPS** while the WebView is not foreground.
 
-## Why `webDir` is a placeholder
+## How the app loads
 
-Next.js Server Actions cannot be exported as static Capacitor assets. The
-native GPS + HTTP layer does not depend on the WebView staying alive after
-`startHandoffTracking`. App Store packaging still needs a hosted Next origin
-or a later hybrid packaging pass. Do **not** commit `server.url`.
+The apps load the hosted Next.js site (Server Actions need a server). The site
+URL is set at sync time by `scripts/native-sync.mjs`; `webDir` only holds the
+Hebrew offline page (`offline.html`) and a fallback `index.html`. Store builds:
+see [docs/native-release.md](../docs/native-release.md).
 
 ## One-time setup
 
@@ -25,7 +25,7 @@ npx cap sync
 
 1. `ios/App/App/Info.plist` already includes location usage strings + `UIBackgroundModes` → `location` after `cap add ios`. Re-merge `native/ios/Info.plist.additions.xml` if you regenerate the iOS project.
 2. Signing & Capabilities → **Background Modes** → **Location updates** (confirm the capability checkbox matches Info.plist).
-3. Apple Developer: enable location if required for your team. Add a privacy manifest (`PrivacyInfo.xcprivacy`) before App Store submission.
+3. Apple Developer: enable location if required for your team. The privacy manifest is `ios/App/App/PrivacyInfo.xcprivacy`.
 4. Plugin SPM: `native/handoff-background-location/Package.swift` is required for Capacitor 8.
 
 ### Android (Android Studio)
@@ -55,21 +55,19 @@ Migrations include `20260823110000_claim_live_location_atomic_rate_limit.sql` an
 `verify_jwt = true`. Service-role stays on the server. Function calls
 `can_send_claim_location` with the seeker’s JWT, then service-role RPCs accept/reject updates before broadcasting.
 
-### Device testing against hosted Next.js (dev only)
-
-Do **not** commit `server.url`. Set `CAPACITOR_SERVER_URL` only in the shell
-when syncing. If it is unset, Capacitor config has no remote server.
-
-Sync iOS against production Vercel and open Xcode:
+### Device testing
 
 ```bash
-cd /Users/RotemKaplan/switch-it
-CAPACITOR_SERVER_URL=https://switch-it-wine.vercel.app npx cap sync ios
-npx cap open ios
+# against production
+CAPACITOR_SERVER_URL=https://www.getswitchit.com npm run native:dev:ios
+# against a dev server on your network
+CAPACITOR_SERVER_URL=http://192.168.1.20:3000 npm run native:dev:android
 ```
 
-`npx cap sync` without the env var must not write a remote `server.url`.
-Generated `ios/App/App/capacitor.config.json` is gitignored.
+Store builds use `npm run native:release:ios` / `native:release:android`,
+which refuse a local, http or Vercel preview address. Generated
+`capacitor.config.json` files and `native/web-placeholder/app-url.js` are
+git-ignored.
 
 ## App icons
 

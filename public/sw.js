@@ -116,3 +116,88 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
+
+/* ---------------------------------------------------------------------------
+ * Web Push: handoff notifications (send-handoff-push → push service → here).
+ * The payload is { title, body, data: { type, claimId, spotId, recipientRole } }.
+ * Every push shows a notification: browsers revoke push for sites that don't.
+ * ------------------------------------------------------------------------- */
+
+const PUSH_MESSAGE_SOURCE = "switch-it-push";
+
+function readPushMessage(event) {
+  try {
+    const parsed = event.data ? event.data.json() : null;
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function pathForPushData(data) {
+  return data && data.recipientRole === "publisher" ? "/spots/new" : "/map";
+}
+
+async function appWindows() {
+  const all = await self.clients.matchAll({
+    type: "window",
+    includeUncontrolled: true,
+  });
+  return all.filter((client) => {
+    try {
+      return new URL(client.url).origin === self.location.origin;
+    } catch {
+      return false;
+    }
+  });
+}
+
+self.addEventListener("push", (event) => {
+  const message = readPushMessage(event);
+  const data =
+    message.data && typeof message.data === "object" ? message.data : {};
+  const title =
+    typeof message.title === "string" && message.title
+      ? message.title
+      : "Switch It";
+  const body = typeof message.body === "string" ? message.body : "";
+
+  event.waitUntil(
+    (async () => {
+      await self.registration.showNotification(title, {
+        body,
+        icon: "/pwa/icon-192.png",
+        lang: "he",
+        dir: "rtl",
+        // One notification per handoff; a newer one replaces it.
+        tag:
+          typeof data.claimId === "string" && data.claimId
+            ? `handoff-${data.claimId}`
+            : "switch-it",
+        renotify: true,
+        data,
+      });
+      for (const client of await appWindows()) {
+        client.postMessage({ source: PUSH_MESSAGE_SOURCE, kind: "received", data });
+      }
+    })(),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const data = event.notification.data || {};
+
+  event.waitUntil(
+    (async () => {
+      const windows = await appWindows();
+      const target = windows.find((client) => client.focused) || windows[0];
+      if (target) {
+        await target.focus();
+        target.postMessage({ source: PUSH_MESSAGE_SOURCE, kind: "clicked", data });
+        return;
+      }
+      await self.clients.openWindow(pathForPushData(data));
+    })(),
+  );
+});

@@ -34,10 +34,11 @@ export function parseHandoffPushPayload(
   const raw = value as Record<string, unknown>;
   const type = raw.type;
   const claimId = typeof raw.claimId === "string" ? raw.claimId : raw.claim_id;
+  // send-handoff-push sends "" when the event has no spot.
   const spotId =
-    typeof raw.spotId === "string"
+    typeof raw.spotId === "string" && raw.spotId !== ""
       ? raw.spotId
-      : typeof raw.spot_id === "string"
+      : typeof raw.spot_id === "string" && raw.spot_id !== ""
         ? raw.spot_id
         : null;
   const recipientRole =

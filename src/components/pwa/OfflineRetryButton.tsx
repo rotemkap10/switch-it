@@ -11,7 +11,7 @@ export function OfflineRetryButton() {
         window.location.reload();
       }}
     >
-      Try again
+      לנסות שוב
     </Button>
   );
 }

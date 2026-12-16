@@ -9,8 +9,13 @@ import {
 import { useActionFeedback } from "@/components/feedback/useActionFeedback";
 import { Button } from "@/components/ui/Button";
 import { FEEDBACK_SUCCESS_KEYS } from "@/lib/feedback/success-keys";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 
 const initialState: StartHandoffNowActionState = {};
+const startHandoffNowWithRecovery = withActionRecovery(
+  "start_handoff_now",
+  startHandoffNow,
+);
 
 type StartHandoffNowButtonProps = {
   spotId: string;
@@ -26,7 +31,7 @@ export function StartHandoffNowButton({
   onStarted,
 }: StartHandoffNowButtonProps) {
   const [state, formAction, pending] = useActionState(
-    startHandoffNow,
+    startHandoffNowWithRecovery,
     initialState,
   );
   const appliedSuccessRef = useRef<string | null>(null);
@@ -68,7 +73,7 @@ export function StartHandoffNowButton({
         className="w-full !min-h-[var(--app-tap-min)]"
         data-testid="start-handoff-now"
       >
-        {pending ? "Starting…" : "I’m leaving now"}
+        {pending ? "מתחילים…" : "יוצאים עכשיו"}
       </Button>
     </form>
   );

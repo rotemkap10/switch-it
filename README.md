@@ -1,6 +1,6 @@
 # Switch It
 
-**Production:** [https://switch-it-wine.vercel.app](https://switch-it-wine.vercel.app)  
+**Production:** [https://www.getswitchit.com](https://www.getswitchit.com)  
 **Repository:** [https://github.com/rotemkap10/switch-it](https://github.com/rotemkap10/switch-it)
 
 **Switch It** is a phone-first web app that helps drivers coordinate direct handoffs of **public street parking spots**.
@@ -358,11 +358,15 @@ Apply Supabase migrations using the project's linked workflow:
 npx supabase db push
 ```
 
-Web live location also requires the Edge Function:
+Deploy the Edge Functions: web live location, vehicle verification and account deletion:
 
 ```bash
 npx supabase functions deploy handoff-seeker-location
+npx supabase functions deploy verify-vehicle
+npx supabase functions deploy delete-account
 ```
+
+Handoff notifications in the browser need keys and a one-time database setting: see [docs/web-push-setup.md](docs/web-push-setup.md).
 
 Then:
 
@@ -410,7 +414,7 @@ npm run build
 
 ## Production
 
-Live web app: **[https://switch-it-wine.vercel.app](https://switch-it-wine.vercel.app)**
+Live web app: **[https://www.getswitchit.com](https://www.getswitchit.com)**
 
 The production web application is deployed on **Vercel**.
 

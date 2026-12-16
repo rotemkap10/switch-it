@@ -24,7 +24,7 @@ describe("MapRouteTransitionShell", () => {
     );
     expect(screen.getByTestId("branded-loading-state")).toBeInTheDocument();
     expect(screen.getByTestId("branded-loading-car")).toBeInTheDocument();
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(screen.getByText("טוענים…")).toBeInTheDocument();
   });
 
   it("uses the same car for publisher mode", () => {
@@ -112,13 +112,13 @@ describe("shared branded loader reuse", () => {
     launchReadyRef.current = true;
     const { unmount } = render(<MapLoadingState reducedMotion />);
     expect(screen.getByTestId("branded-loading-car")).toBeInTheDocument();
-    expect(screen.getByText("Loading the map…")).toBeInTheDocument();
+    expect(screen.getByText("טוענים את המפה…")).toBeInTheDocument();
     unmount();
 
     render(
-      <BrandedLoadingState label="Loading…" variant="page" reducedMotion />,
+      <BrandedLoadingState label="טוענים…" variant="page" reducedMotion />,
     );
     expect(screen.getByTestId("branded-loading-car")).toBeInTheDocument();
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(screen.getByText("טוענים…")).toBeInTheDocument();
   });
 });

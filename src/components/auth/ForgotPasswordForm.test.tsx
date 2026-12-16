@@ -21,16 +21,16 @@ describe("ForgotPasswordForm", () => {
 
   it("shows email field errors returned by the Server Action", async () => {
     requestPasswordResetMock.mockResolvedValue({
-      fieldErrors: { email: ["Enter a valid email address."] },
+      fieldErrors: { email: ["הזינו כתובת אימייל תקינה."] },
     });
     const user = userEvent.setup();
     render(<ForgotPasswordForm />);
 
-    await user.type(screen.getByLabelText("Email"), "alex@example.com");
-    await user.click(screen.getByRole("button", { name: "Send reset link" }));
+    await user.type(screen.getByLabelText("אימייל"), "alex@example.com");
+    await user.click(screen.getByRole("button", { name: "שליחת קישור לאיפוס" }));
 
     expect(
-      await screen.findByText("Enter a valid email address."),
+      await screen.findByText("הזינו כתובת אימייל תקינה."),
     ).toBeInTheDocument();
     expect(
       screen.queryByTestId("forgot-password-check-email"),
@@ -45,13 +45,13 @@ describe("ForgotPasswordForm", () => {
     const user = userEvent.setup();
     render(<ForgotPasswordForm />);
 
-    await user.type(screen.getByLabelText("Email"), "alex@example.com");
-    await user.click(screen.getByRole("button", { name: "Send reset link" }));
+    await user.type(screen.getByLabelText("אימייל"), "alex@example.com");
+    await user.click(screen.getByRole("button", { name: "שליחת קישור לאיפוס" }));
 
     expect(
       await screen.findByTestId("forgot-password-check-email"),
     ).toBeInTheDocument();
-    expect(screen.getByText("Check your email")).toBeInTheDocument();
+    expect(screen.getByText("בדקו את האימייל")).toBeInTheDocument();
     expect(
       screen.getByText(PASSWORD_RESET_CHECK_EMAIL_MESSAGE),
     ).toBeInTheDocument();
@@ -62,17 +62,17 @@ describe("ForgotPasswordForm", () => {
 
   it("shows friendly rate-limit errors", async () => {
     requestPasswordResetMock.mockResolvedValue({
-      error: "Too many attempts. Please wait a moment and try again.",
+      error: "יותר מדי ניסיונות. חכו רגע ונסו שוב.",
     });
     const user = userEvent.setup();
     render(<ForgotPasswordForm />);
 
-    await user.type(screen.getByLabelText("Email"), "alex@example.com");
-    await user.click(screen.getByRole("button", { name: "Send reset link" }));
+    await user.type(screen.getByLabelText("אימייל"), "alex@example.com");
+    await user.click(screen.getByRole("button", { name: "שליחת קישור לאיפוס" }));
 
     expect(
       await screen.findByText(
-        "Too many attempts. Please wait a moment and try again.",
+        "יותר מדי ניסיונות. חכו רגע ונסו שוב.",
       ),
     ).toBeInTheDocument();
   });

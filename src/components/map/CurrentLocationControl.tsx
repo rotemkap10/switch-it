@@ -57,7 +57,7 @@ export function CurrentLocationControl({
   disabled = false,
   disableWhenPending = true,
   variant = "floating",
-  ariaLabel = "Center on my location",
+  ariaLabel = "מרכוז למיקום שלי",
   className = "",
   "data-testid": testId = "current-location-control",
 }: CurrentLocationControlProps) {
@@ -89,7 +89,7 @@ export function CurrentLocationControl({
         <LocationTargetIcon />
       )}
       <span className="sr-only">
-        {pending ? "Finding your location" : ariaLabel}
+        {pending ? "מאתרים את המיקום שלכם" : ariaLabel}
       </span>
     </button>
   );
@@ -123,13 +123,13 @@ export function CurrentLocationUnavailableNotice({
     >
       <div
         data-testid="current-location-unavailable-notice"
-        className="pointer-events-auto max-w-[12.5rem] rounded-full border border-border bg-surface/95 px-3 py-1.5 text-left shadow-[var(--shadow-card)] motion-fade-in"
+        className="pointer-events-auto mr-13 max-w-[12.5rem] rounded-full border border-border bg-surface/95 px-3 py-1.5 text-start shadow-[var(--shadow-card)] motion-fade-in"
       >
         <p className="text-xs font-medium text-foreground">
-          Current location is unavailable.
+          המיקום הנוכחי לא זמין.
         </p>
         <p className="text-[0.65rem] leading-4 text-muted">
-          You can still move the map manually.
+          אפשר להזיז את המפה ידנית.
         </p>
         {onDismiss ? (
           <button
@@ -137,7 +137,7 @@ export function CurrentLocationUnavailableNotice({
             className="mt-1 text-[0.65rem] font-medium text-accent underline-offset-2 hover:underline"
             onClick={onDismiss}
           >
-            Dismiss
+            סגירה
           </button>
         ) : null}
       </div>

@@ -113,7 +113,7 @@ describe("usePublisherLiveLocation", () => {
 
     expect(channel).not.toHaveBeenCalled();
     expect(result.current.location).toBeNull();
-    expect(result.current.statusLabel).toBe("Waiting for driver location");
+    expect(result.current.statusLabel).toBe("ממתינים למיקום הנהג");
   });
 
   it("subscribes to the correct claim topic", async () => {
@@ -153,13 +153,13 @@ describe("usePublisherLiveLocation", () => {
       expect(subscribe).toHaveBeenCalled();
     });
 
-    expect(result.current.statusLabel).toBe("Waiting for driver location");
+    expect(result.current.statusLabel).toBe("ממתינים למיקום הנהג");
     expect(result.current.location).toBeNull();
 
     await act(async () => {
       subscribeStatus?.("SUBSCRIBED");
     });
-    expect(result.current.statusLabel).toBe("Waiting for driver location");
+    expect(result.current.statusLabel).toBe("ממתינים למיקום הנהג");
     expect(result.current.location).toBeNull();
   });
 
@@ -178,8 +178,8 @@ describe("usePublisherLiveLocation", () => {
     });
 
     expect(result.current.freshness).toBe("live");
-    expect(result.current.statusLabel).toBe("Live location");
-    expect(result.current.updatedLabel).toBe("Updated just now");
+    expect(result.current.statusLabel).toBe("מיקום בזמן אמת");
+    expect(result.current.updatedLabel).toBe("עודכן עכשיו");
     expect(result.current.location?.latitude).toBe(32.0853);
     expect(result.current.pauseHint).toBeNull();
 
@@ -189,7 +189,7 @@ describe("usePublisherLiveLocation", () => {
       });
     });
     expect(result.current.location?.latitude).toBe(32.091);
-    expect(result.current.statusLabel).toBe("Live location");
+    expect(result.current.statusLabel).toBe("מיקום בזמן אמת");
   });
 
   it("ignores older sequence numbers", async () => {
@@ -236,7 +236,7 @@ describe("usePublisherLiveLocation", () => {
     });
 
     expect(result.current.freshness).toBe("delayed");
-    expect(result.current.statusLabel).toBe("Location update delayed");
+    expect(result.current.statusLabel).toBe("עדכון המיקום מתעכב");
     expect(result.current.pauseHint).toBe(LIVE_LOCATION_PAUSE_WHILE_NAVIGATING);
     expect(result.current.location?.latitude).toBe(32.0853);
   });
@@ -261,16 +261,16 @@ describe("usePublisherLiveLocation", () => {
         vi.advanceTimersByTime(12_000);
       });
       expect(result.current.freshness).toBe("delayed");
-      expect(result.current.statusLabel).toBe("Location update delayed");
-      expect(result.current.updatedLabel).toMatch(/Updated \d+ seconds ago/);
+      expect(result.current.statusLabel).toBe("עדכון המיקום מתעכב");
+      expect(result.current.updatedLabel).toMatch(/עודכן לפני \d+ שניות/);
       expect(result.current.location).not.toBeNull();
 
       await act(async () => {
         vi.advanceTimersByTime(20_000);
       });
       expect(result.current.freshness).toBe("paused");
-      expect(result.current.statusLabel).toBe("Location update delayed");
-      expect(result.current.updatedLabel).toMatch(/Last update \d+ seconds ago/);
+      expect(result.current.statusLabel).toBe("עדכון המיקום מתעכב");
+      expect(result.current.updatedLabel).toMatch(/עדכון אחרון לפני \d+ שניות/);
       expect(result.current.location).not.toBeNull();
     } finally {
       vi.useRealTimers();
@@ -297,7 +297,7 @@ describe("usePublisherLiveLocation", () => {
       subscribeStatus?.("CHANNEL_ERROR");
     });
     expect(result.current.freshness).toBe("delayed");
-    expect(result.current.statusLabel).toBe("Location update delayed");
+    expect(result.current.statusLabel).toBe("עדכון המיקום מתעכב");
     expect(result.current.location?.latitude).toBe(32.0853);
 
     await act(async () => {
@@ -314,7 +314,7 @@ describe("usePublisherLiveLocation", () => {
       subscribeStatus?.("SUBSCRIBED");
     });
     expect(result.current.freshness).toBe("live");
-    expect(result.current.statusLabel).toBe("Live location");
+    expect(result.current.statusLabel).toBe("מיקום בזמן אמת");
     expect(result.current.location?.latitude).toBe(32.0853);
   });
 
@@ -338,7 +338,7 @@ describe("usePublisherLiveLocation", () => {
     });
 
     expect(result.current.location?.latitude).toBe(32.1);
-    expect(result.current.statusLabel).toBe("Live location");
+    expect(result.current.statusLabel).toBe("מיקום בזמן אמת");
   });
 
   it("subscribes using claimId, not spotId", async () => {
@@ -374,7 +374,7 @@ describe("usePublisherLiveLocation", () => {
       await act(async () => {
         vi.advanceTimersByTime(12_000);
       });
-      expect(result.current.statusLabel).toBe("Location update delayed");
+      expect(result.current.statusLabel).toBe("עדכון המיקום מתעכב");
       expect(result.current.location?.latitude).toBe(32.0853);
     } finally {
       vi.useRealTimers();
@@ -433,7 +433,7 @@ describe("usePublisherLiveLocation", () => {
     await waitFor(() => {
       expect(result.current.location?.latitude).toBe(32.099);
     });
-    expect(result.current.statusLabel).toBe("Live location");
+    expect(result.current.statusLabel).toBe("מיקום בזמן אמת");
     expect(from).toHaveBeenCalledWith("claim_live_locations");
   });
 
@@ -554,8 +554,8 @@ describe("usePublisherLiveLocation", () => {
         vi.advanceTimersByTime(12_000);
       });
 
-      expect(result.current.statusLabel).toBe("Location update delayed");
-      expect(result.current.statusLabel).not.toBe("Waiting for driver location");
+      expect(result.current.statusLabel).toBe("עדכון המיקום מתעכב");
+      expect(result.current.statusLabel).not.toBe("ממתינים למיקום הנהג");
     } finally {
       vi.useRealTimers();
     }

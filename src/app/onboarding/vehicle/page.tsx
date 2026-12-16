@@ -23,12 +23,24 @@ export default async function VehicleOnboardingPage() {
       <InitialShellReadyMarker />
       <AuthBrand />
       <div className="auth-page-header">
-        <p className="auth-step-label">Step 2 of 2</p>
-        <h1 className="auth-page-title">Tell drivers what to look for</h1>
-        <p className="auth-page-helper">
-          Your vehicle details help the other driver recognize you during a
-          handoff.
-        </p>
+        {status.vehicleDetailsComplete ? (
+          <>
+            <h1 className="auth-page-title">אימות הרכב</h1>
+            <p className="auth-page-helper">
+              כדי להמשיך לפרסם ולתפוס חניות, אמתו את הרכב מול מאגר משרד
+              התחבורה. צריך רק את רישיון הרכב.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="auth-step-label">שלב 2 מתוך 2</p>
+            <h1 className="auth-page-title">ספרו לנהגים מה לחפש</h1>
+            <p className="auth-page-helper">
+              פרטי הרכב עוזרים לנהג השני לזהות אתכם בזמן המסירה. נאמת אותם
+              מול מאגר משרד התחבורה.
+            </p>
+          </>
+        )}
       </div>
       <div className="mobile-form-surface">
         <OnboardingVehicleForm initialVehicle={initialVehicle} />

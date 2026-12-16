@@ -46,7 +46,7 @@ export function HeaderCreditsBalance({ credits }: HeaderCreditsBalanceProps) {
         className="inline-flex h-8 items-center gap-1.5 px-1"
         data-testid="header-credits"
         aria-busy="true"
-        aria-label="Credits loading"
+        aria-label="הקרדיטים נטענים"
       >
         <span
           className="h-6 w-6 shrink-0 rounded-full bg-accent-soft"
@@ -60,7 +60,7 @@ export function HeaderCreditsBalance({ credits }: HeaderCreditsBalanceProps) {
     );
   }
 
-  const label = `${safeCredits} ${safeCredits === 1 ? "credit" : "credits"}`;
+  const label = safeCredits === 1 ? "קרדיט אחד" : `${safeCredits} קרדיטים`;
 
   return (
     <div

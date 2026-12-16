@@ -37,10 +37,10 @@ describe("StartHandoffNowButton", () => {
     );
 
     expect(screen.getByTestId("start-handoff-now")).toHaveTextContent(
-      "I’m leaving now",
+      "יוצאים עכשיו",
     );
 
-    await user.click(screen.getByRole("button", { name: "I’m leaving now" }));
+    await user.click(screen.getByRole("button", { name: "יוצאים עכשיו" }));
 
     await waitFor(() => {
       expect(startHandoffNowMock).toHaveBeenCalled();
@@ -62,7 +62,7 @@ describe("StartHandoffNowButton", () => {
 
   it("toasts a business RPC error without throwing", async () => {
     startHandoffNowMock.mockResolvedValue({
-      error: "This handoff can no longer be completed.",
+      error: "כבר אי אפשר להשלים את המסירה.",
       errorCode: "HANDOFF_UNAVAILABLE",
     });
     const user = userEvent.setup();
@@ -77,11 +77,11 @@ describe("StartHandoffNowButton", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "I’m leaving now" }));
+    await user.click(screen.getByRole("button", { name: "יוצאים עכשיו" }));
 
     await waitFor(() => {
       expect(screen.getByTestId("feedback-toast-error")).toHaveTextContent(
-        "This handoff can no longer be completed.",
+        "כבר אי אפשר להשלים את המסירה.",
       );
     });
     expect(onStarted).not.toHaveBeenCalled();

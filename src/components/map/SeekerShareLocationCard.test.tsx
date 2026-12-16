@@ -8,7 +8,7 @@ describe("SeekerShareLocationCard", () => {
     const { container } = render(<SeekerShareLocationCard uiState="idle" />);
     expect(container).toBeEmptyDOMElement();
     expect(screen.queryByText("Share live location")).not.toBeInTheDocument();
-    expect(screen.queryByText("Not now")).not.toBeInTheDocument();
+    expect(screen.queryByText("לא עכשיו")).not.toBeInTheDocument();
   });
 
   it("does not show a separate consent prompt", () => {
@@ -18,13 +18,13 @@ describe("SeekerShareLocationCard", () => {
     expect(
       screen.queryByRole("button", { name: "Share live location" }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Not now" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "לא עכשיו" })).not.toBeInTheDocument();
   });
 
   it("shows acquiring copy without a Stop sharing action", () => {
     render(<SeekerShareLocationCard uiState="acquiring" />);
-    expect(screen.getByText("Starting…")).toBeInTheDocument();
-    expect(screen.queryByText("Live location on")).not.toBeInTheDocument();
+    expect(screen.getByText("מתחילים…")).toBeInTheDocument();
+    expect(screen.queryByText("שיתוף המיקום פעיל")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Stop sharing" }),
     ).not.toBeInTheDocument();
@@ -32,19 +32,19 @@ describe("SeekerShareLocationCard", () => {
 
   it("does not claim Live location on before transport succeeds", () => {
     render(<SeekerShareLocationCard uiState="acquiring" />);
-    expect(screen.queryByText("Live location on")).not.toBeInTheDocument();
-    expect(screen.getByText("Starting…")).toBeInTheDocument();
+    expect(screen.queryByText("שיתוף המיקום פעיל")).not.toBeInTheDocument();
+    expect(screen.getByText("מתחילים…")).toBeInTheDocument();
   });
 
   it("shows waiting copy while GPS is temporarily unavailable", () => {
     render(<SeekerShareLocationCard uiState="waiting" />);
-    expect(screen.getByText("Waiting for GPS…")).toBeInTheDocument();
-    expect(screen.queryByText("Live location on")).not.toBeInTheDocument();
+    expect(screen.getByText("ממתינים ל-GPS…")).toBeInTheDocument();
+    expect(screen.queryByText("שיתוף המיקום פעיל")).not.toBeInTheDocument();
   });
 
   it("shows weak-signal copy without cancelling the claim", () => {
     render(<SeekerShareLocationCard uiState="weak" />);
-    expect(screen.getByText("Location signal is weak")).toBeInTheDocument();
+    expect(screen.getByText("אות המיקום חלש")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Stop sharing" }),
     ).not.toBeInTheDocument();
@@ -52,7 +52,7 @@ describe("SeekerShareLocationCard", () => {
 
   it("shows live status without Stop sharing", () => {
     render(<SeekerShareLocationCard uiState="sharing" />);
-    expect(screen.getByText("Live location on")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום פעיל")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Stop sharing" }),
     ).not.toBeInTheDocument();
@@ -60,7 +60,7 @@ describe("SeekerShareLocationCard", () => {
 
   it("shows paused status without Stop sharing", () => {
     render(<SeekerShareLocationCard uiState="paused" />);
-    expect(screen.getByText("Live location paused")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום מושהה")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Stop sharing" }),
     ).not.toBeInTheDocument();
@@ -68,9 +68,9 @@ describe("SeekerShareLocationCard", () => {
 
   it("warns when permission is denied and points to release", () => {
     render(<SeekerShareLocationCard uiState="denied" />);
-    expect(screen.getByText("Location permission needed")).toBeInTheDocument();
+    expect(screen.getByText("צריך הרשאת מיקום")).toBeInTheDocument();
     expect(screen.getByTestId("seeker-share-location-hint")).toHaveTextContent(
-      /Enable location|release the spot/i,
+      /ותרו על החניה/,
     );
     expect(screen.queryByText(/GeolocationPositionError/i)).not.toBeInTheDocument();
     expect(
@@ -80,7 +80,7 @@ describe("SeekerShareLocationCard", () => {
 
   it("shows delayed copy for temporary location loss", () => {
     render(<SeekerShareLocationCard uiState="unavailable" />);
-    expect(screen.getByText("Live location delayed")).toBeInTheDocument();
+    expect(screen.getByText("שיתוף המיקום מתעכב")).toBeInTheDocument();
     expect(screen.getByTestId("seeker-share-location-hint")).toBeInTheDocument();
   });
 });

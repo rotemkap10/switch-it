@@ -2,14 +2,18 @@
  * Detect stale Next.js client assets after a deploy (or a failed dynamic
  * import) and recover with a single hard reload.
  *
- * sessionStorage is per-tab. After one auto-reload, further stale errors in
- * that tab fall through to the error screen so a broken deploy cannot loop.
+ * sessionStorage is per-tab. After an auto-reload, further stale errors in
+ * that tab fall through to the error screen for a cooldown, so a broken deploy
+ * cannot loop while a long-lived tab can still recover from a later deploy.
  */
 
 export const STALE_CLIENT_BUILD_RECOVERY_KEY =
   "switch-it:stale-client-build-recovery";
 
+export const STALE_CLIENT_BUILD_RECOVERY_COOLDOWN_MS = 2 * 60_000;
+
 const STALE_MESSAGE_PATTERNS = [
+  /server action .* was not found on the server/i,
   /loading chunk [\w./-]+ failed/i,
   /failed to load chunk/i,
   /failed to fetch dynamically imported module/i,
@@ -60,7 +64,8 @@ function looksLikeStaleBuildText(text: string): boolean {
 }
 
 /**
- * True for webpack/Next chunk and RSC payload failures after a new deploy.
+ * True for webpack/Next chunk, RSC payload, and Server Action failures after a
+ * new deploy.
  * False for ordinary render/auth/network exceptions.
  */
 export function isStaleClientBuildError(error: unknown): boolean {
@@ -105,11 +110,18 @@ function writeRecoveryFlag(value: string): boolean {
 
 export function canRecoverFromStaleClientBuild(): boolean {
   const flag = readRecoveryFlag();
-  return flag !== "attempted" && flag !== "unreadable";
+  if (flag === "unreadable") {
+    return false;
+  }
+  const attemptedAtMs = Number(flag);
+  return (
+    !Number.isFinite(attemptedAtMs) ||
+    Math.abs(Date.now() - attemptedAtMs) >= STALE_CLIENT_BUILD_RECOVERY_COOLDOWN_MS
+  );
 }
 
 /**
- * One hard reload for a known stale-build error.
+ * One hard reload per cooldown for a known stale-build error.
  * Returns true only when reload was initiated.
  */
 let performHardReload = (): void => {
@@ -120,7 +132,7 @@ export function recoverFromStaleClientBuildOnce(): boolean {
   if (!canRecoverFromStaleClientBuild()) {
     return false;
   }
-  if (!writeRecoveryFlag("attempted")) {
+  if (!writeRecoveryFlag(String(Date.now()))) {
     return false;
   }
   performHardReload();
@@ -145,23 +157,6 @@ export function resetStaleClientBuildRecoveryForTests(): void {
   } catch {
     // jsdom without storage
   }
-}
-
-/** Strip query strings that might carry tokens from URLs in diagnostics. */
-export function sanitizeClientErrorText(text: string | undefined): string {
-  if (!text) {
-    return "";
-  }
-  return text
-    .replace(/https?:\/\/[^\s)'"]+/gi, (url) => {
-      try {
-        const parsed = new URL(url);
-        return `${parsed.origin}${parsed.pathname}`;
-      } catch {
-        return "[url]";
-      }
-    })
-    .slice(0, 500);
 }
 
 export function installStaleClientBuildListeners(): () => void {

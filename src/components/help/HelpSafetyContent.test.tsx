@@ -21,52 +21,49 @@ describe("HelpSafetyContent", () => {
     );
 
     expect(screen.getByTestId("help-section-how")).toHaveTextContent(
-      "Share",
+      "שיתוף",
     );
     expect(screen.getByTestId("help-section-how")).toHaveTextContent(
-      "Navigate to spot",
+      "ניווט לחניה",
     );
-    expect(screen.getByTestId("help-section-how")).toHaveTextContent("Waze");
-
-    expect(screen.getByTestId("help-section-timing")).toHaveTextContent(
-      "Now–10 minutes",
+    expect(screen.getByTestId("help-section-how")).toHaveTextContent(
+      "Waze",
     );
     expect(screen.getByTestId("help-section-timing")).toHaveTextContent(
-      "3 minutes",
+      "עכשיו עד 10 דקות",
     );
     expect(screen.getByTestId("help-section-timing")).toHaveTextContent(
-      "I'm leaving now",
+      "3 דקות",
     );
     expect(screen.getByTestId("help-section-timing")).toHaveTextContent(
-      "Wait 2 more min",
+      "יוצאים עכשיו",
     );
     expect(screen.getByTestId("help-section-timing")).toHaveTextContent(
-      "5 minutes",
+      "להמתין עוד 2 דק׳",
     );
-
-    expect(screen.getByTestId("help-section-complete")).toHaveTextContent(
-      "generic illustration",
-    );
-
-    expect(screen.getByTestId("help-section-complete")).toHaveTextContent(
-      "last 2 plate digits",
+    expect(screen.getByTestId("help-section-timing")).toHaveTextContent(
+      "עד 5 דקות",
     );
     expect(screen.getByTestId("help-section-complete")).toHaveTextContent(
-      "Confirm handoff",
+      "איור כללי",
     );
     expect(screen.getByTestId("help-section-complete")).toHaveTextContent(
-      "masked",
+      "2 הספרות האחרונות",
     );
-
-    expect(screen.getByTestId("help-section-credits")).toHaveTextContent(
-      "does not spend a credit",
+    expect(screen.getByTestId("help-section-complete")).toHaveTextContent(
+      "אישור המסירה",
+    );
+    expect(screen.getByTestId("help-section-complete")).toHaveTextContent(
+      "מוצגים חלקית",
     );
     expect(screen.getByTestId("help-section-credits")).toHaveTextContent(
-      "Release spot",
+      "לא עולה קרדיט",
     );
-
+    expect(screen.getByTestId("help-section-credits")).toHaveTextContent(
+      "ויתור על החניה",
+    );
     expect(screen.getByTestId("help-section-safety")).toHaveTextContent(
-      "does not reserve",
+      "לא שומרת",
     );
   });
 
@@ -90,7 +87,7 @@ describe("Help & Safety route wiring", () => {
     const proxy = source("src/lib/supabase/proxy.ts");
 
     expect(page).toContain("<AuthenticatedShell");
-    expect(page).toContain('title="Help & Safety"');
+    expect(page).toContain('title="עזרה ובטיחות"');
     expect(page).toContain('headerAlign="center"');
     expect(page).toContain('vehicleAccess="allow-incomplete"');
     expect(page).not.toContain("<AppNav");
@@ -98,8 +95,9 @@ describe("Help & Safety route wiring", () => {
     expect(loading).toContain("help-loading-shell");
     expect(profile).not.toContain("ProfileHelpLink");
     expect(profile).not.toContain("Help & Safety");
+    expect(profile).not.toContain("עזרה ובטיחות");
     expect(source("src/components/layout/ProfileMenu.tsx")).toContain(
-      "Help & Safety",
+      "עזרה ובטיחות",
     );
     expect(source("src/components/layout/ProfileMenu.tsx")).not.toContain(
       "HelpInfoIcon",

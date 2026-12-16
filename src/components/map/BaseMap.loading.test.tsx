@@ -161,7 +161,7 @@ describe("BaseMap loading lifecycle", () => {
     );
 
     expect(await screen.findByRole("status")).toHaveTextContent(
-      "Loading the map…",
+      "טוענים את המפה…",
     );
     expect(MapMock).toHaveBeenCalledTimes(1);
   });

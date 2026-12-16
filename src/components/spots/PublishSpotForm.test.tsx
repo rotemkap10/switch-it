@@ -7,6 +7,7 @@ import {
   PUBLISHER_POOR_LOCATION_WARNING,
   PublishSpotForm,
 } from "@/components/spots/PublishSpotForm";
+import { APP_ERROR_MESSAGES } from "@/lib/feedback/error-map";
 import { resetSharedForegroundLocationForTests } from "@/lib/map/shared-foreground-location";
 import { publishSpotSchema } from "@/lib/validations/spot";
 import { MAP_ADDRESS_SEARCH_ZOOM, MAP_DEFAULT_ZOOM, MAP_SELECTED_SPOT_ZOOM } from "@/lib/map/seekerMapConfig";
@@ -24,6 +25,13 @@ let pickerMountCount = 0;
 
 vi.mock("@/actions/spots", () => ({
   publishSpot: publishSpotMock,
+}));
+
+const refreshMock = vi.hoisted(() => vi.fn());
+
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ refresh: refreshMock }),
 }));
 
 const reverseGeocodeState = vi.hoisted(() => ({
@@ -99,7 +107,7 @@ vi.mock("@/components/spots/SpotLocationPickerLoader", async () => {
     return (
       <div
         role="img"
-        aria-label="Map to adjust your parking spot location"
+        aria-label="מפה לדיוק מיקום החניה"
         data-testid="leaver-map-picker"
         data-layout={layout}
         data-mount-id={String(mountIdRef.current)}
@@ -139,7 +147,7 @@ vi.mock("@/components/spots/SpotLocationPickerLoader", async () => {
         </button>
         <button
           type="button"
-          aria-label="Use my current location"
+          aria-label="שימוש במיקום הנוכחי שלי"
           onClick={() => {
             onCurrentLocationRequested?.();
             onCurrentLocationResolved?.({
@@ -263,7 +271,7 @@ describe("PublishSpotForm", () => {
     expect(screen.getByTestId("leave-time-slider")).toBeInTheDocument();
     expect(screen.getByTestId("leave-time-range")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Share spot" }),
+      screen.getByRole("button", { name: "שיתוף החניה" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "More" })).not.toBeInTheDocument();
     expect(screen.queryByText("Your parking spot")).not.toBeInTheDocument();
@@ -271,7 +279,7 @@ describe("PublishSpotForm", () => {
 
     await waitFor(() => {
       // Address label is display-only; we no longer show the exact fallback.
-      expect(screen.queryByText("Exact location marked on map")).not.toBeInTheDocument();
+      expect(screen.queryByText("המיקום המדויק מסומן במפה")).not.toBeInTheDocument();
       expect(
         screen.queryByText("Finding the address…"),
       ).not.toBeInTheDocument();
@@ -280,9 +288,9 @@ describe("PublishSpotForm", () => {
       ).not.toBeInTheDocument();
     });
     expect(
-      screen.getByRole("region", { name: "Parking spot location" }),
+      screen.getByRole("region", { name: "מיקום החניה" }),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Parking spot location")).not.toBeInTheDocument();
+    expect(screen.queryByText("מיקום החניה")).not.toBeInTheDocument();
     expect(
       screen.queryByTestId("publisher-location-accuracy"),
     ).not.toBeInTheDocument();
@@ -313,7 +321,7 @@ describe("PublishSpotForm", () => {
     const addressSearch = screen.getByTestId("publish-spot-address-search");
     const mapSection = screen.getByTestId("publish-spot-map-section");
     const actions = screen.getByTestId("publish-spot-actions");
-    const shareButton = screen.getByRole("button", { name: "Share spot" });
+    const shareButton = screen.getByRole("button", { name: "שיתוף החניה" });
     const sheet = screen.getByTestId("publish-spot-sheet");
 
     // Map-first overlays: map fills the stage; search floats above; leave + CTA in sheet.
@@ -337,7 +345,7 @@ describe("PublishSpotForm", () => {
     expect(form.contains(actions)).toBe(true);
     expect(form.contains(shareButton)).toBe(true);
     expect(actions.querySelector(".publisher-share-cta")).toBe(shareButton);
-    expect(screen.getAllByRole("button", { name: "Share spot" })).toHaveLength(
+    expect(screen.getAllByRole("button", { name: "שיתוף החניה" })).toHaveLength(
       1,
     );
     expect(actions.className).not.toContain(
@@ -359,7 +367,7 @@ describe("PublishSpotForm", () => {
     await user.click(screen.getByRole("button", { name: "Simulate map move" }));
     // Gesture start must not flip reverse-geocode React state (layout thrash).
     expect(reverseGeocodeState.notifyMapMoveStart).not.toHaveBeenCalled();
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
 
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
@@ -384,7 +392,7 @@ describe("PublishSpotForm", () => {
 
     const range = screen.getByTestId("leave-time-range");
     fireEvent.change(range, { target: { value: "10" } });
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
 
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
@@ -446,9 +454,9 @@ describe("PublishSpotForm", () => {
       screen.queryByTestId("publish-spot-location-loading"),
     ).not.toBeInTheDocument();
     expect(screen.getByTestId("publisher-location-status")).toHaveTextContent(
-      "Finding your location…",
+      "מאתרים את המיקום שלכם…",
     );
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
 
     success?.(position(32.085312, 34.781812, 10));
     await waitFor(() => {
@@ -456,7 +464,7 @@ describe("PublishSpotForm", () => {
         "Map at 32.085312, 34.781812",
       );
     });
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
     expect(screen.getByTestId("leaver-map-picker")).toHaveAttribute(
       "data-mount-id",
       "1",
@@ -478,7 +486,7 @@ describe("PublishSpotForm", () => {
 
     expect(screen.getByTestId("leaver-map-picker")).toBeInTheDocument();
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
     });
     expect(publishSpotMock).not.toHaveBeenCalled();
   });
@@ -515,7 +523,7 @@ describe("PublishSpotForm", () => {
         "Map at 32.26, 34.89",
       );
     });
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
   });
 
   it("reuses the shared GPS session when Share a Spot is remounted quickly", async () => {
@@ -596,26 +604,26 @@ describe("PublishSpotForm", () => {
 
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
     expect(
-      await screen.findByRole("button", { name: "Choose on map" }),
+      await screen.findByRole("button", { name: "בחירה במפה" }),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Choose on map" }));
+    await user.click(screen.getByRole("button", { name: "בחירה במפה" }));
 
     expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
       `Map at ${MAP_DEFAULT_CENTER.lat}, ${MAP_DEFAULT_CENTER.lng}`,
     );
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
 
     await user.click(
       screen.getByRole("button", { name: "Simulate touch without move" }),
     );
 
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
     expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
       `Map at ${MAP_DEFAULT_CENTER.lat}, ${MAP_DEFAULT_CENTER.lng}`,
     );
 
     await user.click(screen.getByRole("button", { name: "Simulate map move" }));
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
   });
 
   it("shows the blue current-location dot when initial GPS arrives", async () => {
@@ -660,10 +668,10 @@ describe("PublishSpotForm", () => {
 
     success?.(position(32.08, 34.78, 10));
     await waitFor(() => {
-      expect(screen.getByPlaceholderText("Search an address")).toBeInTheDocument();
+      expect(screen.getByPlaceholderText("חיפוש כתובת")).toBeInTheDocument();
     });
 
-    await user.type(screen.getByPlaceholderText("Search an address"), "Roth");
+    await user.type(screen.getByPlaceholderText("חיפוש כתובת"), "Roth");
     await waitFor(() => {
       expect(
         screen.getByRole("button", { name: "Rothschild Blvd 1, Tel Aviv" }),
@@ -676,7 +684,7 @@ describe("PublishSpotForm", () => {
     expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
       "Map at 32.064, 34.775",
     );
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
 
     success?.(position(32.085312, 34.781812, 8));
     expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
@@ -703,7 +711,7 @@ describe("PublishSpotForm", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Use my current location" }),
+      screen.getByRole("button", { name: "שימוש במיקום הנוכחי שלי" }),
     );
     expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
       "Map at 32.085312, 34.781812",
@@ -711,7 +719,7 @@ describe("PublishSpotForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Simulate map move" }));
     await user.click(
-      screen.getByRole("button", { name: "Use my current location" }),
+      screen.getByRole("button", { name: "שימוש במיקום הנוכחי שלי" }),
     );
     expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
       "Map at 32.085312, 34.781812",
@@ -738,7 +746,7 @@ describe("PublishSpotForm", () => {
     ).not.toBeInTheDocument();
     expect(
       await screen.findByText(
-        "Location permission denied. Place the pin on the map yourself.",
+        "אין הרשאת מיקום. מקמו את הסיכה במפה בעצמכם.",
       ),
     ).toBeInTheDocument();
     expect(screen.getByTestId("location-unavailable")).toBeInTheDocument();
@@ -747,7 +755,7 @@ describe("PublishSpotForm", () => {
       "1",
     );
 
-    await user.click(screen.getByRole("button", { name: "Choose on map" }));
+    await user.click(screen.getByRole("button", { name: "בחירה במפה" }));
 
     await waitFor(() => {
       expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
@@ -755,7 +763,7 @@ describe("PublishSpotForm", () => {
       );
       expect(
         screen.getByRole("img", {
-          name: "Map to adjust your parking spot location",
+          name: "מפה לדיוק מיקום החניה",
         }),
       ).toBeInTheDocument();
     });
@@ -765,15 +773,15 @@ describe("PublishSpotForm", () => {
       "1",
     );
     expect(
-      screen.getByRole("button", { name: "Use my current location" }),
+      screen.getByRole("button", { name: "שימוש במיקום הנוכחי שלי" }),
     ).toBeInTheDocument();
     expect(screen.queryByLabelText("Latitude")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
 
     await user.click(screen.getByRole("button", { name: "Simulate map move" }));
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
 
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
@@ -798,13 +806,13 @@ describe("PublishSpotForm", () => {
     );
     expect(
       await screen.findByText(
-        "Location unavailable. Choose the spot on the map manually.",
+        "המיקום לא זמין. בחרו את החניה במפה.",
       ),
     ).toBeInTheDocument();
     expect(screen.getByTestId("location-unavailable")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Choose on map" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "לנסות שוב" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "בחירה במפה" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
     expect(
       screen.queryByTestId("publish-spot-location-loading"),
     ).not.toBeInTheDocument();
@@ -828,11 +836,11 @@ describe("PublishSpotForm", () => {
     );
     expect(
       await screen.findByText(
-        "GPS timed out. Try again or place the pin on the map.",
+        "איתור המיקום נמשך יותר מדי זמן. נסו שוב או מקמו את הסיכה במפה.",
       ),
     ).toBeInTheDocument();
     expect(screen.getByTestId("location-unavailable")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
     expect(
       screen.queryByTestId("publish-spot-location-loading"),
     ).not.toBeInTheDocument();
@@ -854,14 +862,14 @@ describe("PublishSpotForm", () => {
 
     expect(screen.getByTestId("leaver-map-picker")).toBeInTheDocument();
     expect(
-      await screen.findByRole("button", { name: "Choose on map" }),
+      await screen.findByRole("button", { name: "בחירה במפה" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("leaver-map-picker")).toHaveAttribute(
       "data-mount-id",
       "1",
     );
 
-    await user.click(screen.getByRole("button", { name: "Choose on map" }));
+    await user.click(screen.getByRole("button", { name: "בחירה במפה" }));
 
     expect(screen.getByTestId("leaver-map-picker")).toHaveAttribute(
       "data-mount-id",
@@ -870,10 +878,10 @@ describe("PublishSpotForm", () => {
     expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
       `Map at ${MAP_DEFAULT_CENTER.lat}, ${MAP_DEFAULT_CENTER.lng}`,
     );
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
 
     await user.click(screen.getByRole("button", { name: "Simulate map move" }));
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
     expect(screen.getByTestId("leaver-map-picker")).toHaveAttribute(
       "data-mount-id",
       "1",
@@ -899,7 +907,7 @@ describe("PublishSpotForm", () => {
 
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
     expect(
-      await screen.findByRole("button", { name: "Try again" }),
+      await screen.findByRole("button", { name: "לנסות שוב" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("leaver-map-picker")).toHaveAttribute(
       "data-mount-id",
@@ -907,7 +915,7 @@ describe("PublishSpotForm", () => {
     );
 
     shouldFail = false;
-    await user.click(screen.getByRole("button", { name: "Try again" }));
+    await user.click(screen.getByRole("button", { name: "לנסות שוב" }));
 
     await waitFor(() => {
       expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
@@ -919,7 +927,7 @@ describe("PublishSpotForm", () => {
       "1",
     );
     expect(screen.queryByTestId("location-unavailable")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
   });
 
   it("shows current-location control after geolocation success and in choose-on-map mode", async () => {
@@ -930,7 +938,7 @@ describe("PublishSpotForm", () => {
       expect(screen.getByTestId("leaver-map-picker")).toBeInTheDocument();
     });
     expect(
-      screen.getByRole("button", { name: "Use my current location" }),
+      screen.getByRole("button", { name: "שימוש במיקום הנוכחי שלי" }),
     ).toBeInTheDocument();
     unmount();
     resetSharedForegroundLocationForTests();
@@ -947,11 +955,11 @@ describe("PublishSpotForm", () => {
 
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
     expect(
-      await screen.findByRole("button", { name: "Choose on map" }),
+      await screen.findByRole("button", { name: "בחירה במפה" }),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Choose on map" }));
+    await user.click(screen.getByRole("button", { name: "בחירה במפה" }));
     expect(
-      screen.getByRole("button", { name: "Use my current location" }),
+      screen.getByRole("button", { name: "שימוש במיקום הנוכחי שלי" }),
     ).toBeInTheDocument();
   });
 
@@ -969,7 +977,7 @@ describe("PublishSpotForm", () => {
       );
     });
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
 
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
@@ -991,7 +999,7 @@ describe("PublishSpotForm", () => {
       expect(screen.getByTestId("leaver-map-picker")).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
 
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
@@ -1031,19 +1039,49 @@ describe("PublishSpotForm", () => {
       expect(screen.getByTestId("leaver-map-picker")).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
 
     const pendingButton = await screen.findByRole("button", {
-      name: "Sharing…",
+      name: "משתפים…",
     });
     expect(pendingButton).toBeDisabled();
 
     resolvePublish({});
     await waitFor(() => {
       expect(
-        screen.getByRole("button", { name: "Share spot" }),
+        screen.getByRole("button", { name: "שיתוף החניה" }),
       ).toBeEnabled();
     });
+  });
+
+  it("keeps the form and reports every dropped connection, then loads a spot that did go through", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError("Failed to fetch"));
+    vi.stubGlobal("fetch", fetchMock);
+    publishSpotMock.mockRejectedValue(new TypeError("Failed to fetch"));
+    refreshMock.mockReset();
+
+    render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
+    await waitFor(() => {
+      expect(screen.getByTestId("leaver-map-picker")).toBeInTheDocument();
+    });
+
+    for (const attempt of [1, 2]) {
+      await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
+      await waitFor(() => {
+        expect(publishSpotMock).toHaveBeenCalledTimes(attempt);
+        expect(fetchMock).toHaveBeenCalledTimes(attempt);
+      });
+      expect(
+        (await screen.findAllByText(APP_ERROR_MESSAGES.NETWORK)).length,
+      ).toBeGreaterThan(0);
+    }
+    expect(screen.getByTestId("publish-spot-form")).toBeInTheDocument();
+    expect(refreshMock).not.toHaveBeenCalled();
+
+    fetchMock.mockResolvedValue(new Response(null));
+    window.dispatchEvent(new Event("online"));
+    await waitFor(() => expect(refreshMock).toHaveBeenCalledTimes(1));
   });
 
   it("prefers the more accurate GPS fix when several arrive", async () => {
@@ -1135,7 +1173,7 @@ describe("PublishSpotForm", () => {
     ).not.toBeInTheDocument();
     expect(screen.queryByText(/Location accuracy:/i)).not.toBeInTheDocument();
 
-    const shareButton = screen.getByRole("button", { name: "Share spot" });
+    const shareButton = screen.getByRole("button", { name: "שיתוף החניה" });
     expect(shareButton).toBeEnabled();
     await user.click(shareButton);
     await waitFor(() => {
@@ -1208,7 +1246,7 @@ describe("PublishSpotForm", () => {
       "Map at 32.111111, 34.222222",
     );
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
     });
@@ -1231,7 +1269,7 @@ describe("PublishSpotForm", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Use my current location" }),
+      screen.getByRole("button", { name: "שימוש במיקום הנוכחי שלי" }),
     );
 
     expect(screen.getByTestId("leaver-map-picker")).toHaveTextContent(
@@ -1257,7 +1295,7 @@ describe("PublishSpotForm", () => {
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
 
     const searchInput = await screen.findByPlaceholderText(
-      "Search an address",
+      "חיפוש כתובת",
     );
     await user.type(searchInput, "Dizengoff 100, Tel Aviv");
 
@@ -1284,7 +1322,7 @@ describe("PublishSpotForm", () => {
       String(MAP_ADDRESS_SEARCH_ZOOM),
     );
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
 
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
@@ -1309,7 +1347,7 @@ describe("PublishSpotForm", () => {
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
 
     const searchInput = await screen.findByPlaceholderText(
-      "Search an address",
+      "חיפוש כתובת",
     );
     await user.type(searchInput, "Tel Aviv");
     await new Promise((resolve) => window.setTimeout(resolve, 400));
@@ -1319,7 +1357,7 @@ describe("PublishSpotForm", () => {
       "data-recenter-zoom",
       String(MAP_DEFAULT_ZOOM),
     );
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
     expect(screen.queryByText(/house number/i)).not.toBeInTheDocument();
   });
 
@@ -1337,7 +1375,7 @@ describe("PublishSpotForm", () => {
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
 
     const searchInput = await screen.findByPlaceholderText(
-      "Search an address",
+      "חיפוש כתובת",
     );
     await user.type(searchInput, "Dizengoff 200");
     await new Promise((resolve) => window.setTimeout(resolve, 400));
@@ -1354,7 +1392,7 @@ describe("PublishSpotForm", () => {
       "Map at 32.111111, 34.222222",
     );
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
     });
@@ -1398,7 +1436,7 @@ describe("PublishSpotForm", () => {
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
 
     const searchInput = await screen.findByPlaceholderText(
-      "Search an address",
+      "חיפוש כתובת",
     );
 
     await user.type(searchInput, "First address");
@@ -1432,7 +1470,7 @@ describe("PublishSpotForm", () => {
     // The stale result should not appear as a suggestion.
     expect(screen.queryByText("Result 1")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
     });
@@ -1456,7 +1494,7 @@ describe("PublishSpotForm", () => {
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
 
     const searchInput = await screen.findByPlaceholderText(
-      "Search an address",
+      "חיפוש כתובת",
     );
 
     await user.type(searchInput, "דיזינגוף תל אביב");
@@ -1490,7 +1528,7 @@ describe("PublishSpotForm", () => {
       "data-recenter-zoom",
       String(MAP_SELECTED_SPOT_ZOOM),
     );
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
   });
 
   it("confirms a Hebrew house-number result without extra copy", async () => {
@@ -1507,7 +1545,7 @@ describe("PublishSpotForm", () => {
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
 
     const searchInput = await screen.findByPlaceholderText(
-      "Search an address",
+      "חיפוש כתובת",
     );
     await user.type(searchInput, "דיזנגוף 23");
     await new Promise((resolve) => window.setTimeout(resolve, 400));
@@ -1525,7 +1563,7 @@ describe("PublishSpotForm", () => {
       "data-recenter-zoom",
       String(MAP_ADDRESS_SEARCH_ZOOM),
     );
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
     expect(screen.queryByText(/house number/i)).not.toBeInTheDocument();
   });
 
@@ -1543,7 +1581,7 @@ describe("PublishSpotForm", () => {
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
 
     const searchInput = await screen.findByPlaceholderText(
-      "Search an address",
+      "חיפוש כתובת",
     );
 
     await user.type(searchInput, "דיזנגוף 100 תל אביב");
@@ -1560,7 +1598,7 @@ describe("PublishSpotForm", () => {
       "data-recenter-zoom",
       String(MAP_SELECTED_SPOT_ZOOM),
     );
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeDisabled();
     expect(screen.queryByText(/house number/i)).not.toBeInTheDocument();
     expect(
       screen.queryByText(/exact (location|address|house)/i),
@@ -1570,9 +1608,9 @@ describe("PublishSpotForm", () => {
     ).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Simulate map move" }));
-    expect(screen.getByRole("button", { name: "Share spot" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "שיתוף החניה" })).toBeEnabled();
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
     });
@@ -1601,7 +1639,7 @@ describe("PublishSpotForm", () => {
     render(<FeedbackShell><PublishSpotForm /></FeedbackShell>);
 
     const searchInput = await screen.findByPlaceholderText(
-      "Search an address",
+      "חיפוש כתובת",
     );
 
     await user.type(searchInput, "דיזינגוף תל אביב");
@@ -1638,10 +1676,10 @@ describe("PublishSpotForm", () => {
 
     // Address is display-only and never blocks publishing.
     expect(
-      screen.queryByText("Exact location marked on map"),
+      screen.queryByText("המיקום המדויק מסומן במפה"),
     ).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Share spot" }));
+    await user.click(screen.getByRole("button", { name: "שיתוף החניה" }));
     await waitFor(() => {
       expect(publishSpotMock).toHaveBeenCalledTimes(1);
     });

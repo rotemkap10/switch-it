@@ -8,13 +8,13 @@ import type { MapSpot } from "@/types/map-spot";
 vi.mock("@/components/map/ClaimSpotButton", () => ({
   ClaimSpotButton: ({ spotId }: { spotId: string }) => (
     <button type="button" data-spot-id={spotId}>
-      I’m on my way
+      אני בדרך
     </button>
   ),
 }));
 
 vi.mock("@/components/ui/Countdown", () => ({
-  Countdown: () => <span>Available in 5:00</span>,
+  Countdown: () => <span>מתפנה בעוד 5:00</span>,
 }));
 
 const spot: MapSpot = {
@@ -33,14 +33,14 @@ describe("SelectedSpotCard bottom sheet", () => {
       <SelectedSpotCard
         spot={spot}
         onClose={vi.fn()}
-        distanceLabel="120 m away"
+        distanceLabel="במרחק 120 מ׳"
       />,
     );
 
     const region = screen.getByRole("region", { name: "Arlozorov Street" });
     expect(region.className).toContain("map-bottom-sheet");
     expect(region.className).toContain("map-bottom-sheet--selected");
-    expect(screen.getByText("120 m away")).toBeInTheDocument();
+    expect(screen.getByText("במרחק 120 מ׳")).toBeInTheDocument();
     expect(screen.getByTestId("selected-spot-claim-action")).toBeInTheDocument();
     expect(
       screen.queryByText(/Claim this shared handoff if you can arrive in time/i),
@@ -51,12 +51,12 @@ describe("SelectedSpotCard bottom sheet", () => {
     expect(
       screen.queryByText(/Live location is required/i),
     ).not.toBeInTheDocument();
-    expect(screen.getByText("Available in 5:00")).toBeInTheDocument();
+    expect(screen.getByText("מתפנה בעוד 5:00")).toBeInTheDocument();
     expect(
-      screen.getAllByRole("button", { name: "I’m on my way" }),
+      screen.getAllByRole("button", { name: "אני בדרך" }),
     ).toHaveLength(1);
     expect(
-      screen.getByRole("button", { name: "Close spot details" }),
+      screen.getByRole("button", { name: "סגירת פרטי החניה" }),
     ).toBeInTheDocument();
   });
 
@@ -65,7 +65,7 @@ describe("SelectedSpotCard bottom sheet", () => {
     const onClose = vi.fn();
     render(<SelectedSpotCard spot={spot} onClose={onClose} />);
 
-    await user.click(screen.getByRole("button", { name: "Close spot details" }));
+    await user.click(screen.getByRole("button", { name: "סגירת פרטי החניה" }));
     await waitFor(() => {
       expect(onClose).toHaveBeenCalledTimes(1);
     });
@@ -88,10 +88,10 @@ describe("SelectedSpotCard bottom sheet", () => {
     );
 
     expect(screen.getByTestId("selected-spot-distance")).toHaveTextContent(
-      "Too far to claim",
+      "רחוק מדי",
     );
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeEnabled();
     expect(screen.queryByTestId("claim-too-far-notice")).not.toBeInTheDocument();
     expect(screen.queryByTestId("claim-local-error")).not.toBeInTheDocument();
@@ -109,8 +109,8 @@ describe("SelectedSpotCard bottom sheet", () => {
       />,
     );
 
-    expect(screen.getByText("Available now")).toBeInTheDocument();
-    expect(screen.queryByText("Available in 5:00")).not.toBeInTheDocument();
+    expect(screen.getByText("פנויה עכשיו")).toBeInTheDocument();
+    expect(screen.queryByText("מתפנה בעוד 5:00")).not.toBeInTheDocument();
   });
 
   it("keeps claim available when the seeker moves between outside and inside the radius", () => {
@@ -123,7 +123,7 @@ describe("SelectedSpotCard bottom sheet", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeInTheDocument();
 
     rerender(
@@ -135,7 +135,7 @@ describe("SelectedSpotCard bottom sheet", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "I’m on my way" }),
+      screen.getByRole("button", { name: "אני בדרך" }),
     ).toBeInTheDocument();
   });
 });

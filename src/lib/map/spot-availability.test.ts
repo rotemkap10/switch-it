@@ -12,16 +12,16 @@ describe("spot availability helpers", () => {
   it("shows Available now at or after available_at", () => {
     expect(
       formatSpotAvailabilityLabel("2026-08-05T11:59:00.000Z", now),
-    ).toBe("Available now");
+    ).toBe("פנויה עכשיו");
     expect(
       formatSpotAvailabilityLabel("2026-08-05T12:00:00.000Z", now),
-    ).toBe("Available now");
+    ).toBe("פנויה עכשיו");
   });
 
   it("shows minute-level pending copy before available_at", () => {
     expect(
       formatSpotAvailabilityLabel("2026-08-05T12:07:00.000Z", now),
-    ).toBe("Available in 7 min");
+    ).toBe("מתפנה בעוד 7 דק׳");
   });
 
   it("shows Available now after I'm leaving now even if available_at is still future", () => {
@@ -31,7 +31,7 @@ describe("spot availability helpers", () => {
         now,
         "2026-08-05T12:00:00.000Z",
       ),
-    ).toBe("Available now");
+    ).toBe("פנויה עכשיו");
   });
 
   it("filters expired spots", () => {
@@ -50,7 +50,7 @@ describe("spot availability helpers", () => {
     expect(spotCarouselAddressLabel("Arlozorov Street")).toBe(
       "Arlozorov Street",
     );
-    expect(spotCarouselAddressLabel("  ")).toBe("Parking spot on the map");
-    expect(spotCarouselAddressLabel(null)).toBe("Parking spot on the map");
+    expect(spotCarouselAddressLabel("  ")).toBe("חניה המסומנת במפה");
+    expect(spotCarouselAddressLabel(null)).toBe("חניה המסומנת במפה");
   });
 });

@@ -6,6 +6,8 @@
  * status = completed. One claim produces one overlay per device.
  */
 
+import { forgetLastActiveClaim } from "@/lib/handoff/last-active-claim";
+
 /** Minimum time the success overlay stays readable on the auto-dismiss path. */
 export const HANDOFF_COMPLETION_SUCCESS_MS = 2500;
 /** Short fade after the destination view is ready (matches `--motion-fast`). */
@@ -20,14 +22,14 @@ export type HandoffCompletionSuccessEvent = {
 
 export const HANDOFF_COMPLETION_COPY = {
   publisher: {
-    title: "Handoff completed!",
-    credit: "+1 credit",
-    detail: "Thanks for sharing your spot.",
+    title: "המסירה הושלמה!",
+    credit: "\u200E+1 קרדיט",
+    detail: "תודה ששיתפתם את החניה.",
   },
   seeker: {
-    title: "Handoff completed!",
-    credit: "−1 credit",
-    detail: "Enjoy your parking spot.",
+    title: "המסירה הושלמה!",
+    credit: "\u200E−1 קרדיט",
+    detail: "תיהנו מהחניה.",
   },
 } as const;
 
@@ -68,6 +70,7 @@ export function dismissHandoffCompletionSuccess(): void {
   if (current == null) {
     return;
   }
+  forgetLastActiveClaim(current.role, current.claimId);
   current = null;
   emit(null);
 }

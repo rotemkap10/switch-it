@@ -41,8 +41,8 @@ describe("ProfileForm", () => {
       "data-initial",
       "A",
     );
-    expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument();
-    expect(screen.queryByLabelText("Display name")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "עריכה" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("שם תצוגה")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Done" })).not.toBeInTheDocument();
   });
 
@@ -54,15 +54,15 @@ describe("ProfileForm", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Edit" }));
-    const input = screen.getByLabelText("Display name");
+    await user.click(screen.getByRole("button", { name: "עריכה" }));
+    const input = screen.getByLabelText("שם תצוגה");
     await user.clear(input);
     await user.type(input, "Changed");
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "ביטול" }));
 
     expect(screen.getByTestId("display-name-summary")).toHaveTextContent("Alex");
-    await user.click(screen.getByRole("button", { name: "Edit" }));
-    expect(screen.getByLabelText("Display name")).toHaveValue("Alex");
+    await user.click(screen.getByRole("button", { name: "עריכה" }));
+    expect(screen.getByLabelText("שם תצוגה")).toHaveValue("Alex");
   });
 
   it("collapses after a successful save", async () => {
@@ -77,11 +77,11 @@ describe("ProfileForm", () => {
       </FeedbackShell>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Edit" }));
-    const input = screen.getByLabelText("Display name");
+    await user.click(screen.getByRole("button", { name: "עריכה" }));
+    const input = screen.getByLabelText("שם תצוגה");
     await user.clear(input);
     await user.type(input, "Jordan");
-    await user.click(screen.getByRole("button", { name: "Save changes" }));
+    await user.click(screen.getByRole("button", { name: "שמירת השינויים" }));
 
     await waitFor(() => {
       expect(screen.getByTestId("display-name-summary")).toHaveTextContent(

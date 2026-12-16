@@ -19,8 +19,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       <InitialShellReadyMarker />
       <AuthBrand />
       <div className="auth-page-header">
-        <h1 className="auth-page-title">Welcome back</h1>
-        <p className="auth-page-helper">Sign in to continue.</p>
+        <h1 className="auth-page-title">שמחים לראות אתכם שוב</h1>
+        <p className="auth-page-helper">התחברו כדי להמשיך.</p>
       </div>
       <div className="mobile-form-surface">
         <LoginForm
@@ -29,12 +29,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         />
       </div>
       <p className="auth-secondary-link">
-        New to Switch It?{" "}
+        חדשים ב-Switch It?{" "}
         <Link
           href="/register"
           className="font-medium text-accent-hover underline-offset-2 hover:underline"
         >
-          Create an account
+          יצירת חשבון
         </Link>
       </p>
     </main>

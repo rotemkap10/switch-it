@@ -25,7 +25,7 @@ describe("getVehicleSummaryLines", () => {
         vehicle_type: "suv",
       }),
     ).toEqual({
-      colorType: "White",
+      colorType: "לבן",
       makeModel: "Hyundai Tucson",
       plate: "12-345-67",
       vehicleType: "suv",
@@ -43,7 +43,7 @@ describe("getVehicleSummaryLines", () => {
         vehicle_type: null,
       }),
     ).toMatchObject({
-      colorType: "White",
+      colorType: "לבן",
       vehicleType: "sedan",
     });
   });

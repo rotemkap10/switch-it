@@ -6,12 +6,12 @@ import {
 /** Accessible / display label for the leave-delay slider value. */
 export function leaveDelayValueText(minutes: number): string {
   if (minutes <= 0) {
-    return "Now";
+    return "עכשיו";
   }
   if (minutes === 1) {
-    return "In 1 minute";
+    return "בעוד דקה";
   }
-  return `In ${minutes} minutes`;
+  return `בעוד ${minutes} דקות`;
 }
 
 export const LEAVE_DELAY_RANGE = {

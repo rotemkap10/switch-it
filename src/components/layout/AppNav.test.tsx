@@ -69,7 +69,7 @@ describe("AppNav", () => {
       "/branding/switch-it-logo.png",
     );
     expect(
-      screen.getByRole("button", { name: "Profile menu for Alex" }),
+      screen.getByRole("button", { name: "תפריט הפרופיל של Alex" }),
     ).toBeInTheDocument();
     expect(modeRow.querySelector('[data-testid="mode-switch"]')).not.toBeNull();
   });
@@ -86,16 +86,16 @@ describe("AppNav", () => {
     render(<AppNav displayName="Alex" />);
 
     expect(
-      screen.getAllByRole("tab", { name: "Find parking" }).length,
+      screen.getAllByRole("tab", { name: "חיפוש חניה" }).length,
     ).toBeGreaterThan(0);
     expect(
-      screen.getAllByRole("tab", { name: "Share a spot" }).length,
+      screen.getAllByRole("tab", { name: "שיתוף חניה" }).length,
     ).toBeGreaterThan(0);
     expect(screen.queryByText("Looking")).not.toBeInTheDocument();
     expect(screen.queryByText("Leaving")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "My spot" })).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Log out" }),
+      screen.queryByRole("button", { name: "התנתקות" }),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("navigation", { name: "Mobile" }),
@@ -127,19 +127,19 @@ describe("AppNav", () => {
   it("selects Find parking on /map and Share a spot on /spots/new", () => {
     const { rerender } = render(<AppNav />);
     expect(
-      screen.getAllByRole("tab", { name: "Find parking" })[0],
+      screen.getAllByRole("tab", { name: "חיפוש חניה" })[0],
     ).toHaveAttribute("aria-selected", "true");
     expect(
-      screen.getAllByRole("tab", { name: "Share a spot" })[0],
+      screen.getAllByRole("tab", { name: "שיתוף חניה" })[0],
     ).toHaveAttribute("aria-selected", "false");
 
     navigationState.pathname = "/spots/new";
     rerender(<AppNav />);
     expect(
-      screen.getAllByRole("tab", { name: "Share a spot" })[0],
+      screen.getAllByRole("tab", { name: "שיתוף חניה" })[0],
     ).toHaveAttribute("aria-selected", "true");
     expect(
-      screen.getAllByRole("tab", { name: "Find parking" })[0],
+      screen.getAllByRole("tab", { name: "חיפוש חניה" })[0],
     ).toHaveAttribute("aria-selected", "false");
   });
 
@@ -150,10 +150,10 @@ describe("AppNav", () => {
       modeState.mode = "leaver";
       render(<AppNav />);
       expect(
-        screen.getAllByRole("tab", { name: "Find parking" })[0],
+        screen.getAllByRole("tab", { name: "חיפוש חניה" })[0],
       ).toHaveAttribute("aria-selected", "false");
       expect(
-        screen.getAllByRole("tab", { name: "Share a spot" })[0],
+        screen.getAllByRole("tab", { name: "שיתוף חניה" })[0],
       ).toHaveAttribute("aria-selected", "false");
     },
   );
@@ -163,24 +163,24 @@ describe("AppNav", () => {
     render(<AppNav displayName="Alex" />);
 
     await user.click(
-      screen.getByRole("button", { name: "Profile menu for Alex" }),
+      screen.getByRole("button", { name: "תפריט הפרופיל של Alex" }),
     );
-    expect(screen.getByRole("menuitem", { name: "Profile" })).toHaveAttribute(
+    expect(screen.getByRole("menuitem", { name: "פרופיל" })).toHaveAttribute(
       "href",
       "/profile",
     );
     expect(
-      screen.getByRole("menuitem", { name: "Help & Safety" }),
+      screen.getByRole("menuitem", { name: "עזרה ובטיחות" }),
     ).toHaveAttribute("href", "/help");
-    expect(screen.getByRole("menuitem", { name: "History" })).toHaveAttribute(
+    expect(screen.getByRole("menuitem", { name: "היסטוריה" })).toHaveAttribute(
       "href",
       "/history",
     );
     expect(
-      screen.getByRole("menuitem", { name: "Log out" }),
+      screen.getByRole("menuitem", { name: "התנתקות" }),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("help-info-icon")).not.toBeInTheDocument();
     const items = screen.getAllByRole("menuitem").map((item) => item.textContent);
-    expect(items.slice(0, 3)).toEqual(["Profile", "History", "Help & Safety"]);
+    expect(items.slice(0, 3)).toEqual(["פרופיל", "היסטוריה", "עזרה ובטיחות"]);
   });
 });

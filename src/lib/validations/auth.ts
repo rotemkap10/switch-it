@@ -7,9 +7,9 @@ export const registerSchema = z.object({
   display_name: z
     .string()
     .trim()
-    .min(1, "Display name is required.")
-    .max(50, "Display name must be at most 50 characters."),
-  email: z.email("Enter a valid email address."),
+    .min(1, "צריך להזין שם תצוגה.")
+    .max(50, "שם התצוגה יכול לכלול עד 50 תווים."),
+  email: z.email("הזינו כתובת אימייל תקינה."),
   password: z.string().superRefine((value, ctx) => {
     const failure = describePasswordPolicyFailure(value);
     if (failure) {
@@ -23,13 +23,13 @@ export const registerSchema = z.object({
 
 /** Login only requires a non-empty password — do not apply signup policy. */
 export const loginSchema = z.object({
-  email: z.email("Enter a valid email address."),
-  password: z.string().min(1, "Password is required."),
+  email: z.email("הזינו כתובת אימייל תקינה."),
+  password: z.string().min(1, "צריך להזין סיסמה."),
   next: z.string().optional(),
 });
 
 export const forgotPasswordSchema = z.object({
-  email: z.email("Enter a valid email address."),
+  email: z.email("הזינו כתובת אימייל תקינה."),
 });
 
 export const resetPasswordSchema = z
@@ -43,7 +43,7 @@ export const resetPasswordSchema = z
         });
       }
     }),
-    confirm_password: z.string().min(1, "Confirm your new password."),
+    confirm_password: z.string().min(1, "הזינו שוב את הסיסמה החדשה."),
   })
   .superRefine((value, ctx) => {
     if (value.password !== value.confirm_password) {

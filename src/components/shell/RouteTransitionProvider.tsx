@@ -313,9 +313,9 @@ export function RouteTransitionProvider({
           data-testid="route-transition-overlay"
         >
           <BrandedLoadingState
-            label="Loading…"
+            label="טוענים…"
             variant="page"
-            ariaLabel="Loading page"
+            ariaLabel="הדף נטען"
             className="route-transition-overlay__inner"
           />
         </div>

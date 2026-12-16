@@ -20,6 +20,9 @@ function isProtectedPath(pathname: string): boolean {
   );
 }
 
+/** Exposed for tests: public pages such as /privacy must not require sign-in. */
+export const isProtectedPathForTests = isProtectedPath;
+
 function isAuthPage(pathname: string): boolean {
   return AUTH_PAGES.some(
     (page) => pathname === page || pathname.startsWith(`${page}/`),

@@ -115,12 +115,18 @@ export function SeekerMapExperience({
     });
   }, [activeClaim, forceStop]);
 
+  // Key on claim id + deadline, not the activeClaim object: every RSC refresh
+  // creates a new object, and restarting on each one tears down the GPS watch.
+  // A new deadline still restarts, so sharing resumes after an extension.
+  // Denied / unavailable retries are owned by ActiveClaimPanel.
+  const sharingClaimId = activeClaim?.claimId ?? null;
+  const sharingDeadline = activeClaim?.spotExpiresAt ?? null;
   useEffect(() => {
-    if (!activeClaim) {
+    if (!sharingClaimId) {
       return;
     }
     void startSharing();
-  }, [activeClaim, startSharing]);
+  }, [sharingClaimId, sharingDeadline, startSharing]);
 
   useEffect(() => {
     if (!activeClaim) {
@@ -196,7 +202,7 @@ export function SeekerMapExperience({
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center p-4">
-            <Alert tone="error">Map unavailable until spots can load.</Alert>
+            <Alert tone="error">המפה תוצג אחרי שהחניות ייטענו.</Alert>
           </div>
         )}
       </div>
@@ -208,18 +214,18 @@ export function SeekerMapExperience({
             <div className="pointer-events-none absolute inset-x-0 top-3 z-30 flex flex-col gap-2 px-[var(--app-phone-gutter)] md:left-auto md:right-3 md:w-80">
               {spotsError ? (
                 <div className="pointer-events-auto">
-                  <Alert tone="error">Could not load parking spots.</Alert>
+                  <Alert tone="error">לא הצלחנו לטעון את החניות.</Alert>
                 </div>
               ) : null}
               {activeClaimError ? (
                 <div className="pointer-events-auto">
-                  <Alert tone="error">Could not load your active trip.</Alert>
+                  <Alert tone="error">לא הצלחנו לטעון את הנסיעה הפעילה.</Alert>
                 </div>
               ) : null}
               {ownedSpotError ? (
                 <div className="pointer-events-auto">
                   <Alert tone="error">
-                    Could not check your published spot.
+                    לא הצלחנו לבדוק את החניה שפרסמתם.
                   </Alert>
                 </div>
               ) : null}
@@ -227,7 +233,7 @@ export function SeekerMapExperience({
           ) : null}
 
           {showOwnSpot ? (
-            <div className="pointer-events-none absolute right-3 top-3 z-20">
+            <div className="pointer-events-none absolute end-3 top-3 z-20">
               <div className="pointer-events-auto">
                 <OwnSpotNotice />
               </div>
@@ -256,24 +262,24 @@ export function SeekerMapExperience({
             <div
               className={[
                 "pointer-events-none absolute z-20",
-                "left-[var(--app-phone-gutter)] top-3",
+                "start-[var(--app-phone-gutter)] top-3",
               ].join(" ")}
             >
               <div
                 data-testid="map-empty-overlay"
-                className="map-empty-notice pointer-events-auto rounded-[var(--radius-card)] border border-border bg-surface px-3.5 py-2.5 text-left shadow-[var(--shadow-card)] motion-fade-in"
+                className="map-empty-notice pointer-events-auto rounded-[var(--radius-card)] border border-border bg-surface px-3.5 py-2.5 text-start shadow-[var(--shadow-card)] motion-fade-in"
               >
                 <p className="text-sm font-semibold text-foreground">
-                  No spots nearby yet
+                  אין עדיין חניות בסביבה
                 </p>
                 <p className="mt-1 text-xs leading-5 text-muted">
-                  New spots will appear here automatically.
+                  חניות חדשות יופיעו כאן אוטומטית.
                 </p>
                 <Link
                   href="/spots/new"
                   className="mt-1.5 inline-block text-xs font-medium text-accent-hover underline-offset-2 hover:underline"
                 >
-                  Share a spot
+                  שיתוף חניה
                 </Link>
               </div>
             </div>

@@ -24,18 +24,17 @@ export function HandoffPushPreprompt({
           id="handoff-push-preprompt-title"
           className="text-lg font-semibold text-foreground"
         >
-          Stay updated during your handoff
+          עדכונים במהלך המסירה
         </h2>
         <p className="mt-2 text-sm text-muted">
-          Allow notifications so we can alert you if the other driver cancels,
-          gets close, or the handoff changes while you&apos;re using Waze.
+          אשרו התראות כדי שנוכל לעדכן אתכם אם הנהג השני מבטל או מתקרב, או אם משהו משתנה בזמן שאתם ב-Waze.
         </p>
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
           <Button type="button" variant="secondary" onClick={onNotNow}>
-            Not now
+            לא עכשיו
           </Button>
           <Button type="button" onClick={onEnable}>
-            Enable notifications
+            הפעלת התראות
           </Button>
         </div>
       </div>

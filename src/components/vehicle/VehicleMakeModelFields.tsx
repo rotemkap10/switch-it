@@ -121,19 +121,19 @@ export function VehicleMakeModelFields({
         {makeMode === "catalog" ? (
           <Combobox
             id="vehicle_make"
-            label="Manufacturer"
+            label="יצרן"
             value={catalogMake?.name ?? ""}
             onChange={selectCatalogMake}
             options={makeOptions}
             disabled={disabled}
-            placeholder="Select manufacturer"
-            emptyText="No matching manufacturers"
+            placeholder="בחירת יצרן"
+            emptyText="לא נמצא יצרן מתאים"
             error={makeError}
           />
         ) : (
           <Input
             id="vehicle_make"
-            label="Manufacturer"
+            label="יצרן"
             type="text"
             autoComplete="off"
             autoCapitalize="words"
@@ -141,7 +141,7 @@ export function VehicleMakeModelFields({
             value={make}
             onChange={(event) => onChange({ make: event.target.value, model })}
             disabled={disabled}
-            placeholder="Enter manufacturer"
+            placeholder="הזנת יצרן"
             error={makeError}
           />
         )}
@@ -157,7 +157,7 @@ export function VehicleMakeModelFields({
             disabled={disabled}
             data-testid="vehicle-make-not-listed"
           >
-            Can&apos;t find your manufacturer?
+            היצרן לא ברשימה?
           </button>
         ) : (
           <button
@@ -167,7 +167,7 @@ export function VehicleMakeModelFields({
             disabled={disabled}
             data-testid="vehicle-make-use-catalog"
           >
-            Choose manufacturer from list
+            בחירת יצרן מהרשימה
           </button>
         )}
       </div>
@@ -176,21 +176,21 @@ export function VehicleMakeModelFields({
         {showModelCombobox ? (
           <Combobox
             id="vehicle_model"
-            label="Model"
+            label="דגם"
             value={matchModel(make, model) ?? ""}
             onChange={selectCatalogModel}
             options={modelOptions}
             disabled={!modelEnabled}
             placeholder={
-              make.trim() ? "Select model" : "Select manufacturer first"
+              make.trim() ? "בחירת דגם" : "קודם בוחרים יצרן"
             }
-            emptyText="No matching models"
+            emptyText="לא נמצא דגם מתאים"
             error={modelError}
           />
         ) : (
           <Input
             id="vehicle_model"
-            label="Model"
+            label="דגם"
             type="text"
             autoComplete="off"
             autoCapitalize="words"
@@ -199,7 +199,7 @@ export function VehicleMakeModelFields({
             onChange={(event) => onChange({ make, model: event.target.value })}
             disabled={!modelEnabled}
             placeholder={
-              make.trim() ? "Enter model" : "Select manufacturer first"
+              make.trim() ? "הזנת דגם" : "קודם בוחרים יצרן"
             }
             error={modelError}
           />
@@ -212,7 +212,7 @@ export function VehicleMakeModelFields({
             disabled={!modelEnabled}
             data-testid="vehicle-model-not-listed"
           >
-            Can&apos;t find your model?
+            הדגם לא ברשימה?
           </button>
         ) : null}
         {makeMode === "catalog" && catalogMake && modelMode === "other" ? (
@@ -229,13 +229,12 @@ export function VehicleMakeModelFields({
             disabled={!modelEnabled}
             data-testid="vehicle-model-use-catalog"
           >
-            Choose model from list
+            בחירת דגם מהרשימה
           </button>
         ) : null}
         {makeMode === "other" || modelMode === "other" ? (
           <p className="text-xs text-muted" data-testid="vehicle-other-hint">
-            We&apos;ll save the name you entered. A stock photo may not be
-            available for uncommon vehicles.
+            נשמור את השם שהזנתם. ייתכן שלא תהיה תמונה לרכבים פחות נפוצים.
           </p>
         ) : null}
       </div>

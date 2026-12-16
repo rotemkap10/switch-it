@@ -1,9 +1,9 @@
 export const PLATE_VERIFICATION_MAX_ATTEMPTS = 3;
 export const PLATE_VERIFICATION_LOCK_MINUTES = 2;
 
-export const INVALID_PLATE_DIGITS_FALLBACK = "Those digits don't match.";
+export const INVALID_PLATE_DIGITS_FALLBACK = "הספרות לא מתאימות.";
 export const PLATE_VERIFICATION_LOCKED_MESSAGE =
-  "Too many incorrect attempts. Try again in a moment.";
+  "יותר מדי ניסיונות שגויים. נסו שוב בעוד רגע.";
 
 const ATTEMPTS_REMAINING_PATTERN = /attempts_remaining=(\d+)/;
 
@@ -35,10 +35,10 @@ export function invalidPlateDigitsMessage(
   attemptsRemaining: number | null,
 ): string {
   if (attemptsRemaining === 1) {
-    return "Those digits don't match. 1 attempt remaining.";
+    return "הספרות לא מתאימות. נותר ניסיון אחד.";
   }
   if (attemptsRemaining != null && attemptsRemaining > 0) {
-    return `Those digits don't match. ${attemptsRemaining} attempts remaining.`;
+    return `הספרות לא מתאימות. נותרו ${attemptsRemaining} ניסיונות.`;
   }
   return INVALID_PLATE_DIGITS_FALLBACK;
 }

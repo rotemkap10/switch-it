@@ -89,7 +89,7 @@ export function ProfileMenu({ displayName }: ProfileMenuProps) {
           aria-controls={menuId}
           aria-current={onAccountPage ? "page" : undefined}
           aria-label={
-            trimmedName ? `Profile menu for ${trimmedName}` : "Profile menu"
+            trimmedName ? `תפריט הפרופיל של ${trimmedName}` : "תפריט פרופיל"
           }
           onClick={() => setOpen((value) => !value)}
         >
@@ -109,8 +109,8 @@ export function ProfileMenu({ displayName }: ProfileMenuProps) {
           <div
             id={menuId}
             role="menu"
-            aria-label="Account"
-            className="absolute right-0 z-50 mt-2 min-w-[11.5rem] max-w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface py-1 shadow-[var(--shadow-card)] motion-fade-slide-down"
+            aria-label="חשבון"
+            className="absolute end-0 z-50 mt-2 min-w-[11.5rem] max-w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface py-1 shadow-[var(--shadow-card)] motion-fade-slide-down"
           >
             <Link
               href="/profile"
@@ -119,7 +119,7 @@ export function ProfileMenu({ displayName }: ProfileMenuProps) {
               className={accountMenuItemClass(onProfile)}
               onClick={() => closeMenu()}
             >
-              Profile
+              פרופיל
             </Link>
             <Link
               href="/history"
@@ -128,7 +128,7 @@ export function ProfileMenu({ displayName }: ProfileMenuProps) {
               className={accountMenuItemClass(onHistory)}
               onClick={() => closeMenu()}
             >
-              History
+              היסטוריה
             </Link>
             <Link
               href="/help"
@@ -137,28 +137,28 @@ export function ProfileMenu({ displayName }: ProfileMenuProps) {
               className={accountMenuItemClass(onHelp)}
               onClick={() => closeMenu()}
             >
-              Help & Safety
+              עזרה ובטיחות
             </Link>
             {showInstallEntry ? (
               <button
                 type="button"
                 role="menuitem"
-                className="block min-h-[var(--app-tap-min)] w-full px-3 py-2.5 text-left text-sm leading-5 text-foreground hover:bg-accent-soft"
+                className="block min-h-[var(--app-tap-min)] w-full px-3 py-2.5 text-start text-sm leading-5 text-foreground hover:bg-accent-soft"
                 onClick={() => {
                   closeMenu();
                   void requestInstallUi();
                 }}
               >
-                Install app
+                התקנת האפליקציה
               </button>
             ) : null}
             <form action={logout} role="none" onSubmit={onLogoutSubmit}>
               <button
                 type="submit"
                 role="menuitem"
-                className="block min-h-[var(--app-tap-min)] w-full px-3 py-2.5 text-left text-sm leading-5 text-foreground hover:bg-accent-soft"
+                className="block min-h-[var(--app-tap-min)] w-full px-3 py-2.5 text-start text-sm leading-5 text-foreground hover:bg-accent-soft"
               >
-                Log out
+                התנתקות
               </button>
             </form>
           </div>

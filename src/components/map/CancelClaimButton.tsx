@@ -9,6 +9,7 @@ import {
 import { CancellationReasonSheet } from "@/components/handoff/CancellationReasonSheet";
 import { useActionFeedback } from "@/components/feedback/useActionFeedback";
 import { Button } from "@/components/ui/Button";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import { presentHandoffTerminalEnded } from "@/lib/handoff/handoff-terminal-ended";
 import {
   SEEKER_CANCEL_REASON_LABELS,
@@ -20,6 +21,7 @@ import {
 } from "@/lib/realtime/use-suppress-realtime-on-success";
 
 const initialState: CancelClaimActionState = {};
+const cancelClaimWithRecovery = withActionRecovery("cancel_claim", cancelClaim);
 
 const SEEKER_OPTIONS = SEEKER_CANCEL_REASONS.map((value) => ({
   value,
@@ -39,7 +41,7 @@ export function CancelClaimButton({
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
   const [state, formAction, pending] = useActionState(
-    cancelClaim,
+    cancelClaimWithRecovery,
     initialState,
   );
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -71,7 +73,7 @@ export function CancelClaimButton({
   if (state.success) {
     return (
       <p className="text-xs text-muted" role="status">
-        Updating your trip…
+        מעדכנים את הנסיעה…
       </p>
     );
   }
@@ -89,7 +91,7 @@ export function CancelClaimButton({
         }}
         data-testid="cancel-claim-trigger"
       >
-        Release spot
+        ויתור על החניה
       </Button>
 
       <CancellationReasonSheet
@@ -98,15 +100,15 @@ export function CancelClaimButton({
           setOpen(false);
           setReason(null);
         }}
-        title="Why are you releasing the spot?"
+        title="למה מוותרים על החניה?"
         options={SEEKER_OPTIONS}
         selected={reason}
         onSelectedChange={setReason}
         formAction={formAction}
         hiddenFields={{ claim_id: claimId }}
-        confirmLabel="Release spot"
-        confirmPendingLabel="Releasing…"
-        closeLabel="Keep handoff"
+        confirmLabel="ויתור על החניה"
+        confirmPendingLabel="מוותרים…"
+        closeLabel="להמשיך במסירה"
         pending={pending}
         testId="cancel-claim-confirm"
         returnFocusRef={triggerRef}

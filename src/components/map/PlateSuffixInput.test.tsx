@@ -22,7 +22,7 @@ describe("PlateSuffixInput", () => {
   it("is a visible editable field before focus", () => {
     renderInput();
 
-    const input = screen.getByRole("textbox", { name: "Last 2 digits" });
+    const input = screen.getByRole("textbox", { name: "2 ספרות אחרונות" });
     expect(input).not.toHaveFocus();
     expect(input).toHaveClass(
       "plate-suffix-input",
@@ -37,7 +37,7 @@ describe("PlateSuffixInput", () => {
   });
 
   it("keeps visible chrome when focused, invalid, or disabled", () => {
-    const { rerender } = renderInput("Enter the last 2 digits.");
+    const { rerender } = renderInput("הזינו את 2 הספרות האחרונות.");
     const chrome = [
       "border",
       "border-border",
@@ -62,7 +62,7 @@ describe("PlateSuffixInput", () => {
     const user = userEvent.setup();
     renderInput();
 
-    const input = screen.getByRole("textbox", { name: "Last 2 digits" });
+    const input = screen.getByRole("textbox", { name: "2 ספרות אחרונות" });
     expect(input).not.toHaveFocus();
 
     await user.click(input);
@@ -94,11 +94,11 @@ describe("PlateSuffixInput", () => {
       <PlateSuffixInput
         id="plate_suffix"
         name="plate_suffix"
-        error="Enter the last 2 digits."
+        error="הזינו את 2 הספרות האחרונות."
       />,
     );
 
-    expect(screen.getByText("Enter the last 2 digits.")).toBeInTheDocument();
+    expect(screen.getByText("הזינו את 2 הספרות האחרונות.")).toBeInTheDocument();
     expect(screen.getByTestId("plate-suffix-input")).not.toHaveFocus();
     expect(screen.getByTestId("plate-suffix-input")).toHaveAttribute(
       "aria-invalid",
@@ -127,7 +127,7 @@ describe("PlateSuffixInput", () => {
     const user = userEvent.setup();
     renderInput();
 
-    const input = screen.getByRole("textbox", { name: "Last 2 digits" });
+    const input = screen.getByRole("textbox", { name: "2 ספרות אחרונות" });
     await user.click(input);
     await user.type(input, "6a7b89");
 
@@ -138,7 +138,7 @@ describe("PlateSuffixInput", () => {
     const user = userEvent.setup();
     renderInput();
 
-    const input = screen.getByRole("textbox", { name: "Last 2 digits" });
+    const input = screen.getByRole("textbox", { name: "2 ספרות אחרונות" });
     await user.click(input);
     await user.paste("09");
 

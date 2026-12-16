@@ -406,6 +406,12 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         }
     }
 
+    /// Epoch-ms based so it keeps increasing when tracking restarts for the same
+    /// claim. Keep aligned with nextSeekerLocationSequence in location-ordering.ts.
+    private static func nextSequence(after previous: Int) -> Int {
+        max(previous + 1, Int(Date().timeIntervalSince1970 * 1000))
+    }
+
     func stop(reason: String, notifyPublisher: Bool) {
         lock.lock()
         let wasActive = active
@@ -413,7 +419,7 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         let token = accessToken
         let url = edgeFunctionUrl
         let key = publishableKey
-        let nextSequence = sequence + 1
+        let nextSequence = Self.nextSequence(after: sequence)
         active = false
         sequence = 0
         lastSent = nil
@@ -530,7 +536,7 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
 
         for location in locations {
             let ageMs = Int((Date().timeIntervalSince(location.timestamp)) * 1000)
-            print("[switch-it:handoff-live] didUpdateLocations raw claimId=\(claim) manager=\(managerId) count=\(locations.count) lat=\(location.coordinate.latitude) lng=\(location.coordinate.longitude) horizontalAccuracy=\(location.horizontalAccuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) isMainThread=\(Thread.isMainThread) appState=\(Self.appStateLabel()) provider=native-handoff-plugin")
+            print("[switch-it:handoff-live] didUpdateLocations raw claimId=\(claim) manager=\(managerId) count=\(locations.count) horizontalAccuracy=\(location.horizontalAccuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) isMainThread=\(Thread.isMainThread) appState=\(Self.appStateLabel()) provider=native-handoff-plugin")
         }
 
         lock.lock()
@@ -559,11 +565,11 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         let ageMs = Int((Date().timeIntervalSince(location.timestamp)) * 1000)
         if accuracy <= 0 || accuracy > maxAccuracyMeters {
             plugin?.emitUiState("weak")
-            print("[switch-it:handoff-live] gps rejected provider=corelocation claimId=\(claimId) lat=\(location.coordinate.latitude) lng=\(location.coordinate.longitude) accuracy=\(accuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) reason=unusable_accuracy")
+            print("[switch-it:handoff-live] gps rejected provider=corelocation claimId=\(claimId) accuracy=\(accuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) reason=unusable_accuracy")
             return
         }
 
-        print("[switch-it:handoff-live] gps accepted provider=corelocation claimId=\(claimId) lat=\(location.coordinate.latitude) lng=\(location.coordinate.longitude) accuracy=\(accuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) auth=\(HandoffBackgroundLocationPlugin.authLabel(manager.authorizationStatus))")
+        print("[switch-it:handoff-live] gps accepted provider=corelocation claimId=\(claimId) accuracy=\(accuracy) timestamp=\(location.timestamp.timeIntervalSince1970 * 1000) ageMs=\(ageMs) auth=\(HandoffBackgroundLocationPlugin.authLabel(manager.authorizationStatus))")
 
         var heading: Double? = nil
         if location.course >= 0 {
@@ -578,7 +584,7 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         }
 
         lock.lock()
-        sequence += 1
+        sequence = Self.nextSequence(after: sequence)
         let seq = sequence
         lastSent = (location.coordinate.latitude, location.coordinate.longitude, accuracy, heading, now)
         lock.unlock()
@@ -593,7 +599,7 @@ final class HandoffLocationTracker: NSObject, CLLocationManagerDelegate {
         if let heading {
             payload["headingDegrees"] = heading
         }
-        print("[switch-it:handoff-live] native post attempt claimId=\(claimId) lat=\(location.coordinate.latitude) lng=\(location.coordinate.longitude) timestamp=\(now.timeIntervalSince1970 * 1000) sequence=\(seq) appState=\(appState)")
+        print("[switch-it:handoff-live] native post attempt claimId=\(claimId) timestamp=\(now.timeIntervalSince1970 * 1000) sequence=\(seq) appState=\(appState)")
         postEvent(
             url: url,
             token: token,

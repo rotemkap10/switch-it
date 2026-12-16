@@ -134,7 +134,7 @@ describe("handoffVehicleAccessibleLabel", () => {
     const vehicle = mapHandoffVehicleRow(completeRow);
 
     expect(handoffVehicleAccessibleLabel(vehicle)).toBe(
-      `${VEHICLE_COLOR_LABELS.white} Hyundai Tucson, license plate 123-45-6**`,
+      `Hyundai Tucson, צבע ${VEHICLE_COLOR_LABELS.white}, מספר רכב 123-45-6**`,
     );
     expect(handoffVehicleAccessibleLabel(vehicle)).not.toContain("678");
   });
@@ -146,7 +146,7 @@ describe("handoffVehicleAccessibleLabel", () => {
     });
 
     expect(handoffVehicleAccessibleLabel(vehicle)).toBe(
-      `${VEHICLE_COLOR_LABELS.white} Hyundai Tucson 2025, license plate 123-45-6**`,
+      `Hyundai Tucson 2025, צבע ${VEHICLE_COLOR_LABELS.white}, מספר רכב 123-45-6**`,
     );
   });
 
@@ -159,7 +159,7 @@ describe("handoffVehicleAccessibleLabel", () => {
         color: null,
         type: null,
       }),
-    ).toBe("Vehicle details not added yet");
+    ).toBe("עדיין לא נוספו פרטי רכב");
   });
 });
 
@@ -194,7 +194,7 @@ describe("handoff vehicle label mapping", () => {
       vehicle_type: "sedan",
     });
 
-    expect(VEHICLE_COLOR_LABELS[vehicle.color!]).toBe("Blue");
-    expect(VEHICLE_TYPE_LABELS[vehicle.type!]).toBe("Sedan");
+    expect(VEHICLE_COLOR_LABELS[vehicle.color!]).toBe("כחול");
+    expect(VEHICLE_TYPE_LABELS[vehicle.type!]).toBe("סדאן");
   });
 });

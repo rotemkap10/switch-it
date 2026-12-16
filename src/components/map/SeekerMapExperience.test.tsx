@@ -35,7 +35,7 @@ vi.mock("@/components/map/ParkingMapLoader", async () => {
           <button type="button" onClick={() => onVisuallyReady?.()}>
             Simulate map ready
           </button>
-          <div role="status">Loading the map…</div>
+          <div role="status">טוענים את המפה…</div>
         </div>
       );
     },
@@ -69,14 +69,14 @@ vi.mock("@/components/map/ActiveClaimPanel", () => ({
         onClick={() => onExpandedChange?.(expanded === false)}
       >
         {expanded === false
-          ? "Expand handoff details"
-          : "Collapse handoff details"}
+          ? "הצגת פרטי המסירה"
+          : "צמצום פרטי המסירה"}
       </button>
       {expanded === false ? null : (
         <>
-          <button type="button">Navigate to spot</button>
-          <p>Waiting for vehicle confirmation</p>
-          <button type="button">Release spot</button>
+          <button type="button">ניווט לחניה</button>
+          <p>ממתינים לאישור הרכב</p>
+          <button type="button">ויתור על החניה</button>
         </>
       )}
     </div>
@@ -224,6 +224,34 @@ describe("SeekerMapExperience overlay hierarchy", () => {
     expect(startSharingMock).toHaveBeenCalled();
   });
 
+  it("does not restart sharing when a refresh recreates the same claim object", () => {
+    startSharingMock.mockClear();
+    const { rerender } = renderExperience({ activeClaim: { ...claim } });
+    expect(startSharingMock).toHaveBeenCalledTimes(1);
+
+    const rerenderWith = (activeClaim: typeof claim) =>
+      rerender(
+        <SeekerMapExperience
+          spots={[]}
+          userId="seeker-1"
+          destination={null}
+          activeClaim={activeClaim}
+          showOwnSpotNotice={false}
+          spotsError={false}
+          activeClaimError={false}
+          ownedSpotError={false}
+        />,
+      );
+
+    rerenderWith({ ...claim });
+    rerenderWith({ ...claim });
+    expect(startSharingMock).toHaveBeenCalledTimes(1);
+
+    // An extended deadline must still resume sharing.
+    rerenderWith({ ...claim, spotExpiresAt: "2099-01-01T00:00:00.000Z" });
+    expect(startSharingMock).toHaveBeenCalledTimes(2);
+  });
+
   it("reports initial map ready for cold-launch splash when the map is usable", () => {
     reportInitialMapReadyMock.mockClear();
     renderExperience();
@@ -287,7 +315,7 @@ describe("SeekerMapExperience overlay hierarchy", () => {
     renderExperience({ spots: [] });
 
     expect(screen.getByTestId("parking-map")).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Loading the map…");
+    expect(screen.getByRole("status")).toHaveTextContent("טוענים את המפה…");
     expect(screen.queryByTestId("map-empty-overlay")).not.toBeInTheDocument();
     expect(screen.queryByTestId("map-title-pill")).not.toBeInTheDocument();
     expect(screen.queryByTestId("own-spot-notice")).not.toBeInTheDocument();
@@ -301,11 +329,11 @@ describe("SeekerMapExperience overlay hierarchy", () => {
     });
 
     const empty = screen.getByTestId("map-empty-overlay");
-    expect(empty).toHaveTextContent("No spots nearby yet");
+    expect(empty).toHaveTextContent("אין עדיין חניות בסביבה");
     expect(empty).toHaveTextContent(
-      "New spots will appear here automatically.",
+      "חניות חדשות יופיעו כאן אוטומטית.",
     );
-    expect(empty).toHaveTextContent("Share a spot");
+    expect(empty).toHaveTextContent("שיתוף חניה");
     expect(empty.className).toContain("map-empty-notice");
     const emptyHost = empty.closest(".absolute");
     expect(emptyHost).not.toBeNull();
@@ -365,7 +393,7 @@ describe("SeekerMapExperience overlay hierarchy", () => {
     expect(map).toHaveAttribute("data-bottom-stack", "claim-expanded");
 
     await user.click(
-      screen.getByRole("button", { name: /Collapse handoff details/i }),
+      screen.getByRole("button", { name: /צמצום פרטי המסירה/i }),
     );
 
     expect(screen.getByTestId("parking-map")).toBe(map);
@@ -383,7 +411,7 @@ describe("SeekerMapExperience overlay hierarchy", () => {
       "false",
     );
     expect(
-      screen.queryByRole("button", { name: "Navigate to spot" }),
+      screen.queryByRole("button", { name: "ניווט לחניה" }),
     ).not.toBeInTheDocument();
   });
 
@@ -468,10 +496,10 @@ describe("SeekerMapExperience overlay hierarchy", () => {
     expect(screen.getByTestId("seeker-map-surface")).not.toContainElement(layer);
     expect(layer).toContainElement(screen.getByTestId("active-claim-panel"));
     expect(
-      screen.getByRole("button", { name: "Navigate to spot" }),
+      screen.getByRole("button", { name: "ניווט לחניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Waiting for vehicle confirmation"),
+      screen.getByText("ממתינים לאישור הרכב"),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("map-empty-overlay")).not.toBeInTheDocument();
   });

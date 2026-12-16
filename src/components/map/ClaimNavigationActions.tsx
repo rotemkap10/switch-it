@@ -4,7 +4,7 @@ import { useOptionalPostClaimNavigation } from "@/components/map/PostClaimNaviga
 import { Button } from "@/components/ui/Button";
 import { isValidNavigationCoords } from "@/lib/map/navigation-urls";
 
-export const CLAIM_NAVIGATE_ACTION_LABEL = "Navigate to spot";
+export const CLAIM_NAVIGATE_ACTION_LABEL = "ניווט לחניה";
 
 type ClaimNavigationActionsProps = {
   claimId: string;

@@ -95,10 +95,10 @@ export function FeedbackViewport() {
           <button
             type="button"
             className="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-medium text-muted hover:bg-accent-soft hover:text-foreground"
-            aria-label="Dismiss notification"
+            aria-label="סגירת ההודעה"
             onClick={() => dismiss(item.id)}
           >
-            Dismiss
+            סגירה
           </button>
         </div>
       ))}

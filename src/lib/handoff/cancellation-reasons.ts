@@ -17,20 +17,20 @@ export type PublisherCancelReason = (typeof PUBLISHER_CANCEL_REASONS)[number];
 export type CancelActor = "seeker" | "publisher";
 
 export const SEEKER_CANCEL_REASON_LABELS: Record<SeekerCancelReason, string> = {
-  found_another_spot: "Found another spot",
-  cant_make_it: "Can't make it",
-  too_far: "Too far",
-  other: "Other",
+  found_another_spot: "מצאתי חניה אחרת",
+  cant_make_it: "לא אספיק להגיע",
+  too_far: "רחוק מדי",
+  other: "סיבה אחרת",
 };
 
 export const PUBLISHER_CANCEL_REASON_LABELS: Record<
   PublisherCancelReason,
   string
 > = {
-  someone_else_took_spot: "Someone else took the spot",
-  had_to_leave: "I had to leave",
-  cant_complete_handoff: "Can't complete the handoff",
-  other: "Other",
+  someone_else_took_spot: "מישהו אחר תפס את החניה",
+  had_to_leave: "נאלצתי לצאת",
+  cant_complete_handoff: "אי אפשר להשלים את המסירה",
+  other: "סיבה אחרת",
 };
 
 export function isSeekerCancelReason(

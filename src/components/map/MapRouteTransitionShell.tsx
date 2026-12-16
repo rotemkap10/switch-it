@@ -70,9 +70,9 @@ export function MapRouteTransitionShell({
       data-mode={mode}
     >
       <BrandedLoadingState
-        label="Loading…"
+        label="טוענים…"
         variant={variant === "compose" ? "compact" : "page"}
-        ariaLabel="Loading page"
+        ariaLabel="הדף נטען"
         reducedMotion={reducedMotion}
         className="map-route-transition__branded"
       />
@@ -171,7 +171,7 @@ export function MapRouteLoadingChrome({
           <div className="publisher-compose mx-auto w-full max-w-lg md:max-w-xl">
             <div className="mb-3 flex flex-col gap-1">
               <p className="text-2xl font-semibold tracking-tight text-foreground">
-                Share a spot
+                שיתוף חניה
               </p>
             </div>
             <div className="publisher-compose-surface">

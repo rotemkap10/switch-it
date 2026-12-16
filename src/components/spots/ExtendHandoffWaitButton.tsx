@@ -8,9 +8,14 @@ import {
 } from "@/actions/claims";
 import { useActionFeedback } from "@/components/feedback/useActionFeedback";
 import { Button } from "@/components/ui/Button";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import { formatHandoffExtensionButtonLabel } from "@/lib/spots/constants";
 
 const initialState: ExtendHandoffWaitActionState = {};
+const extendHandoffWaitWithRecovery = withActionRecovery(
+  "extend_handoff_wait",
+  extendHandoffWait,
+);
 
 type ExtendHandoffWaitButtonProps = {
   claimId: string;
@@ -29,7 +34,7 @@ export function ExtendHandoffWaitButton({
   onExtended,
 }: ExtendHandoffWaitButtonProps) {
   const [state, formAction, pending] = useActionState(
-    extendHandoffWait,
+    extendHandoffWaitWithRecovery,
     initialState,
   );
   const appliedSuccessRef = useRef<string | null>(null);
@@ -41,7 +46,7 @@ export function ExtendHandoffWaitButton({
 
   useActionFeedback(state, {
     successMessage: (s) =>
-      s.changed ? "Waiting time extended." : "Maximum wait already reached.",
+      s.changed ? "זמן ההמתנה הוארך." : "הגעתם לזמן ההמתנה המרבי.",
     toastErrors: true,
   });
 
@@ -75,7 +80,7 @@ export function ExtendHandoffWaitButton({
         data-testid="extend-handoff-wait"
         aria-label={label}
       >
-        {pending ? "Extending…" : label}
+        {pending ? "מאריכים…" : label}
       </Button>
     </form>
   );

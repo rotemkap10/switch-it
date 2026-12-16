@@ -3,28 +3,28 @@ export const HANDOFF_PUSH_COPY: Record<
   { title: string; body: string }
 > = {
   spot_cancelled: {
-    title: "Parking handoff cancelled",
-    body: "The driver cancelled the parking handoff. Stop navigating to this spot.",
+    title: "המסירה בוטלה",
+    body: "מי שפרסם את החניה ביטל. אפשר להפסיק את הניווט.",
   },
   driver_claimed: {
-    title: "Driver on the way",
-    body: "A driver claimed your parking spot and is heading to you.",
+    title: "נהג בדרך אליכם",
+    body: "נהג תפס את החניה שלכם והוא בדרך.",
   },
   seeker_cancelled: {
-    title: "Driver cancelled",
-    body: "The driver is no longer coming. Your parking spot is available again.",
+    title: "הנהג ביטל",
+    body: "הנהג כבר לא מגיע. החניה שלכם זמינה שוב.",
   },
   handoff_expiring_soon: {
-    title: "Handoff ending soon",
-    body: "Your parking handoff will expire soon.",
+    title: "המסירה עומדת להסתיים",
+    body: "נשאר מעט זמן להשלים את המסירה.",
   },
   driver_nearby: {
-    title: "Driver is almost there",
-    body: "The driver is getting close to your parking spot.",
+    title: "הנהג כמעט הגיע",
+    body: "הנהג מתקרב לחניה שלכם.",
   },
   handoff_completed: {
-    title: "Handoff completed",
-    body: "The parking handoff was completed successfully.",
+    title: "המסירה הושלמה",
+    body: "מסירת החניה הושלמה בהצלחה.",
   },
 };
 

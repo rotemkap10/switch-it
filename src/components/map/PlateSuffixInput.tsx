@@ -38,11 +38,12 @@ export function PlateSuffixInput({
   return (
     <div className="flex flex-col items-start gap-1.5">
       <label className="text-sm font-medium text-foreground" htmlFor={id}>
-        Last 2 digits
+        2 ספרות אחרונות
       </label>
       <input
         id={id}
         name={name}
+        dir="ltr"
         type="text"
         inputMode="numeric"
         autoComplete="off"

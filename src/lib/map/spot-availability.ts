@@ -11,15 +11,15 @@ export function formatSpotAvailabilityLabel(
     typeof handoffStartedAt === "string" &&
     Number.isFinite(new Date(handoffStartedAt).getTime())
   ) {
-    return "Available now";
+    return "פנויה עכשיו";
   }
   const target = new Date(availableAt).getTime();
   if (Number.isNaN(target) || target <= now) {
-    return "Available now";
+    return "פנויה עכשיו";
   }
 
   const minutes = Math.max(1, Math.round((target - now) / 60_000));
-  return `Available in ${minutes} min`;
+  return `מתפנה בעוד ${minutes} דק׳`;
 }
 
 export function isSpotStillListed(

@@ -32,9 +32,9 @@ export function PageRouteLoadingChrome({
         ].join(" ")}
       >
         <BrandedLoadingState
-          label="Loading…"
+          label="טוענים…"
           variant="page"
-          ariaLabel="Loading page"
+          ariaLabel="הדף נטען"
         />
       </main>
     </div>

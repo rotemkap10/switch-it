@@ -29,6 +29,8 @@ import {
   isCompleteHandoffVehicle,
   type HandoffVehicle,
 } from "@/lib/vehicle/handoff-vehicle";
+import { isolateLtr } from "@/lib/format/bidi";
+import { refreshWhenReachable } from "@/lib/realtime/refresh-when-reachable";
 
 export type ActiveClaimSummary = {
   claimId: string;
@@ -45,11 +47,11 @@ export type ActiveClaimDestination = {
   longitude: number;
 };
 
-export const ACTIVE_CLAIM_DESTINATION_FALLBACK = "Exact location marked on map";
-export const ACTIVE_CLAIM_ON_WAY_STATUS = "You’re on your way";
-export const ACTIVE_CLAIM_CLOSE_STATUS = "You’re close to the parking spot";
+export const ACTIVE_CLAIM_DESTINATION_FALLBACK = "המיקום המדויק מסומן במפה";
+export const ACTIVE_CLAIM_ON_WAY_STATUS = "אתם בדרך";
+export const ACTIVE_CLAIM_CLOSE_STATUS = "אתם קרובים לחניה";
 export const ACTIVE_CLAIM_WAITING_CONFIRMATION =
-  "Waiting for vehicle confirmation";
+  "ממתינים לאישור הרכב";
 
 export function activeClaimDestinationLabel(
   spotAddress: string | null | undefined,
@@ -63,7 +65,7 @@ export function activeClaimCompactVehicleLabel(
   if (!vehicle || !isCompleteHandoffVehicle(vehicle)) {
     return null;
   }
-  return `${formatVehicleIdentityTitle(vehicle.make!, vehicle.model!, null)} · ${vehicle.licensePlateMasked}`;
+  return `${formatVehicleIdentityTitle(vehicle.make!, vehicle.model!, null)} · ${isolateLtr(vehicle.licensePlateMasked!)}`;
 }
 
 type ActiveClaimPanelProps = {
@@ -165,7 +167,7 @@ function ActiveClaimSheetBody({
 
   const onExpired = useCallback(() => {
     forceStopLiveShare();
-    router.refresh();
+    void refreshWhenReachable(() => router.refresh());
   }, [forceStopLiveShare, router]);
 
   const onDepartureDue = useCallback(() => {
@@ -288,7 +290,7 @@ function ActiveClaimSheetBody({
           aria-expanded={expanded}
           aria-controls="active-claim-details"
           aria-label={
-            expanded ? "Collapse handoff details" : "Expand handoff details"
+            expanded ? "צמצום פרטי המסירה" : "הצגת פרטי המסירה"
           }
           onClick={onToggleExpanded}
         >
@@ -311,7 +313,7 @@ function ActiveClaimSheetBody({
       >
         {expanded && counterpartVehicle ? (
           <HandoffVehicleSection
-            title="Look for this vehicle"
+            title="חפשו את הרכב הזה"
             vehicle={counterpartVehicle}
           />
         ) : null}

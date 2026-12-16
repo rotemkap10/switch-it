@@ -26,7 +26,7 @@ describe("CancelSpotButton", () => {
     render(<CancelSpotButton spotId={spotId} />);
 
     const trigger = screen.getByTestId("cancel-spot-trigger");
-    expect(trigger).toHaveTextContent("Cancel spot");
+    expect(trigger).toHaveTextContent("ביטול החניה");
     expect(trigger.className).toContain("border-danger");
     expect(trigger.className).toContain("w-full");
     expect(trigger.className).toContain("min-h-[var(--app-tap-min)]");
@@ -36,22 +36,22 @@ describe("CancelSpotButton", () => {
     const user = userEvent.setup();
     render(<CancelSpotButton spotId={spotId} />);
 
-    await user.click(screen.getByRole("button", { name: "Cancel spot" }));
+    await user.click(screen.getByRole("button", { name: "ביטול החניה" }));
 
     const dialog = await screen.findByTestId("cancel-spot-confirm");
     expect(
-      screen.getByRole("heading", { name: "Why are you cancelling this spot?" }),
+      screen.getByRole("heading", { name: "למה מבטלים את החניה?" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("radio", { name: "Someone else took the spot" }),
+      screen.getByRole("radio", { name: "מישהו אחר תפס את החניה" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "I had to leave" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "נאלצתי לצאת" })).toBeInTheDocument();
     expect(
-      screen.getByRole("radio", { name: "Can't complete the handoff" }),
+      screen.getByRole("radio", { name: "אי אפשר להשלים את המסירה" }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("radio", { name: "Too far" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: "רחוק מדי" })).not.toBeInTheDocument();
 
-    const confirm = within(dialog).getByRole("button", { name: "Cancel spot" });
+    const confirm = within(dialog).getByRole("button", { name: "ביטול החניה" });
     expect(confirm).toBeDisabled();
     expect(dialog.querySelector('input[name="spot_id"]')).toHaveValue(spotId);
     expect(dialog.className).toContain("cancellation-sheet");
@@ -61,13 +61,13 @@ describe("CancelSpotButton", () => {
     expect(dialog.querySelector("fieldset")).toBeNull();
     expect(document.body.style.overflow).toBe("hidden");
     expect(
-      within(dialog).getByRole("button", { name: "Keep spot active" }),
+      within(dialog).getByRole("button", { name: "להשאיר את החניה" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("radio", { name: "Other" }),
+      screen.getByRole("radio", { name: "סיבה אחרת" }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Keep spot active" }));
+    await user.click(screen.getByRole("button", { name: "להשאיר את החניה" }));
     expect(screen.queryByTestId("cancel-spot-confirm")).not.toBeInTheDocument();
     expect(document.body.style.overflow).not.toBe("hidden");
     expect(cancelSpotMock).not.toHaveBeenCalled();
@@ -78,13 +78,13 @@ describe("CancelSpotButton", () => {
     render(<CancelSpotButton spotId={spotId} claimed />);
 
     const trigger = screen.getByTestId("cancel-spot-trigger");
-    expect(trigger).toHaveTextContent("Cancel handoff");
+    expect(trigger).toHaveTextContent("ביטול המסירה");
 
-    await user.click(screen.getByRole("button", { name: "Cancel handoff" }));
+    await user.click(screen.getByRole("button", { name: "ביטול המסירה" }));
     expect(
-      screen.getByRole("heading", { name: "Why are you ending the handoff?" }),
+      screen.getByRole("heading", { name: "למה מסיימים את המסירה?" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "End handoff" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "סיום המסירה" })).toBeDisabled();
   });
 
   it("uses Leave without handoff after the live timer starts", async () => {
@@ -94,15 +94,15 @@ describe("CancelSpotButton", () => {
     );
 
     expect(screen.getByTestId("cancel-spot-trigger")).toHaveTextContent(
-      "Leave without handoff",
+      "יציאה בלי מסירה",
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Leave without handoff" }),
+      screen.getByRole("button", { name: "יציאה בלי מסירה" }),
     );
     expect(
-      screen.getByRole("heading", { name: "Why are you ending the handoff?" }),
+      screen.getByRole("heading", { name: "למה מסיימים את המסירה?" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "End handoff" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "סיום המסירה" })).toBeDisabled();
   });
 });

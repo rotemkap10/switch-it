@@ -9,6 +9,7 @@ import {
 import { CancellationReasonSheet } from "@/components/handoff/CancellationReasonSheet";
 import { useActionFeedback } from "@/components/feedback/useActionFeedback";
 import { Button } from "@/components/ui/Button";
+import { withActionRecovery } from "@/lib/feedback/with-action-recovery";
 import { presentHandoffTerminalEnded } from "@/lib/handoff/handoff-terminal-ended";
 import {
   PUBLISHER_CANCEL_REASON_LABELS,
@@ -20,6 +21,7 @@ import {
 } from "@/lib/realtime/use-suppress-realtime-on-success";
 
 const initialState: CancelSpotActionState = {};
+const cancelSpotWithRecovery = withActionRecovery("cancel_spot", cancelSpot);
 
 const PUBLISHER_OPTIONS = PUBLISHER_CANCEL_REASONS.map((value) => ({
   value,
@@ -41,12 +43,12 @@ export function publisherCancelTriggerLabel(options: {
   handoffStarted: boolean;
 }): string {
   if (!options.claimed) {
-    return "Cancel spot";
+    return "ביטול החניה";
   }
   if (!options.handoffStarted) {
-    return "Cancel handoff";
+    return "ביטול המסירה";
   }
-  return "Leave without handoff";
+  return "יציאה בלי מסירה";
 }
 
 export function CancelSpotButton({
@@ -58,7 +60,7 @@ export function CancelSpotButton({
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
   const [state, formAction, pending] = useActionState(
-    cancelSpot,
+    cancelSpotWithRecovery,
     initialState,
   );
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -95,19 +97,19 @@ export function CancelSpotButton({
     return (
       <p className="text-xs text-muted" role="status">
         {claimed
-          ? "Handoff cancelled. You can leave now."
-          : "Updating your spot…"}
+          ? "המסירה בוטלה. אפשר לצאת."
+          : "מעדכנים את החניה…"}
       </p>
     );
   }
 
   const title = claimed
-    ? "Why are you ending the handoff?"
-    : "Why are you cancelling this spot?";
-  const closeLabel = claimed ? "Keep waiting" : "Keep spot active";
-  const confirmLabel = claimed ? "End handoff" : "Cancel spot";
+    ? "למה מסיימים את המסירה?"
+    : "למה מבטלים את החניה?";
+  const closeLabel = claimed ? "להמשיך להמתין" : "להשאיר את החניה";
+  const confirmLabel = claimed ? "סיום המסירה" : "ביטול החניה";
   const confirmPendingLabel =
-    claimed && handoffStarted ? "Leaving…" : "Cancelling…";
+    claimed && handoffStarted ? "יוצאים…" : "מבטלים…";
 
   return (
     <>

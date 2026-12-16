@@ -110,7 +110,7 @@ export function SpotDiscoveryCarousel({
       <div
         ref={listRef}
         role="listbox"
-        aria-label="Available parking spots"
+        aria-label="חניות זמינות"
         className={[
           "pointer-events-auto flex snap-x snap-mandatory gap-3 overflow-x-auto",
           "px-3 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
@@ -130,7 +130,7 @@ export function SpotDiscoveryCarousel({
               aria-current={selected ? "true" : undefined}
               onClick={() => onSelect(card.id)}
               className={[
-                "snap-center shrink-0 rounded-[var(--radius-card)] border bg-surface text-left",
+                "snap-center shrink-0 rounded-[var(--radius-card)] border bg-surface text-start",
                 "flex h-[5.25rem] w-[min(82vw,20rem)] max-w-[20rem] flex-col justify-center px-3.5 py-3",
                 "md:h-auto md:w-[17.5rem] md:max-w-[18.75rem]",
                 "transition-[border-color,box-shadow,transform] duration-[var(--motion-fast)] ease-[var(--motion-ease)]",

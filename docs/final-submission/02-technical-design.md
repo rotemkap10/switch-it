@@ -176,7 +176,7 @@ Helpers: `email-verification.ts`, `password-recovery.ts`, `post-auth-redirect.ts
 | `updatePasswordFromRecovery` | `src/actions/auth.ts` | `auth.updateUser({ password })` then `signOut` |
 | `completeVehicleOnboarding` | `src/actions/onboarding.ts` | Update `profiles` vehicle fields |
 | `updateDisplayName` / `updateVehicle` | `src/actions/profile.ts` | Update `profiles` |
-| `publishSpot` | `src/actions/spots.ts` | Insert `parking_spots` |
+| `publishSpot` | `src/actions/spots.ts` | RPC `publish_spot` |
 | `startHandoffNow` | `src/actions/spots.ts` | RPC `start_handoff_now` |
 | `cancelSpot` | `src/actions/spots.ts` | RPC `cancel_spot` |
 | `claimSpot` | `src/actions/claims.ts` | RPC `claim_spot` |

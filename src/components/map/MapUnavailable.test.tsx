@@ -7,9 +7,9 @@ import { MapUnavailable } from "@/components/map/MapUnavailable";
 describe("MapUnavailable", () => {
   it("shows configuration copy without retry", () => {
     render(<MapUnavailable reason="configuration" onRetry={vi.fn()} />);
-    expect(screen.getByText("Map is unavailable")).toBeInTheDocument();
+    expect(screen.getByText("המפה לא זמינה")).toBeInTheDocument();
     expect(
-      screen.getByText(/check your configuration/i),
+      screen.getByText(/בדקו את ההגדרות/),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("map-unavailable-retry")).not.toBeInTheDocument();
   });
@@ -19,9 +19,9 @@ describe("MapUnavailable", () => {
     const onRetry = vi.fn();
     render(<MapUnavailable reason="temporary" onRetry={onRetry} />);
     expect(
-      screen.getByText("Map is temporarily unavailable"),
+      screen.getByText("המפה לא זמינה כרגע"),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Try again" }));
+    await user.click(screen.getByRole("button", { name: "לנסות שוב" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

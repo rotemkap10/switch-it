@@ -22,7 +22,7 @@ export function ProfileSummaryRow({
       <Card className="profile-summary-card">
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-medium uppercase tracking-wide text-muted">
-            Email
+            אימייל
           </p>
           <EmailMarkIcon className="h-5 w-5 shrink-0" />
         </div>

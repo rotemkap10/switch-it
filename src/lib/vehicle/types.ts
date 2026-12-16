@@ -11,13 +11,13 @@ export const VEHICLE_TYPES = [
 export type VehicleType = (typeof VEHICLE_TYPES)[number];
 
 export const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {
-  mini: "Mini",
-  hatchback: "Hatchback",
-  sedan: "Sedan",
-  suv: "SUV",
-  pickup: "Pickup",
-  van: "Van",
-  other: "Other",
+  mini: "מיני",
+  hatchback: "האצ׳בק",
+  sedan: "סדאן",
+  suv: "רכב שטח",
+  pickup: "טנדר",
+  van: "מסחרית",
+  other: "אחר",
 };
 
 export function isVehicleType(value: string): value is VehicleType {

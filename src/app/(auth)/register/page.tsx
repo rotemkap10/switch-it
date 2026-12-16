@@ -10,22 +10,39 @@ export default function RegisterPage() {
       <InitialShellReadyMarker />
       <AuthBrand />
       <div className="auth-page-header">
-        <p className="auth-step-label">Step 1 of 2</p>
-        <h1 className="auth-page-title">Create your account</h1>
+        <p className="auth-step-label">שלב 1 מתוך 2</p>
+        <h1 className="auth-page-title">יצירת חשבון</h1>
         <p className="auth-page-helper">
-          You&apos;ll add your vehicle in the next step.
+          את פרטי הרכב תוסיפו בשלב הבא.
         </p>
       </div>
       <div className="mobile-form-surface">
         <RegisterForm />
       </div>
+      <p className="auth-secondary-link" data-testid="register-legal-consent">
+        ביצירת חשבון אתם מסכימים ל
+        <Link
+          href="/terms"
+          className="font-medium text-accent-hover underline-offset-2 hover:underline"
+        >
+          תנאי השימוש
+        </Link>{" "}
+        ול
+        <Link
+          href="/privacy"
+          className="font-medium text-accent-hover underline-offset-2 hover:underline"
+        >
+          מדיניות הפרטיות
+        </Link>
+        .
+      </p>
       <p className="auth-secondary-link">
-        Already registered?{" "}
+        כבר נרשמתם?{" "}
         <Link
           href="/login"
           className="font-medium text-accent-hover underline-offset-2 hover:underline"
         >
-          Sign in
+          התחברות
         </Link>
       </p>
     </main>

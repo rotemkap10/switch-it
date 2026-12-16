@@ -13,7 +13,6 @@ import {
 } from "@/lib/feedback/error-map";
 import { flattenFieldErrors } from "@/lib/feedback/flatten-field-errors";
 import { withFeedbackQuery } from "@/lib/feedback/success-keys";
-import { computeSpotAvailabilityWindow } from "@/lib/spots/constants";
 import { cancelSpotSchema, startHandoffNowSchema } from "@/lib/validations/claim";
 import { publishSpotSchema } from "@/lib/validations/spot";
 
@@ -36,7 +35,7 @@ export async function publishSpot(
 ): Promise<PublishSpotActionState> {
   return runHandoffAction(
     "publish_spot",
-    "Could not publish parking spot.",
+    "לא הצלחנו לפרסם את החניה.",
     {},
     async () => {
       const parsed = publishSpotSchema.safeParse({
@@ -65,34 +64,26 @@ export async function publishSpot(
 
       const { latitude, longitude, address, available_in_minutes } = parsed.data;
 
-      // Authoritative server clock — never trust a client absolute timestamp.
-      const { available_at, expires_at, handoff_started_at } =
-        computeSpotAvailabilityWindow(available_in_minutes, new Date());
+      // Timing is computed inside the RPC from the database clock.
+      const { data, error } = await supabase.rpc("publish_spot", {
+        p_latitude: latitude,
+        p_longitude: longitude,
+        p_address: address,
+        p_available_in_minutes: available_in_minutes,
+      });
 
-      const { data, error } = await supabase
-        .from("parking_spots")
-        .insert({
-          owner_id: user.id,
-          latitude,
-          longitude,
-          address,
-          available_at,
-          expires_at,
-          handoff_started_at,
-        })
-        .select("id")
-        .single();
-
-      if (error || !data) {
-        if (error?.code === "23505") {
-          return {
-            error: APP_ERROR_MESSAGES.OPEN_SPOT_EXISTS,
-            errorCode: "OPEN_SPOT_EXISTS",
-          };
-        }
-
-        const mapped = mapAppError(error, "Could not publish parking spot.");
+      if (error) {
+        const mapped = mapAppError(error, "לא הצלחנו לפרסם את החניה.");
         return { error: mapped.message, errorCode: mapped.code };
+      }
+
+      const row = Array.isArray(data) ? data[0] : data;
+      if (
+        !row ||
+        typeof row !== "object" ||
+        typeof (row as { spot_id?: unknown }).spot_id !== "string"
+      ) {
+        return { error: GENERIC_APP_ERROR, errorCode: "UNKNOWN" };
       }
 
       revalidatePath("/map");
@@ -125,7 +116,7 @@ export async function startHandoffNow(
 
   return runHandoffAction(
     "start_handoff_now",
-    "Could not start the handoff.",
+    "לא הצלחנו להתחיל את המסירה.",
     { spotId: parsed.data.spot_id },
     async () => {
       const { supabase } = await requireUser();
@@ -134,7 +125,7 @@ export async function startHandoffNow(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not start the handoff.");
+        const mapped = mapAppError(error, "לא הצלחנו להתחיל את המסירה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 
@@ -188,7 +179,7 @@ export async function cancelSpot(
 
   return runHandoffAction(
     "cancel_spot",
-    "Could not cancel this parking spot.",
+    "לא הצלחנו לבטל את החניה.",
     { spotId: parsed.data.spot_id },
     async () => {
       const { supabase } = await requireUser();
@@ -198,7 +189,7 @@ export async function cancelSpot(
       });
 
       if (error) {
-        const mapped = mapAppError(error, "Could not cancel this parking spot.");
+        const mapped = mapAppError(error, "לא הצלחנו לבטל את החניה.");
         return { error: mapped.message, errorCode: mapped.code };
       }
 

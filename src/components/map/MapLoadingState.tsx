@@ -52,15 +52,15 @@ export function MapLoadingState({
 
   return (
     <BrandedLoadingState
-      label="Loading the map…"
+      label="טוענים את המפה…"
       supportingText={
         showSlowHint
-          ? "This may take a moment on a slow connection."
+          ? "בחיבור איטי זה עשוי לקחת רגע."
           : null
       }
       variant="compact"
       className={className}
-      ariaLabel="Loading map"
+      ariaLabel="המפה נטענת"
       reducedMotion={reducedMotion}
     />
   );

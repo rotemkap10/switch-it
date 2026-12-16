@@ -2,9 +2,9 @@
 
 import { Alert } from "@/components/ui/Alert";
 
-export const NOTIFICATIONS_OFF_WARNING_TITLE = "Notifications are off";
+export const NOTIFICATIONS_OFF_WARNING_TITLE = "ההתראות כבויות";
 export const NOTIFICATIONS_OFF_WARNING_BODY =
-  "You may miss important handoff updates while navigating.";
+  "ייתכן שתפספסו עדכונים חשובים על המסירה בזמן הניווט.";
 
 export function NotificationsOffBanner() {
   return (

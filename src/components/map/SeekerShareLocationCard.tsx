@@ -20,19 +20,19 @@ export function SeekerShareLocationCard({
 
   const label =
     uiState === "acquiring"
-      ? "Starting…"
+      ? "מתחילים…"
       : uiState === "waiting"
-        ? "Waiting for GPS…"
+        ? "ממתינים ל-GPS…"
         : uiState === "weak"
-          ? "Location signal is weak"
+          ? "אות המיקום חלש"
           : uiState === "sharing"
-            ? "Live location on"
+            ? "שיתוף המיקום פעיל"
             : uiState === "paused"
-              ? "Live location paused"
+              ? "שיתוף המיקום מושהה"
               : uiState === "denied"
-                ? "Location permission needed"
+                ? "צריך הרשאת מיקום"
                 : uiState === "unavailable" || uiState === "off"
-                  ? "Live location delayed"
+                  ? "שיתוף המיקום מתעכב"
                   : null;
   if (!label) {
     return null;
@@ -64,8 +64,8 @@ export function SeekerShareLocationCard({
           data-testid="seeker-share-location-hint"
         >
           {uiState === "denied"
-            ? "Enable location for Switch It, or release the spot to end the handoff."
-            : "Trying to resume automatically. Release the spot if you can’t share location."}
+            ? "אשרו ל-Switch It גישה למיקום, או ותרו על החניה כדי לסיים את המסירה."
+            : "מנסים לחדש אוטומטית. אם אי אפשר לשתף מיקום, ותרו על החניה."}
         </p>
       ) : null}
     </div>

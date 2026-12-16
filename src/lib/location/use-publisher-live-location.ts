@@ -289,8 +289,6 @@ export function usePublisherLiveLocation({
         claimId,
         topic,
         source,
-        lat: parsed.latitude,
-        lng: parsed.longitude,
         sequence: parsed.sequence,
       });
 

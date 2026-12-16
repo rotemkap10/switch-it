@@ -65,15 +65,15 @@ export function InstallAppSheet({
         data-testid="install-app-sheet"
       >
         <h2 id={titleId} className="install-sheet__title">
-          Add Switch It to your Home Screen
+          הוספת Switch It למסך הבית
         </h2>
         <ol className="install-sheet__steps">
-          <li>Tap the Share button in Safari.</li>
-          <li>Choose “Add to Home Screen”.</li>
-          <li>Tap “Add”.</li>
+          <li>לחצו על כפתור השיתוף ב-Safari.</li>
+          <li>בחרו ״הוספה למסך הבית״.</li>
+          <li>לחצו על ״הוסף״.</li>
         </ol>
         <p className="install-sheet__note text-xs text-muted">
-          Switch It opens as a standalone app from your Home Screen.
+          Switch It תיפתח ממסך הבית כאפליקציה עצמאית.
         </p>
         <Button
           ref={closeRef}
@@ -82,7 +82,7 @@ export function InstallAppSheet({
           className="install-sheet__close w-full"
           onClick={onClose}
         >
-          Close
+          סגירה
         </Button>
       </div>
     </div>

@@ -1,10 +1,10 @@
 import { isNativeHandoffPlatform } from "@/lib/location/is-native-handoff-platform";
 
 export const WEB_HANDOFF_LOCATION_DISCLOSURE =
-  "Share your live location while you drive to the parking spot so the other driver knows when you're approaching. Sharing pauses if you leave Switch It.";
+  "המיקום שלכם ישותף בזמן הנסיעה לחניה, כדי שהנהג השני יידע מתי אתם מתקרבים. השיתוף נעצר אם יוצאים מ-Switch It.";
 
 export const NATIVE_HANDOFF_LOCATION_DISCLOSURE =
-  "Share your live location while you drive to the parking spot so the other driver knows when you're approaching.";
+  "המיקום שלכם ישותף בזמן הנסיעה לחניה, כדי שהנהג השני יידע מתי אתם מתקרבים.";
 
 export function getHandoffLocationDisclosure(): string {
   return isNativeHandoffPlatform()
@@ -14,4 +14,4 @@ export function getHandoffLocationDisclosure(): string {
 
 export const ANDROID_HANDOFF_NOTIFICATION_TITLE = "Switch It";
 export const ANDROID_HANDOFF_NOTIFICATION_TEXT =
-  "Sharing location for active parking handoff";
+  "המיקום משותף במהלך מסירת החניה";

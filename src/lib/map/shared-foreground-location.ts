@@ -20,6 +20,20 @@ import type { GeolocationReason } from "@/lib/map/use-user-location";
 /** Keep the native watch briefly so Find → Share does not cold-start GPS. */
 export const SHARED_FOREGROUND_RELEASE_GRACE_MS = 1_500;
 
+/**
+ * How long a session waits for a fresh (trusted) fix before it falls back to
+ * the latest sample the device reported. Matches the map's initial wait.
+ */
+export const FALLBACK_FIX_GRACE_MS = 2_500;
+
+/**
+ * Desktop browsers and iOS often report a position whose timestamp is minutes
+ * old when the device has not moved, and send nothing newer. Such a sample is
+ * still where the user is. Samples older than this when they arrived are
+ * treated as a stale cache and never used.
+ */
+export const FALLBACK_FIX_MAX_AGE_MS = 30 * 60_000;
+
 /** Android Capacitor watch tuning for responsive map surfaces. */
 export const ANDROID_FOREGROUND_WATCH_OPTIONS: Required<ForegroundWatchOptions> =
   {
@@ -68,6 +82,7 @@ let provider: ForegroundLocationProvider | null = null;
 let firstTrustedAt: number | null = null;
 let isAndroidSession = false;
 let visibilityBound = false;
+let fallbackGraceTimer: ReturnType<typeof setTimeout> | null = null;
 
 function getCapacitorPlatform(): string | null {
   if (typeof window === "undefined") {
@@ -89,17 +104,41 @@ export function isNativeAndroidForegroundPlatform(): boolean {
   return isNativeHandoffPlatform() && getCapacitorPlatform() === "android";
 }
 
+function toFix(tracked: TrackedForegroundFix): DeviceLocationFix {
+  return {
+    latitude: tracked.latitude,
+    longitude: tracked.longitude,
+    accuracy: tracked.accuracy,
+    timestamp: tracked.timestamp,
+  };
+}
+
+/**
+ * The latest sample of this session, once the grace period passed without a
+ * fresh fix. A later trusted fix replaces it everywhere it was used.
+ */
+function fallbackTracked(now = Date.now()): TrackedForegroundFix | null {
+  if (
+    sessionStartedAt == null ||
+    !provisionalTracked ||
+    now - sessionStartedAt < FALLBACK_FIX_GRACE_MS
+  ) {
+    return null;
+  }
+  if (
+    provisionalTracked.receivedAt - provisionalTracked.timestamp >
+    FALLBACK_FIX_MAX_AGE_MS
+  ) {
+    return null;
+  }
+  return provisionalTracked;
+}
+
 function snapshot(): SharedForegroundLocationSnapshot {
+  const best = trustedTracked ?? fallbackTracked();
   return {
     sessionStartedAt,
-    trustedFix: trustedTracked
-      ? {
-          latitude: trustedTracked.latitude,
-          longitude: trustedTracked.longitude,
-          accuracy: trustedTracked.accuracy,
-          timestamp: trustedTracked.timestamp,
-        }
-      : null,
+    trustedFix: best ? toFix(best) : null,
     provisionalFix: provisionalTracked
       ? {
           latitude: provisionalTracked.latitude,
@@ -134,10 +173,18 @@ function clearReleaseTimer() {
   }
 }
 
+function clearFallbackGraceTimer() {
+  if (fallbackGraceTimer != null) {
+    clearTimeout(fallbackGraceTimer);
+    fallbackGraceTimer = null;
+  }
+}
+
 function stopWatchInternal(resetSession: boolean) {
   stopWatch?.();
   stopWatch = null;
   if (resetSession) {
+    clearFallbackGraceTimer();
     sessionStartedAt = null;
     trustedTracked = null;
     provisionalTracked = null;
@@ -178,7 +225,8 @@ function handleWatchUpdate(fix: DeviceLocationFix) {
 
   if (!decision.trusted) {
     provisionalTracked = tracked;
-    // Keep acquiring — never promote untrusted samples to camera/publish.
+    // Keep acquiring. Untrusted samples reach camera/publish only as the
+    // fallback, after FALLBACK_FIX_GRACE_MS without a trusted fix.
     if (status !== "ready") {
       status = "acquiring";
     }
@@ -224,15 +272,15 @@ function handleWatchError(reason: GeolocationReason) {
   stopWatch = null;
   stop?.();
   const now = Date.now();
-  if (
+  const trustedStillFresh =
     trustedTracked &&
     sessionStartedAt != null &&
     isTrustedCurrentFix(trustedTracked, sessionStartedAt, now, {
       isAndroid: isAndroidSession,
       receivedAt: trustedTracked.receivedAt,
       allowInstantFirstSample: true,
-    })
-  ) {
+    });
+  if (trustedStillFresh || fallbackTracked(now)) {
     status = "ready";
     error = null;
     emit();
@@ -267,6 +315,13 @@ function startWatch() {
     trustedTracked = null;
     provisionalTracked = null;
     firstTrustedAt = null;
+    clearFallbackGraceTimer();
+    fallbackGraceTimer = setTimeout(() => {
+      fallbackGraceTimer = null;
+      if (!trustedTracked && provisionalTracked) {
+        emit();
+      }
+    }, FALLBACK_FIX_GRACE_MS);
   }
   provider = resolveForegroundLocationProvider();
   status = trustedTracked ? "ready" : "acquiring";
@@ -367,29 +422,28 @@ export function getSharedForegroundLocationSnapshot(): SharedForegroundLocationS
 }
 
 /**
- * Latest trusted fix still within the freshness window, or null.
+ * Latest trusted fix still within the freshness window. After the grace
+ * period, falls back to the latest sample of the session (a device that has
+ * not moved may send nothing newer). Null when there is neither.
  */
 export function peekTrustedSharedForegroundFix(
   now = Date.now(),
 ): DeviceLocationFix | null {
-  if (!trustedTracked || sessionStartedAt == null) {
+  if (sessionStartedAt == null) {
     return null;
   }
   if (
-    !isTrustedCurrentFix(trustedTracked, sessionStartedAt, now, {
+    trustedTracked &&
+    isTrustedCurrentFix(trustedTracked, sessionStartedAt, now, {
       isAndroid: isAndroidSession,
       receivedAt: trustedTracked.receivedAt,
       allowInstantFirstSample: true,
     })
   ) {
-    return null;
+    return toFix(trustedTracked);
   }
-  return {
-    latitude: trustedTracked.latitude,
-    longitude: trustedTracked.longitude,
-    accuracy: trustedTracked.accuracy,
-    timestamp: trustedTracked.timestamp,
-  };
+  const fallback = fallbackTracked(now);
+  return fallback ? toFix(fallback) : null;
 }
 
 export type WaitForTrustedFixOptions = {
@@ -475,6 +529,7 @@ export function waitForTrustedSharedForegroundFix(
 
 export function resetSharedForegroundLocationForTests(): void {
   clearReleaseTimer();
+  clearFallbackGraceTimer();
   consumers.clear();
   listeners.clear();
   stopWatchInternal(true);

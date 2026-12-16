@@ -40,8 +40,8 @@ describe("distance helpers", () => {
   });
 
   it("formats meters and kilometers", () => {
-    expect(formatDistanceAway(350)).toBe("350 m away");
-    expect(formatDistanceAway(1400)).toBe("1.4 km away");
+    expect(formatDistanceAway(350)).toBe("במרחק 350 מ׳");
+    expect(formatDistanceAway(1400)).toBe("במרחק 1.4 ק״מ");
     expect(formatDistanceAway(-1)).toBe("");
   });
 
@@ -54,12 +54,12 @@ describe("distance helpers", () => {
 
   it("formats publisher driver progress without ETA", () => {
     expect(formatPublisherDriverProgress(650)).toBe(
-      "Driver is about 650 m away",
+      "הנהג במרחק של כ-650 מ׳",
     );
     expect(formatPublisherDriverProgress(1400)).toBe(
-      "Driver is about 1.4 km away",
+      "הנהג במרחק של כ-1.4 ק״מ",
     );
-    expect(formatPublisherDriverProgress(40)).toBe("Driver is nearby");
+    expect(formatPublisherDriverProgress(40)).toBe("הנהג קרוב");
     expect(formatPublisherDriverProgress(-1)).toBeNull();
   });
 });
@@ -121,10 +121,10 @@ describe("claim distance eligibility", () => {
   });
 
   it("formats claim distance labels with a too-far hint", () => {
-    expect(formatClaimDistanceLabel(650)).toBe("650 m away");
-    expect(formatClaimDistanceLabel(1200)).toBe("1.2 km away");
+    expect(formatClaimDistanceLabel(650)).toBe("במרחק 650 מ׳");
+    expect(formatClaimDistanceLabel(1200)).toBe("במרחק 1.2 ק״מ");
     expect(formatClaimDistanceLabel(2400)).toBe(
-      "2.4 km away — Too far to claim",
+      "במרחק 2.4 ק״מ — רחוק מדי",
     );
   });
 });

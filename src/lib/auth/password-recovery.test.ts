@@ -48,7 +48,7 @@ describe("password recovery helpers", () => {
         message: "wait",
       }),
     ).toBe(PASSWORD_RESET_RATE_LIMIT_MESSAGE);
-    expect(PASSWORD_RESET_CHECK_EMAIL_MESSAGE).toMatch(/if an account exists/i);
+    expect(PASSWORD_RESET_CHECK_EMAIL_MESSAGE).toMatch(/אם קיים חשבון/);
     expect(PASSWORD_RESET_CHECK_EMAIL_MESSAGE).not.toMatch(/not found/i);
   });
 });

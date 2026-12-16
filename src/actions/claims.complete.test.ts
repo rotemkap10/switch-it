@@ -75,7 +75,7 @@ describe("completeClaim plate verification", () => {
 
     const result = await completeClaim({}, form("12"));
 
-    expect(result.error).toBe("Those digits don't match. 2 attempts remaining.");
+    expect(result.error).toBe("הספרות לא מתאימות. נותרו 2 ניסיונות.");
     expect(result.error).not.toContain("67");
     expect(result.lockout).toBeUndefined();
     expect(JSON.stringify(result)).not.toContain("67");
@@ -91,7 +91,7 @@ describe("completeClaim plate verification", () => {
 
     expect(result.lockout).toBe(true);
     expect(result.error).toBe(
-      "Too many incorrect attempts. Try again in a moment.",
+      "יותר מדי ניסיונות שגויים. נסו שוב בעוד רגע.",
     );
     expect(result.error).not.toMatch(/\b67\b/);
   });
@@ -105,7 +105,7 @@ describe("completeClaim plate verification", () => {
     const result = await completeClaim({}, form("67"));
 
     expect(result.success).toBeUndefined();
-    expect(result.error).toBe("The handoff has not started yet.");
+    expect(result.error).toBe("המסירה עוד לא התחילה.");
     expect(result.errorCode).toBe("HANDOFF_NOT_STARTED");
   });
 
@@ -119,7 +119,7 @@ describe("completeClaim plate verification", () => {
 
     expect(result.success).toBeUndefined();
     expect(result.errorCode).toBe("NOT_OWNER");
-    expect(result.error).toBe("Only the publisher can manage this parking spot.");
+    expect(result.error).toBe("רק מי שפרסם את החניה יכול לנהל אותה.");
   });
 
   it("maps cancelled or expired claims without transferring credits", async () => {
@@ -132,7 +132,7 @@ describe("completeClaim plate verification", () => {
 
     expect(result.success).toBeUndefined();
     expect(result.errorCode).toBe("HANDOFF_UNAVAILABLE");
-    expect(result.error).toBe("This handoff can no longer be completed.");
+    expect(result.error).toBe("כבר אי אפשר להשלים את המסירה.");
   });
 
   it("fails safely when the seeker has no credit at completion", async () => {
@@ -145,7 +145,7 @@ describe("completeClaim plate verification", () => {
 
     expect(result.success).toBeUndefined();
     expect(result.errorCode).toBe("INSUFFICIENT_CREDITS");
-    expect(result.error).toBe("This handoff needs 1 parking credit.");
+    expect(result.error).toBe("למסירה הזו צריך קרדיט אחד.");
   });
 
   it("revalidates publisher and map routes after success", async () => {
@@ -174,5 +174,60 @@ describe("completeClaim plate verification", () => {
     await expect(completeClaim({}, form("67"))).resolves.toMatchObject({
       errorCode: "NETWORK",
     });
+  });
+
+  it("reads a wrong-digit result row and keeps the attempt count", async () => {
+    rpcMock.mockResolvedValue({
+      data: [
+        {
+          claim_id: claimId,
+          spot_id: "660e8400-e29b-41d4-a716-446655440000",
+          seeker_credits: null,
+          already_completed: false,
+          outcome: "invalid_digits",
+          attempts_remaining: 1,
+        },
+      ],
+      error: null,
+    });
+
+    const result = await completeClaim({}, form("12"));
+
+    expect(result.success).toBeUndefined();
+    expect(result.error).toBe("הספרות לא מתאימות. נותר ניסיון אחד.");
+    expect(result.errorCode).toBe("INVALID_PLATE_DIGITS");
+  });
+
+  it("locks the form when the result row says locked", async () => {
+    rpcMock.mockResolvedValue({
+      data: [
+        {
+          claim_id: claimId,
+          spot_id: "660e8400-e29b-41d4-a716-446655440000",
+          seeker_credits: null,
+          already_completed: false,
+          outcome: "locked",
+          attempts_remaining: 0,
+        },
+      ],
+      error: null,
+    });
+
+    const result = await completeClaim({}, form("12"));
+
+    expect(result.lockout).toBe(true);
+    expect(result.errorCode).toBe("HANDOFF_TEMPORARILY_LOCKED");
+  });
+
+  it("explains when the seeker is not at the spot", async () => {
+    rpcMock.mockResolvedValue({
+      data: null,
+      error: { message: "SEEKER_NOT_NEARBY" },
+    });
+
+    const result = await completeClaim({}, form("67"));
+
+    expect(result.errorCode).toBe("SEEKER_NOT_NEARBY");
+    expect(result.error).toContain("עוד לא לידה");
   });
 });

@@ -131,7 +131,7 @@ export async function sendPushToDevice(input: {
   if (input.platform === "ios") {
     const keyId = Deno.env.get("APNS_KEY_ID") ?? "";
     const teamId = Deno.env.get("APNS_TEAM_ID") ?? "";
-    const bundleId = Deno.env.get("APNS_BUNDLE_ID") ?? "il.ac.runi.switchit";
+    const bundleId = Deno.env.get("APNS_BUNDLE_ID") ?? "com.getswitchit.app";
     const privateKeyPem = Deno.env.get("APNS_PRIVATE_KEY") ?? "";
     const production = (Deno.env.get("APNS_PRODUCTION") ?? "false") === "true";
     if (!keyId || !teamId || !privateKeyPem) {

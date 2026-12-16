@@ -103,7 +103,7 @@ describe("RouteTransitionProvider", () => {
 
     expect(screen.getByTestId("route-transition-overlay")).toBeInTheDocument();
     expect(screen.getByTestId("branded-loading-car")).toBeInTheDocument();
-    expect(screen.getByLabelText("Loading page")).toBeInTheDocument();
+    expect(screen.getByLabelText("הדף נטען")).toBeInTheDocument();
 
     navigationState.pathname = "/offline";
     window.history.replaceState({}, "", "/offline");
@@ -236,10 +236,10 @@ describe("RouteTransitionProvider", () => {
     const { rerender } = render(
       <RouteTransitionProvider>
         <a href="/profile" onClick={(e) => e.preventDefault()}>
-          Profile
+          פרופיל
         </a>
         <a href="/history" onClick={(e) => e.preventDefault()}>
-          History
+          היסטוריה
         </a>
         <a href="/login" onClick={(e) => e.preventDefault()}>
           Login
@@ -248,7 +248,7 @@ describe("RouteTransitionProvider", () => {
     );
 
     act(() => {
-      clickLink("Profile");
+      clickLink("פרופיל");
       vi.advanceTimersByTime(ROUTE_TRANSITION_REVEAL_DELAY_MS + 20);
     });
     expect(
@@ -256,7 +256,7 @@ describe("RouteTransitionProvider", () => {
     ).not.toBeInTheDocument();
 
     act(() => {
-      clickLink("History");
+      clickLink("היסטוריה");
       vi.advanceTimersByTime(ROUTE_TRANSITION_REVEAL_DELAY_MS + 20);
     });
     expect(
@@ -354,13 +354,13 @@ describe("RouteTransitionProvider", () => {
     render(
       <RouteTransitionProvider>
         <a href="/map" onClick={(e) => e.preventDefault()}>
-          Find parking
+          חיפוש חניה
         </a>
       </RouteTransitionProvider>,
     );
 
     act(() => {
-      clickLink("Find parking");
+      clickLink("חיפוש חניה");
       vi.advanceTimersByTime(ROUTE_TRANSITION_REVEAL_DELAY_MS + 20);
     });
 

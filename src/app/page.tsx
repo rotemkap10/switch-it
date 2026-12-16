@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import { Logo } from "@/components/branding/Logo";
+import { LegalLinks } from "@/components/legal/LegalLinks";
 import { InitialShellReadyMarker } from "@/components/shell/InitialShellReadyMarker";
 import { Button } from "@/components/ui/Button";
 
@@ -70,7 +71,10 @@ export default function HomePage() {
   }
 
   return (
-    <main className="landing-page" data-testid="landing-page">
+    <main
+      className="landing-page"
+      data-testid="landing-page"
+    >
       <InitialShellReadyMarker />
       <div
         aria-hidden
@@ -84,13 +88,20 @@ export default function HomePage() {
 
       <div className="landing-page__actions">
         <Link href="/login" className="w-full">
-          <Button className="w-full min-h-12">Sign in</Button>
+          <Button className="w-full min-h-12">התחברות</Button>
         </Link>
         <Link href="/register" className="w-full">
           <Button variant="secondary" className="w-full min-h-12">
-            Create account
+            יצירת חשבון
           </Button>
         </Link>
+      </div>
+
+      <div
+        className="absolute inset-x-0 px-4"
+        style={{ bottom: "max(1.25rem, var(--app-safe-bottom))" }}
+      >
+        <LegalLinks />
       </div>
     </main>
   );

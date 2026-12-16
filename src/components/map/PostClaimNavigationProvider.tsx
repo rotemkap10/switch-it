@@ -60,7 +60,7 @@ export function PostClaimNavigationProvider({
       logPostClaimNavigationDev(
         source === "post-claim"
           ? "navigation provider state opened"
-          : "manual Open in opened",
+          : "manual ניווט באמצעות opened",
       );
       setSession((current) => {
         const sameClaim = current?.claimId === offer.claimId;
@@ -144,9 +144,9 @@ export function PostClaimNavigationProvider({
           open
           onClose={closeChooser}
           links={links}
-          title="Open in"
+          title="ניווט באמצעות"
           description={getHandoffLocationDisclosure()}
-          dismissLabel="Dismiss"
+          dismissLabel="לא עכשיו"
           onChoose={(url, providerId) => {
             // Start / reinforce native tracking WHILE Switch It is still
             // foreground. Android 12+ blocks startForegroundService once

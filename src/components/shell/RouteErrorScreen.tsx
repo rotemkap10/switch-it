@@ -4,11 +4,12 @@ import { useEffect } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { logRecoverableFailure } from "@/lib/feedback/log-recoverable-failure";
+import { reportClientError } from "@/lib/monitoring/report-client-error";
+import { scrubText } from "@/lib/monitoring/scrub";
 import {
   canRecoverFromStaleClientBuild,
   isStaleClientBuildError,
   recoverFromStaleClientBuildOnce,
-  sanitizeClientErrorText,
 } from "@/lib/navigation/stale-client-build";
 
 type RouteErrorScreenProps = {
@@ -39,20 +40,20 @@ export function logRouteError(
   });
   console.error(`[switch-it] ${scope}`, {
     name: error.name,
-    message: sanitizeClientErrorText(error.message),
+    message: scrubText(error.message),
     digest: error.digest ?? null,
     pathname: pathname ?? null,
     hidden:
       typeof document !== "undefined" ? document.visibilityState === "hidden" : null,
     online: typeof navigator !== "undefined" ? navigator.onLine : null,
     staleClientBuild: isStaleClientBuildError(error),
-    stack: sanitizeClientErrorText(error.stack),
+    stack: scrubText(error.stack),
   });
 }
 
 export function RouteErrorScreen({
-  title = "This page couldn’t load",
-  body = "Something unexpected went wrong. Reload this page or go back.",
+  title = "לא הצלחנו לטעון את הדף",
+  body = "משהו השתבש. טענו את הדף מחדש או חזרו אחורה.",
   digest,
   error,
   logScope = "error-boundary",
@@ -65,6 +66,7 @@ export function RouteErrorScreen({
       return;
     }
     logRouteError(error, logScope);
+    reportClientError(error, logScope);
     if (isStaleClientBuildError(error)) {
       recoverFromStaleClientBuildOnce();
     }
@@ -77,9 +79,9 @@ export function RouteErrorScreen({
         data-testid="stale-client-build-recovery"
       >
         <div className="offline-page__card">
-          <h1 className="offline-page__title">Refreshing…</h1>
+          <h1 className="offline-page__title">מרעננים…</h1>
           <p className="offline-page__body">
-            Updating to the latest version of Switch It.
+            מעדכנים לגרסה האחרונה של Switch It.
           </p>
         </div>
       </main>
@@ -93,7 +95,7 @@ export function RouteErrorScreen({
         <p className="offline-page__body">{body}</p>
         {digest ? (
           <p className="text-xs text-muted" data-testid="route-error-digest">
-            Error code {digest}
+            קוד שגיאה {digest}
           </p>
         ) : null}
         <div className="mt-2 flex flex-col gap-2">
@@ -104,7 +106,7 @@ export function RouteErrorScreen({
               window.location.reload();
             }}
           >
-            Reload
+            טעינה מחדש
           </Button>
           <Button
             type="button"
@@ -118,7 +120,7 @@ export function RouteErrorScreen({
               window.location.assign("/map");
             }}
           >
-            Back
+            חזרה
           </Button>
         </div>
       </div>

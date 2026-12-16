@@ -27,16 +27,16 @@ describe("HandoffWindowCountdown live clock", () => {
       "data-phase",
       "scheduled",
     );
-    expect(screen.getByText("Handoff starts in 4:37")).toBeInTheDocument();
+    expect(screen.getByText("המסירה תתחיל בעוד 4:37")).toBeInTheDocument();
     expect(
-      screen.getByText("Then you’ll have 3 minutes to meet"),
+      screen.getByText("לאחר מכן יהיו לכם 3 דקות להיפגש"),
     ).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(1000);
     });
 
-    expect(screen.getByText("Handoff starts in 4:36")).toBeInTheDocument();
+    expect(screen.getByText("המסירה תתחיל בעוד 4:36")).toBeInTheDocument();
   });
 
   it("transitions from the departure clock to the 3-minute live window at zero", () => {
@@ -52,7 +52,7 @@ describe("HandoffWindowCountdown live clock", () => {
       />,
     );
 
-    expect(screen.getByText("Handoff starts in 0:01")).toBeInTheDocument();
+    expect(screen.getByText("המסירה תתחיל בעוד 0:01")).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(1000);
@@ -62,10 +62,10 @@ describe("HandoffWindowCountdown live clock", () => {
       "data-phase",
       "active",
     );
-    expect(screen.queryByText(/Handoff starts in 0:00/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/המסירה תתחיל בעוד 0:00/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Leaving in /)).not.toBeInTheDocument();
-    expect(screen.getByText("Meetup window · 3:00 left")).toBeInTheDocument();
-    expect(screen.getByText("Head to the parking spot")).toBeInTheDocument();
+    expect(screen.getByText("זמן למסירה · נותרו 3:00")).toBeInTheDocument();
+    expect(screen.getByText("סעו לחניה")).toBeInTheDocument();
     expect(onDepartureDue).toHaveBeenCalledTimes(1);
   });
 
@@ -80,7 +80,7 @@ describe("HandoffWindowCountdown live clock", () => {
       />,
     );
 
-    expect(screen.getByText("Handoff starts in 3:00")).toBeInTheDocument();
+    expect(screen.getByText("המסירה תתחיל בעוד 3:00")).toBeInTheDocument();
 
     rerender(
       <HandoffWindowCountdown
@@ -92,8 +92,8 @@ describe("HandoffWindowCountdown live clock", () => {
       />,
     );
 
-    expect(screen.getByText("Meetup window · 3:00 left")).toBeInTheDocument();
-    expect(screen.queryByText(/^Handoff starts in /)).not.toBeInTheDocument();
+    expect(screen.getByText("זמן למסירה · נותרו 3:00")).toBeInTheDocument();
+    expect(screen.queryByText(/^המסירה תתחיל בעוד /)).not.toBeInTheDocument();
     expect(screen.queryByText(/^Leaving in /)).not.toBeInTheDocument();
   });
 
@@ -113,8 +113,8 @@ describe("HandoffWindowCountdown live clock", () => {
       "data-phase",
       "active",
     );
-    expect(screen.getByText("Meetup window · 3:00 left")).toBeInTheDocument();
-    expect(screen.queryByText("The driver is on the way")).not.toBeInTheDocument();
+    expect(screen.getByText("זמן למסירה · נותרו 3:00")).toBeInTheDocument();
+    expect(screen.queryByText("הנהג בדרך")).not.toBeInTheDocument();
   });
 
   it("does not reset the live window when a seeker claims mid-handoff", () => {
@@ -129,7 +129,7 @@ describe("HandoffWindowCountdown live clock", () => {
       />,
     );
 
-    expect(screen.getByText("Meetup window · 1:00 left")).toBeInTheDocument();
+    expect(screen.getByText("זמן למסירה · נותרו 1:00")).toBeInTheDocument();
   });
 
   it("keeps compact labels short and omits the helper line", () => {
@@ -144,7 +144,7 @@ describe("HandoffWindowCountdown live clock", () => {
       />,
     );
 
-    expect(screen.getByText("Handoff in 4:37")).toBeInTheDocument();
+    expect(screen.getByText("מסירה בעוד 4:37")).toBeInTheDocument();
     expect(screen.queryByTestId("handoff-window-helper")).not.toBeInTheDocument();
     unmount();
 
@@ -160,7 +160,7 @@ describe("HandoffWindowCountdown live clock", () => {
       />,
     );
 
-    expect(screen.getByText("Meetup · 3:00")).toBeInTheDocument();
+    expect(screen.getByText("זמן למסירה · 3:00")).toBeInTheDocument();
     expect(screen.queryByTestId("handoff-window-helper")).not.toBeInTheDocument();
   });
 
@@ -177,9 +177,9 @@ describe("HandoffWindowCountdown live clock", () => {
       />,
     );
 
-    expect(screen.getByText("You’re close · 1:24 left")).toBeInTheDocument();
+    expect(screen.getByText("אתם קרובים · נותרו 1:24")).toBeInTheDocument();
     expect(
-      screen.getByText("Find the vehicle and complete the handoff"),
+      screen.getByText("מצאו את הרכב והשלימו את המסירה"),
     ).toBeInTheDocument();
   });
 
@@ -195,7 +195,7 @@ describe("HandoffWindowCountdown live clock", () => {
       />,
     );
 
-    expect(screen.getByText("Meetup window · 2:59 left")).toBeInTheDocument();
-    expect(screen.getByText("The driver is on the way")).toBeInTheDocument();
+    expect(screen.getByText("זמן למסירה · נותרו 2:59")).toBeInTheDocument();
+    expect(screen.getByText("הנהג בדרך")).toBeInTheDocument();
   });
 });

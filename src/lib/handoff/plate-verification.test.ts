@@ -12,15 +12,15 @@ describe("plate verification copy", () => {
       parseAttemptsRemaining({ details: "attempts_remaining=2" }),
     ).toBe(2);
     expect(invalidPlateDigitsMessage(2)).toBe(
-      "Those digits don't match. 2 attempts remaining.",
+      "הספרות לא מתאימות. נותרו 2 ניסיונות.",
     );
     expect(invalidPlateDigitsMessage(1)).toBe(
-      "Those digits don't match. 1 attempt remaining.",
+      "הספרות לא מתאימות. נותר ניסיון אחד.",
     );
-    expect(invalidPlateDigitsMessage(null)).toBe("Those digits don't match.");
+    expect(invalidPlateDigitsMessage(null)).toBe("הספרות לא מתאימות.");
     expect(invalidPlateDigitsMessage(2)).not.toMatch(/\d{2}$/);
     expect(PLATE_VERIFICATION_LOCKED_MESSAGE).toBe(
-      "Too many incorrect attempts. Try again in a moment.",
+      "יותר מדי ניסיונות שגויים. נסו שוב בעוד רגע.",
     );
     expect(PLATE_VERIFICATION_LOCKED_MESSAGE).not.toMatch(/\d{2}/);
   });

@@ -10,8 +10,10 @@ export type LiveLocationFreshness =
   | "paused"
   | "unavailable";
 
+export const LIVE_LOCATION_WAITING_LABEL = "ממתינים";
+
 export const LIVE_LOCATION_PAUSE_WHILE_NAVIGATING =
-  "Live location paused while the driver is navigating";
+  "שיתוף המיקום מושהה בזמן שהנהג מנווט";
 
 export function liveLocationFreshness(
   lastReceivedAtMs: number | null,
@@ -35,15 +37,15 @@ export function liveLocationStatusLabel(
 ): string {
   switch (freshness) {
     case "waiting":
-      return "Waiting for driver location";
+      return "ממתינים למיקום הנהג";
     case "live":
-      return "Live location";
+      return "מיקום בזמן אמת";
     case "delayed":
-      return "Location update delayed";
+      return "עדכון המיקום מתעכב";
     case "paused":
-      return "Live location paused";
+      return "שיתוף המיקום מושהה";
     case "unavailable":
-      return "Live location temporarily unavailable";
+      return "מיקום הנהג לא זמין כרגע";
   }
 }
 
@@ -54,14 +56,14 @@ export function liveLocationUpdatedLabel(
   nowMs: number = Date.now(),
 ): string {
   if (freshness === "waiting" || lastReceivedAtMs === null) {
-    return "Waiting";
+    return LIVE_LOCATION_WAITING_LABEL;
   }
   if (freshness === "live") {
-    return "Updated just now";
+    return "עודכן עכשיו";
   }
   const seconds = Math.max(1, Math.round((nowMs - lastReceivedAtMs) / 1000));
   if (freshness === "delayed") {
-    return `Updated ${seconds} seconds ago`;
+    return `עודכן לפני ${seconds} שניות`;
   }
-  return `Last update ${seconds} seconds ago`;
+  return `עדכון אחרון לפני ${seconds} שניות`;
 }

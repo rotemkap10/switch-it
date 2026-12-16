@@ -35,19 +35,19 @@ describe("RouteErrorScreen", () => {
     render(<RouteErrorScreen />);
 
     const title = screen.getByRole("heading", {
-      name: "This page couldn’t load",
+      name: "לא הצלחנו לטעון את הדף",
     });
     expect(title).toBeInTheDocument();
     expect(title.className).toContain("offline-page__title");
     expect(
       screen.getByText(
-        "Something unexpected went wrong. Reload this page or go back.",
+        "משהו השתבש. טענו את הדף מחדש או חזרו אחורה.",
       ),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Reload" }));
+    await user.click(screen.getByRole("button", { name: "טעינה מחדש" }));
     expect(reload).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("button", { name: "Back" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "חזרה" })).toBeInTheDocument();
   });
 
   it("auto-recovers a stale chunk error instead of showing the fatal page", () => {

@@ -60,7 +60,7 @@ export function HandoffCompletionSuccessOverlay({
           disabled={exiting}
           data-testid="handoff-success-continue"
         >
-          Continue
+          המשך
         </Button>
       </div>
     </div>

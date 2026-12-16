@@ -18,8 +18,8 @@ function formatRemaining(ms: number): string {
 
 export function Countdown({
   targetIso,
-  pendingLabel = "Available in",
-  readyLabel = "Available now",
+  pendingLabel = "מתפנה בעוד",
+  readyLabel = "פנויה עכשיו",
   className = "",
 }: CountdownProps) {
   const [now, setNow] = useState(() => Date.now());

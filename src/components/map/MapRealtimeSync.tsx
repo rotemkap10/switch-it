@@ -81,7 +81,11 @@ export function MapRealtimeSync({
           suppressRealtimeFeedback(key);
           notifySeekerHandoffTerminal({
             claimId,
-            reason: "publisher_cancel",
+            // The event can beat the seeker's own cancel response back here.
+            reason:
+              (payload.new as Record<string, unknown>).cancelled_by === "seeker"
+                ? "seeker_release"
+                : "publisher_cancel",
           });
         }
       } else if (claimId && next === "expired") {

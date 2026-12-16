@@ -1,10 +1,12 @@
 import { AuthenticatedShell } from "@/components/auth/AuthenticatedShell";
+import { MissedHandoffOutcome } from "@/components/handoff/MissedHandoffOutcome";
 import { VehicleSetupReminder } from "@/components/onboarding/VehicleSetupReminder";
 import { PublishSpotForm } from "@/components/spots/PublishSpotForm";
 import {
   PublisherSpotExperience,
 } from "@/components/spots/PublisherSpotExperience";
 import { Alert } from "@/components/ui/Alert";
+import { ReportLoadFailures } from "@/components/monitoring/ReportLoadFailures";
 import { requireAuthenticatedVehicleAccess } from "@/lib/auth/vehicle-access";
 import { runRscQuery } from "@/lib/server/rsc-recovery";
 import {
@@ -133,15 +135,21 @@ export default async function NewSpotPage() {
   return (
     <AuthenticatedShell
       layout={view.layout}
-      title="Share a spot"
+      title="שיתוף חניה"
       description=""
       handoffException="active-publisher"
       access={access}
       headerAlign="center"
     >
+      <ReportLoadFailures failures={{ publisher_open_spot: spotLoad.failed }} />
+      <MissedHandoffOutcome
+        role="publisher"
+        userId={user.id}
+        activeClaimId={activeClaimId}
+      />
       {view.showCompose ? null : <VehicleSetupReminder />}
       {view.showLoadError ? (
-        <Alert tone="error">Could not load your parking spot.</Alert>
+        <Alert tone="error">לא הצלחנו לטעון את החניה שלכם.</Alert>
       ) : null}
 
       {publisherSpot ? (

@@ -39,7 +39,7 @@ export function ForgotPasswordForm({
         data-testid="forgot-password-check-email"
         role="status"
       >
-        <h2 className="auth-check-email-title">Check your email</h2>
+        <h2 className="auth-check-email-title">בדקו את האימייל</h2>
         <p className="text-sm leading-6 text-muted">
           {PASSWORD_RESET_CHECK_EMAIL_MESSAGE}
         </p>
@@ -47,7 +47,7 @@ export function ForgotPasswordForm({
           href="/login"
           className="text-sm font-medium text-accent-hover underline-offset-2 hover:underline"
         >
-          Back to sign in
+          חזרה להתחברות
         </Link>
       </div>
     );
@@ -65,15 +65,14 @@ export function ForgotPasswordForm({
           role="alert"
           data-testid="forgot-password-link-error"
         >
-          This password reset link is invalid or has expired. Enter your email
-          below to request a new reset link.
+          הקישור לאיפוס הסיסמה לא תקין או שפג תוקפו. הזינו את האימייל כדי לקבל קישור חדש.
         </p>
       ) : null}
 
       <Input
         id="email"
         name="email"
-        label="Email"
+        label="אימייל"
         type="email"
         autoComplete="email"
         autoCapitalize="none"
@@ -99,7 +98,7 @@ export function ForgotPasswordForm({
         aria-busy={pending}
         className="mobile-form-primary"
       >
-        {pending ? "Sending…" : "Send reset link"}
+        {pending ? "שולחים…" : "שליחת קישור לאיפוס"}
       </Button>
     </form>
   );
